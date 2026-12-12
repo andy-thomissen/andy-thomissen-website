@@ -39,3 +39,5 @@ Als ontwikkelaar wil ik dat Claude Code de projectkaders en features altijd kent
   - GitHub-acties via `gh` als `andy-thomissen`;
   - niets globaal aan Git wijzigen.
 - **Index-test:** `tests/unit/features-index.test.ts` controleert dat elk `docs/features/<n>-*.md` (spec, geen plan of template) met zijn issuenummer in `INDEX.md` voorkomt. Zo kan een feature niet ongemerkt uit de context van Claude vallen.
+- **Mergen:** Claude merget zelf met een merge-commit (geen squash), met akkoord van de gebruiker van 2026-12-12. Voorwaarden: CI is groen (vanaf #4) en de preview is gecontroleerd (vanaf #3). Bij keuzes of input van Andy wacht Claude eerst op diens akkoord.
+- **Actieve story:** dat is het issuenummer in de branchnaam. Op `main` is er geen actieve story.
