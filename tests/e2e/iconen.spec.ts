@@ -6,7 +6,9 @@ test('iconenpagina toont de hele set, decoratief verborgen en met label', async 
   const tegels = page.locator('[data-icoon]');
   expect(await tegels.count()).toBeGreaterThanOrEqual(16);
   // Decoratieve iconen zijn verborgen voor hulptechnologie.
-  await expect(page.locator('[data-icoon="schaaf"] svg[aria-hidden="true"]').first()).toHaveCount(1);
+  await expect(page.locator('[data-icoon="schaaf"] svg[aria-hidden="true"]').first()).toHaveCount(
+    1,
+  );
   // Een icoon met label is een afbeelding met toegankelijke naam.
   await expect(page.getByRole('img', { name: 'Handschaaf' })).toBeVisible();
 });

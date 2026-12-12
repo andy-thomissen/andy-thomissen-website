@@ -1,0 +1,101 @@
+---
+import { pageTitle } from '../../lib/site';
+import Stijlen from '../../components/basis/Stijlen.astro';
+import Icoon from '../../components/icoon/Icoon.astro';
+import { ICONEN, type IcoonNaam } from '../../components/icoon/iconen';
+import { ICOON_NAMEN } from '../../components/icoon/namen';
+
+const namen = Object.keys(ICONEN) as IcoonNaam[];
+---
+
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Stijlen />
+    <meta name="robots" content="noindex" />
+    <title>{pageTitle('Iconset')}</title>
+  </head>
+  <body>
+    <main class="iconen">
+      <h1>Iconset</h1>
+      <p>
+        Eigen iconen van Atelier Thomissen: handgereedschap, houtverbindingen en meubels, in één
+        lijnstijl. Ze worden gebruikt in de site en als zwevende iconen in de bewegingslaag.
+      </p>
+
+      <p class="voorbeeld">
+        Met label (voor hulptechnologie): <Icoon naam="schaaf" label="Handschaaf" grootte="2rem" />
+      </p>
+
+      <ul class="raster" role="list">
+        {namen.map((naam) => (
+          <li class="tegel" data-icoon={naam}>
+            <Icoon naam={naam} grootte="3rem" />
+            <span>{ICOON_NAMEN[naam]}</span>
+            <span class="klein" aria-hidden="true">
+              <Icoon naam={naam} grootte="24" />
+              <Icoon naam={naam} grootte="16" />
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <section class="donker strook" aria-label="Iconen op donker">
+        {namen.map((naam) => (
+          <Icoon naam={naam} grootte="2rem" />
+        ))}
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  @layer componenten {
+    .iconen {
+      max-inline-size: var(--inhoud-breed);
+      margin-inline: auto;
+      padding: var(--kantlijn);
+      display: grid;
+      gap: var(--ruimte-m);
+    }
+    .voorbeeld {
+      display: flex;
+      align-items: center;
+      gap: var(--ruimte-xs);
+      color: var(--kleur-tekst-zacht);
+    }
+    .raster {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+      gap: var(--ruimte-s);
+    }
+    .tegel {
+      display: grid;
+      justify-items: center;
+      gap: var(--ruimte-2xs);
+      padding: var(--ruimte-s);
+      background: var(--kleur-vlak);
+      border: var(--rand-dun) solid var(--kleur-rand);
+      border-radius: var(--radius-m);
+      font-size: var(--tekst-s);
+      text-align: center;
+    }
+    .klein {
+      display: flex;
+      align-items: end;
+      gap: var(--ruimte-2xs);
+      color: var(--kleur-tekst-zacht);
+    }
+    .strook {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruimte-s);
+      padding: var(--ruimte-m);
+      border-radius: var(--radius-l);
+      color: var(--kleur-merk);
+    }
+  }
+</style>

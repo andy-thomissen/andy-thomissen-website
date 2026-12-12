@@ -1,0 +1,35 @@
+---
+// Eén icoon uit de iconset. Zonder `label` is het decoratief (verborgen voor
+// screenreaders); met `label` is het een afbeelding met toegankelijke naam.
+import { ICONEN, type IcoonNaam } from './iconen';
+
+interface Props {
+  naam: IcoonNaam;
+  label?: string;
+  grootte?: string | number;
+  class?: string;
+}
+
+const { naam, label, grootte = '1.5em', class: klasse } = Astro.props;
+const paden = ICONEN[naam];
+const toegankelijk = label
+  ? { role: 'img', 'aria-label': label }
+  : { 'aria-hidden': 'true' as const, focusable: 'false' };
+---
+
+<svg
+  class:list={['icoon', klasse]}
+  viewBox="0 0 24 24"
+  width={grootte}
+  height={grootte}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  {...toegankelijk}
+>
+  {paden.map((d) => (
+    <path d={d} />
+  ))}
+</svg>
