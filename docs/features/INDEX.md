@@ -14,3 +14,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #8    | Kleur, typografie en design tokens | afgerond           | [8-kleur-typografie-en-design-tokens.md](8-kleur-typografie-en-design-tokens.md) |
 | #9    | Iconset en illustraties            | afgerond           | [9-iconset-en-illustraties.md](9-iconset-en-illustraties.md)                     |
 | #10   | Brandguide-pagina                  | afgerond           | [10-brandguide-pagina.md](10-brandguide-pagina.md)                               |
+| #11   | Basislayout en i18n-routing        | in uitvoering      | [11-basislayout-en-i18n-routing.md](11-basislayout-en-i18n-routing.md)           |
