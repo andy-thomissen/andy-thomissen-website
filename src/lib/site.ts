@@ -1,4 +1,4 @@
-export const SITE_NAME = 'Andy Thomissen Schrijnwerk';
+export const SITE_NAME = 'Atelier Thomissen';
 
 /** Bouwt de documenttitel: "Pagina | Sitenaam", of alleen de sitenaam. */
 export function pageTitle(title?: string): string {

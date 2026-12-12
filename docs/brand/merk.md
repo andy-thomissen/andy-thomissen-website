@@ -10,12 +10,12 @@ Andy maakt meubels en interieurs die eigentijds ogen, maar gebouwd zijn zoals vr
 
 ## 2. Positionering
 
-Voor **mensen die iets willen dat precies past**, in hun huis en bij hun smaak, is Andy Thomissen **de schrijnwerker uit Veldwezelt** die **strak, modern ontwerp combineert met traditionele houtverbindingen**. Je ziet hoe hij het bouwt (YouTube), je praat rechtstreeks met de maker, en het resultaat gaat generaties mee.
+Voor **mensen die iets willen dat precies past**, in hun huis en bij hun smaak, is Andy Thomissen **de schrijnwerker uit Veldwezelt** die **strak, modern ontwerp combineert met traditionele houtverbindingen**. U ziet hoe hij het bouwt (YouTube), u praat rechtstreeks met de maker, en het resultaat gaat generaties mee.
 
 **Wat ons onderscheidt** (voorstel, Andy bevestigt):
 
 - **Zichtbaar vakmanschap:** echte verbindingen in plaats van alleen schroeven en beslag, en het bouwproces op video.
-- **Eén aanspreekpunt:** je praat met de maker zelf, van schets tot plaatsing.
+- **Eén aanspreekpunt:** u praat met de maker zelf, van schets tot plaatsing.
 - **Lokaal én op afstand:** interieurwerk in de regio Lanaken, maatmeubels ook verzonden (transport op kosten van de klant).
 
 ## 3. Kernwaarden
@@ -45,16 +45,16 @@ Voor **mensen die iets willen dat precies past**, in hun huis en bij hun smaak, 
 
 ### Nederlands
 
-- Spreek de lezer aan met **je/jij**. Schrijf in de ik-vorm namens Andy ("Ik maak...").
+- Spreek de lezer aan met **u/uw**, zoals gebruikelijk in Vlaanderen. Op de website gebruiken we de geschreven u-vorm ("Ik bouw uw kast..."). De Vlaamse **gij-vorm** ("Hebt gij een idee?") past bij gesproken content zoals YouTube-video's en social media, waar het warmer en persoonlijker mag. Meng de twee niet binnen één tekst. Schrijf in de ik-vorm namens Andy ("Ik maak...").
 - Korte zinnen, concrete woorden: noem de houtsoort, de verbinding en de maat.
 - Vaktermen mogen, maar leg ze één keer uit ("een zwaluwstaartverbinding: twee delen die als puzzelstukken in elkaar haken, zonder schroeven").
 - Geen marketingtaal zonder bewijs: liever "massief eiken, 4 cm dik" dan "topkwaliteit".
 
-| Doen                                                                        | Niet doen                                      |
-| --------------------------------------------------------------------------- | ---------------------------------------------- |
-| "Ik bouw je kast op de millimeter, rond je schuine wand."                   | "Wij leveren premium maatwerkoplossingen."     |
-| "Deze tafel is van massief eiken, verbonden met pen en gat."                | "Ongeëvenaarde kwaliteit en vakmanschap!"      |
-| "Stuur een schets of foto. Ik denk mee en kom bij je langs om op te meten." | "Neem vrijblijvend contact op voor meer info." |
+| Doen                                                                              | Niet doen                                      |
+| --------------------------------------------------------------------------------- | ---------------------------------------------- |
+| "Ik bouw uw kast op de millimeter, rond uw schuine wand."                         | "Wij leveren premium maatwerkoplossingen."     |
+| "Deze tafel is van massief eiken, verbonden met pen en gat."                      | "Ongeëvenaarde kwaliteit en vakmanschap!"      |
+| "Stuur gerust een schets of foto. Ik denk mee en kom bij u langs om op te meten." | "Neem vrijblijvend contact op voor meer info." |
 
 ### English
 
