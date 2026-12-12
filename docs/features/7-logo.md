@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/7
 - Epic: merk
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, sectie 6 (Epic 0); merk: `docs/brand/merk.md`
-- Status: concepten klaar, wacht op keuze
+- Status: in uitvoering
 
 ## User story
 
@@ -12,10 +12,10 @@ Als Andy wil ik een sterk, modern logo met een ambachtelijke hint, zodat mijn be
 ## Acceptatiecriteria
 
 - [x] 3 concepten (plus een vierde combinatieconcept) als SVG op een moodpagina (`/brand/logo-concepten/`, noindex)
-- [ ] Na keuze: definitief logo in varianten (horizontaal, gestapeld, beeldmerk los, monochroom licht/donker)
-- [ ] Favicon en app-icons, YouTube-profielfoto en -banner
+- [x] Na keuze (concept 4): definitief logo in varianten (horizontaal, gestapeld, beeldmerk los, monochroom licht/donker)
+- [x] Favicon en app-icons, YouTube-profielfoto en -banner
 - [x] Leesbaar op 16 px en groot (getoond per concept)
-- [ ] Advies vastgelegd: merkcheck (BOIP) vóór drukwerk/belettering
+- [x] Advies vastgelegd: merkcheck (BOIP) vóór drukwerk/belettering (`docs/brand/logo.md`)
 
 ## Scope
 
@@ -41,3 +41,6 @@ Als Andy wil ik een sterk, modern logo met een ambachtelijke hint, zodat mijn be
 
 - **Beeldmerken als componenten met `currentColor`,** zodat ze in elke kleur en grootte werken en later bruikbaar zijn als zwevende iconen of animatie.
 - **Een eerste versie van concept 1** (de A als zwaluwstaart-pen) is na visuele controle vervangen. De zwaluwstaart was daarin niet herkenbaar.
+- **Keuze: concept 4 (AT-zwaluwstaart),** gekozen door de gebruiker op 2026-12-12.
+- **Woordmerk** in Fraunces 500 met de ondertitel in Inter 500, met opentype.js omgezet naar paden. #8 bouwt de typografie hierop verder.
+- **Alle logobestanden worden gegenereerd** met `pnpm brand:genereer`, zodat varianten altijd consistent zijn. De kleuren staan als hex in de bestanden, omdat librsvg (sharp) en oudere tools geen OKLCH kennen.
