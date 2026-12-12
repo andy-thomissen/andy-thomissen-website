@@ -1,0 +1,65 @@
+---
+import MerkAtZwaluwstaart from '../brand/MerkAtZwaluwstaart.astro';
+import Taalwisselaar from './Taalwisselaar.astro';
+import { SITE_NAME } from '../../lib/site';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+import type { Alternatieven } from '../../lib/i18n/alternatieven';
+
+interface Props {
+  taal: Taal;
+  alternatieven: Alternatieven;
+}
+const { taal, alternatieven } = Astro.props;
+const home = taal === 'nl' ? '/' : `/${taal}/`;
+const teksten = t(taal);
+---
+
+<header class="kop">
+  <a class="merklink" href={home} aria-label={teksten.naarHome}>
+    <span class="merkteken" aria-hidden="true">
+      <MerkAtZwaluwstaart tweekleurig size="100%" />
+    </span>
+    <span class="merknaam" aria-hidden="true">
+      {SITE_NAME}
+    </span>
+  </a>
+  <Taalwisselaar taal={taal} alternatieven={alternatieven} />
+</header>
+
+<style>
+  @layer componenten {
+    .kop {
+      container-type: inline-size;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ruimte-s);
+      padding: var(--ruimte-xs) var(--kantlijn);
+      border-block-end: var(--rand-dun) solid var(--kleur-rand);
+    }
+    .merklink {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ruimte-2xs);
+      min-block-size: var(--doel-min);
+      color: var(--kleur-tekst);
+      text-decoration: none;
+    }
+    .merkteken {
+      inline-size: 2.25rem;
+    }
+    .merknaam {
+      font-family: var(--font-display);
+      font-size: var(--tekst-l);
+      font-weight: var(--gewicht-medium);
+      white-space: nowrap;
+    }
+    /* Op heel smalle schermen alleen het beeldmerk; de naam staat in het aria-label. */
+    @container (inline-size < 22rem) {
+      .merknaam {
+        display: none;
+      }
+    }
+  }
+</style>

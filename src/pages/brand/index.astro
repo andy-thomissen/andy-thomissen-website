@@ -1,6 +1,6 @@
 ---
-import { pageTitle, SITE_NAME } from '../../lib/site';
-import Stijlen from '../../components/basis/Stijlen.astro';
+import Basis from '../../layouts/Basis.astro';
+import { SITE_NAME } from '../../lib/site';
 import Icoon from '../../components/icoon/Icoon.astro';
 import { ICONEN, type IcoonNaam } from '../../components/icoon/iconen';
 import { tokens } from '../../lib/tokens';
@@ -63,202 +63,197 @@ const TYPESCHAAL = ['5xl', '4xl', '3xl', '2xl', 'xl', 'l', 'm', 's', 'xs'] as co
 const iconen = Object.keys(ICONEN) as IcoonNaam[];
 ---
 
-<html lang="nl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Stijlen />
-    <meta name="robots" content="noindex" />
-    <title>{pageTitle('Brandguide')}</title>
-  </head>
-  <body>
-    <main class="gids">
-      <header class="kop">
-        <h1>Brandguide</h1>
-        <p>
-          Alle merkregels van {SITE_NAME} op één plek: voor de website, YouTube, drukwerk en
-          iedereen die met het merk werkt. De kleuren en maten hieronder komen rechtstreeks uit de
-          design tokens van de site.
-        </p>
-      </header>
+<Basis
+  taal="nl"
+  titel="Brandguide"
+  beschrijving="Merkregels van Atelier Thomissen: logo, kleur, typografie, iconen en tone of voice."
+  alternatieven={{ nl: '/brand/' }}
+  noindex
+>
+  <div class="gids">
+    <header class="kop">
+      <h1>Brandguide</h1>
+      <p>
+        Alle merkregels van {SITE_NAME} op één plek: voor de website, YouTube, drukwerk en iedereen
+        die met het merk werkt. De kleuren en maten hieronder komen rechtstreeks uit de design
+        tokens van de site.
+      </p>
+    </header>
 
-      <section aria-labelledby="merk">
-        <h2 id="merk">Merk</h2>
-        <blockquote class="essentie">Modern maatwerk, met de hand van een ambachtsman.</blockquote>
-        <p>
-          Eigentijdse meubels en interieurs, gebouwd zoals vroeger: met echte houtverbindingen, de
-          schaaf in de hand en aandacht voor elke nerf. De zwaluwstaart is de handtekening.
-        </p>
-        <ul class="waarden">
-          <li>
-            <strong>Eerlijk materiaal:</strong> massief hout waar het kan, en uitleg waarom.
-          </li>
-          <li>
-            <strong>Vakmanschap:</strong> verbindingen die kloppen, afwerking tot in de details.
-          </li>
-          <li>
-            <strong>Echt op maat:</strong> ontworpen rond de ruimte en de wens van de klant.
-          </li>
-          <li>
-            <strong>Open over het proces:</strong> laten zien hoe iets gemaakt wordt.
-          </li>
-          <li>
-            <strong>Duurzaam:</strong> gemaakt om lang mee te gaan en te repareren.
-          </li>
-        </ul>
-      </section>
+    <section aria-labelledby="merk">
+      <h2 id="merk">Merk</h2>
+      <blockquote class="essentie">Modern maatwerk, met de hand van een ambachtsman.</blockquote>
+      <p>
+        Eigentijdse meubels en interieurs, gebouwd zoals vroeger: met echte houtverbindingen, de
+        schaaf in de hand en aandacht voor elke nerf. De zwaluwstaart is de handtekening.
+      </p>
+      <ul class="waarden">
+        <li>
+          <strong>Eerlijk materiaal:</strong> massief hout waar het kan, en uitleg waarom.
+        </li>
+        <li>
+          <strong>Vakmanschap:</strong> verbindingen die kloppen, afwerking tot in de details.
+        </li>
+        <li>
+          <strong>Echt op maat:</strong> ontworpen rond de ruimte en de wens van de klant.
+        </li>
+        <li>
+          <strong>Open over het proces:</strong> laten zien hoe iets gemaakt wordt.
+        </li>
+        <li>
+          <strong>Duurzaam:</strong> gemaakt om lang mee te gaan en te repareren.
+        </li>
+      </ul>
+    </section>
 
-      <section aria-labelledby="logo">
-        <h2 id="logo">Logo</h2>
-        <p>
-          Het beeldmerk is een zwaluwstaartverbinding: de A is de pen, de T de staart. Hun schuine
-          kanten grijpen in elkaar.
-        </p>
-        <div class="logo-raster">
-          <figure class="logo-vlak">
-            <img
-              src="/brand/logo/logo-horizontaal.svg"
-              width={horizontaal.b}
-              height={horizontaal.h}
-              alt={`${SITE_NAME}, logo horizontaal`}
-            />
-            <figcaption>Horizontaal, op licht</figcaption>
-          </figure>
-          <figure class="logo-vlak donker">
-            <img
-              src="/brand/logo/logo-horizontaal-licht.svg"
-              width={horizontaal.b}
-              height={horizontaal.h}
-              alt={`${SITE_NAME}, logo horizontaal voor donkere achtergrond`}
-            />
-            <figcaption>Horizontaal, op donker</figcaption>
-          </figure>
-          <figure class="logo-vlak">
-            <img
-              src="/brand/logo/logo-gestapeld.svg"
-              width={gestapeld.b}
-              height={gestapeld.h}
-              alt={`${SITE_NAME}, logo gestapeld`}
-              class="gestapeld"
-            />
-            <figcaption>Gestapeld</figcaption>
-          </figure>
-        </div>
-        <h3>Regels</h3>
-        <ul>
-          <li>Laat rond het logo minimaal de breedte van de T-balk vrij (vrije ruimte).</li>
-          <li>Beeldmerk niet kleiner dan 16 px, horizontaal logo niet smaller dan 140 px.</li>
+    <section aria-labelledby="logo">
+      <h2 id="logo">Logo</h2>
+      <p>
+        Het beeldmerk is een zwaluwstaartverbinding: de A is de pen, de T de staart. Hun schuine
+        kanten grijpen in elkaar.
+      </p>
+      <div class="logo-raster">
+        <figure class="logo-vlak">
+          <img
+            src="/brand/logo/logo-horizontaal.svg"
+            width={horizontaal.b}
+            height={horizontaal.h}
+            alt={`${SITE_NAME}, logo horizontaal`}
+          />
+          <figcaption>Horizontaal, op licht</figcaption>
+        </figure>
+        <figure class="logo-vlak donker">
+          <img
+            src="/brand/logo/logo-horizontaal-licht.svg"
+            width={horizontaal.b}
+            height={horizontaal.h}
+            alt={`${SITE_NAME}, logo horizontaal voor donkere achtergrond`}
+          />
+          <figcaption>Horizontaal, op donker</figcaption>
+        </figure>
+        <figure class="logo-vlak">
+          <img
+            src="/brand/logo/logo-gestapeld.svg"
+            width={gestapeld.b}
+            height={gestapeld.h}
+            alt={`${SITE_NAME}, logo gestapeld`}
+            class="gestapeld"
+          />
+          <figcaption>Gestapeld</figcaption>
+        </figure>
+      </div>
+      <h3>Regels</h3>
+      <ul>
+        <li>Laat rond het logo minimaal de breedte van de T-balk vrij (vrije ruimte).</li>
+        <li>Beeldmerk niet kleiner dan 16 px, horizontaal logo niet smaller dan 140 px.</li>
+        <li>
+          Niet vervormen, draaien of de A en T los van elkaar gebruiken. Geen andere kleuren, geen
+          schaduwen of effecten.
+        </li>
+        <li>Laat vóór drukwerk, belettering of merkregistratie een merkcheck doen bij het BOIP.</li>
+      </ul>
+      <h3>Downloads</h3>
+      <ul class="downloads">
+        {DOWNLOADS.map(([naam, href]) => (
           <li>
-            Niet vervormen, draaien of de A en T los van elkaar gebruiken. Geen andere kleuren, geen
-            schaduwen of effecten.
+            <a href={href} download>
+              {naam}
+            </a>
           </li>
-          <li>
-            Laat vóór drukwerk, belettering of merkregistratie een merkcheck doen bij het BOIP.
-          </li>
-        </ul>
-        <h3>Downloads</h3>
-        <ul class="downloads">
-          {DOWNLOADS.map(([naam, href]) => (
-            <li>
-              <a href={href} download>
-                {naam}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="kleur">
-        <h2 id="kleur">Kleur</h2>
-        <p>
-          Kleuren in OKLCH. Het getal achter elke kleur is het contrast met de achtergrond (minimaal
-          4,5:1 voor tekst, 3:1 voor grote tekst en vormen). Hout is een merkkleur voor vormen en
-          grote tekst. Kleine tekst en links gebruiken het donkere hout.
-        </p>
-        {[
-          ['Licht', '', licht],
-          ['Donker (secties met .donker)', 'donker', donker],
-        ].map(([titel, klasse, set]) => (
-          <div class:list={['stalen-blok', klasse as string]}>
-            <h3>{titel as string}</h3>
-            <ul class="stalen">
-              {stalen(set as Record<string, string>).map((s) => (
-                <li class="staal" data-token={s.token}>
-                  <span class="kleurvlak" style={`background:var(${s.token})`} />
-                  <strong>{s.naam}</strong>
-                  <code>{s.token}</code>
-                  <code>{s.waarde}</code>
-                  {VLAKKEN.has(s.token) ? (
-                    <span>vlakkleur</span>
-                  ) : (
-                    <span>
-                      <span class="visueel-verborgen">contrast met de achtergrond: </span>
-                      {s.contrast}:1
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
         ))}
-      </section>
+      </ul>
+    </section>
 
-      <section aria-labelledby="typografie">
-        <h2 id="typografie">Typografie</h2>
-        <p>
-          <strong>Fraunces</strong> voor koppen en het woordmerk, <strong>Inter</strong> voor tekst
-          en bediening. Beide zelf gehost en vloeiend meeschalend tussen telefoon en breed scherm.
-        </p>
-        <ul class="typeschaal">
-          {TYPESCHAAL.map((stap, i) => (
-            <li style={`font-size:var(--tekst-${stap})`} class={i < 5 ? 'display' : ''}>
-              <code>--tekst-{stap}</code>
-              <span>{i < 5 ? 'Massief eiken tafel' : 'Ik bouw uw kast op de millimeter.'}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="iconen">
-        <h2 id="iconen">Iconen</h2>
-        <p>
-          {iconen.length} eigen iconen in één lijnstijl.{' '}
-          <a href="/brand/iconen/">Bekijk de hele iconset</a>.
-        </p>
-        <div class="iconenrij" aria-hidden="true">
-          {iconen.map((naam) => (
-            <Icoon naam={naam} grootte="2rem" />
-          ))}
+    <section aria-labelledby="kleur">
+      <h2 id="kleur">Kleur</h2>
+      <p>
+        Kleuren in OKLCH. Het getal achter elke kleur is het contrast met de achtergrond (minimaal
+        4,5:1 voor tekst, 3:1 voor grote tekst en vormen). Hout is een merkkleur voor vormen en
+        grote tekst. Kleine tekst en links gebruiken het donkere hout.
+      </p>
+      {[
+        ['Licht', '', licht],
+        ['Donker (secties met .donker)', 'donker', donker],
+      ].map(([titel, klasse, set]) => (
+        <div class:list={['stalen-blok', klasse as string]}>
+          <h3>{titel as string}</h3>
+          <ul class="stalen">
+            {stalen(set as Record<string, string>).map((s) => (
+              <li class="staal" data-token={s.token}>
+                <span class="kleurvlak" style={`background:var(${s.token})`} />
+                <strong>{s.naam}</strong>
+                <code>{s.token}</code>
+                <code>{s.waarde}</code>
+                {VLAKKEN.has(s.token) ? (
+                  <span>vlakkleur</span>
+                ) : (
+                  <span>
+                    <span class="visueel-verborgen">contrast met de achtergrond: </span>
+                    {s.contrast}:1
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      ))}
+    </section>
 
-      <section aria-labelledby="toon">
-        <h2 id="toon">Tone of voice</h2>
-        <p>
-          Vakkundig maar niet belerend, nuchter en Limburgs-warm, precies. Websiteteksten in de{' '}
-          <strong>u-vorm</strong>, in de ik-vorm namens Andy. De gij-vorm alleen in video en op
-          social media.
-        </p>
-        <div class="toon-raster">
-          <div>
-            <h3>Doen</h3>
-            <ul>
-              <li>"Ik bouw uw kast op de millimeter, rond uw schuine wand."</li>
-              <li>"Deze tafel is van massief eiken, verbonden met pen en gat."</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Niet doen</h3>
-            <ul>
-              <li>"Wij leveren premium maatwerkoplossingen."</li>
-              <li>"Ongeëvenaarde kwaliteit en vakmanschap!"</li>
-            </ul>
-          </div>
+    <section aria-labelledby="typografie">
+      <h2 id="typografie">Typografie</h2>
+      <p>
+        <strong>Fraunces</strong> voor koppen en het woordmerk, <strong>Inter</strong> voor tekst en
+        bediening. Beide zelf gehost en vloeiend meeschalend tussen telefoon en breed scherm.
+      </p>
+      <ul class="typeschaal">
+        {TYPESCHAAL.map((stap, i) => (
+          <li style={`font-size:var(--tekst-${stap})`} class={i < 5 ? 'display' : ''}>
+            <code>--tekst-{stap}</code>
+            <span>{i < 5 ? 'Massief eiken tafel' : 'Ik bouw uw kast op de millimeter.'}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="iconen">
+      <h2 id="iconen">Iconen</h2>
+      <p>
+        {iconen.length} eigen iconen in één lijnstijl.{' '}
+        <a href="/brand/iconen/">Bekijk de hele iconset</a>.
+      </p>
+      <div class="iconenrij" aria-hidden="true">
+        {iconen.map((naam) => (
+          <Icoon naam={naam} grootte="2rem" />
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="toon">
+      <h2 id="toon">Tone of voice</h2>
+      <p>
+        Vakkundig maar niet belerend, nuchter en Limburgs-warm, precies. Websiteteksten in de{' '}
+        <strong>u-vorm</strong>, in de ik-vorm namens Andy. De gij-vorm alleen in video en op social
+        media.
+      </p>
+      <div class="toon-raster">
+        <div>
+          <h3>Doen</h3>
+          <ul>
+            <li>"Ik bouw uw kast op de millimeter, rond uw schuine wand."</li>
+            <li>"Deze tafel is van massief eiken, verbonden met pen en gat."</li>
+          </ul>
         </div>
-      </section>
-    </main>
-  </body>
-</html>
+        <div>
+          <h3>Niet doen</h3>
+          <ul>
+            <li>"Wij leveren premium maatwerkoplossingen."</li>
+            <li>"Ongeëvenaarde kwaliteit en vakmanschap!"</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</Basis>
 
 <style>
   @layer componenten {

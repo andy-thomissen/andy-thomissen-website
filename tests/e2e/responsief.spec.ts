@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { PAGINAS } from './paginas';
+import { FOUTPAGINAS, PAGINAS } from './paginas';
 
 // Breedtes: kleinste telefoon (WCAG reflow), tablet staand en desktop.
 const BREEDTES = [320, 768, 1280];
@@ -11,7 +11,7 @@ test.describe('geen horizontaal scrollen', () => {
     'alleen desktop-chromium',
   );
 
-  for (const pad of PAGINAS) {
+  for (const pad of [...PAGINAS, ...FOUTPAGINAS]) {
     for (const breedte of BREEDTES) {
       test(`${pad} op ${breedte} px`, async ({ page }) => {
         await page.setViewportSize({ width: breedte, height: 900 });

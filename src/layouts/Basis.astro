@@ -1,0 +1,91 @@
+---
+// Basislayout voor elke pagina: head (SEO, hreflang), skip-link, header, main en footer.
+import Stijlen from '../components/basis/Stijlen.astro';
+import Kop from '../components/basis/Kop.astro';
+import Voet from '../components/basis/Voet.astro';
+import { pageTitle } from '../lib/site';
+import { HTML_LANG, type Taal } from '../lib/i18n/talen';
+import { t } from '../lib/i18n/teksten';
+import { absoluteUrl, hreflangLinks, type Alternatieven } from '../lib/i18n/alternatieven';
+
+interface Props {
+  taal: Taal;
+  /** Paginatitel zonder sitenaam; leeg voor de homepagina. */
+  titel?: string;
+  beschrijving: string;
+  /** Pad van deze pagina per taal. De huidige taal is verplicht. */
+  alternatieven: Alternatieven;
+  noindex?: boolean;
+  /** Foutpagina (404): geen canonical en geen hreflang, want /404/ antwoordt met status 200. */
+  foutpagina?: boolean;
+}
+
+const {
+  taal,
+  titel,
+  beschrijving,
+  alternatieven,
+  noindex = false,
+  foutpagina = false,
+} = Astro.props;
+const site = Astro.site!;
+const eigenPad = alternatieven[taal] ?? Astro.url.pathname;
+const teksten = t(taal);
+---
+
+<html lang={HTML_LANG[taal]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Stijlen />
+    <title>{pageTitle(titel)}</title>
+    <meta name="description" content={beschrijving} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!foutpagina && <link rel="canonical" href={absoluteUrl(eigenPad, site)} />}
+    {(foutpagina ? [] : hreflangLinks(alternatieven, site)).map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={href} />
+    ))}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <a class="skip-link" href="#inhoud">
+      {teksten.naarInhoud}
+    </a>
+    <Kop taal={taal} alternatieven={alternatieven} />
+    <main id="inhoud" tabindex="-1">
+      <slot />
+    </main>
+    <Voet taal={taal} />
+  </body>
+</html>
+
+<style>
+  @layer componenten {
+    body {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    main:focus {
+      outline: none;
+    }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: var(--ruimte-s);
+      inset-block-start: var(--ruimte-s);
+      z-index: 100;
+      padding: var(--ruimte-2xs) var(--ruimte-s);
+      background: var(--kleur-knop);
+      color: var(--kleur-knop-tekst);
+      border-radius: var(--radius-m);
+      transform: translateY(-200%);
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      transform: none;
+    }
+  }
+</style>

@@ -1,53 +1,13 @@
 ---
-import { pageTitle, SITE_NAME } from '../lib/site';
-import Stijlen from '../components/basis/Stijlen.astro';
-import MerkAtZwaluwstaart from '../components/brand/MerkAtZwaluwstaart.astro';
+import Basis from '../layouts/Basis.astro';
+import Placeholder from '../components/basis/Placeholder.astro';
 ---
 
-<html lang="nl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Stijlen />
-    <meta name="robots" content="noindex" />
-    <title>{pageTitle()}</title>
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-  </head>
-  <body>
-    <main class="placeholder">
-      <div class="merk" aria-hidden="true">
-        <MerkAtZwaluwstaart tweekleurig size="100%" />
-      </div>
-      <h1>{SITE_NAME}</h1>
-      <p class="ondertitel">Schrijnwerk &amp; maatmeubelen</p>
-      <p>Website in opbouw.</p>
-    </main>
-  </body>
-</html>
-
-<style>
-  @layer componenten {
-    .placeholder {
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: var(--ruimte-s);
-      min-block-size: 100dvh;
-      padding: var(--kantlijn);
-      text-align: center;
-    }
-    .merk {
-      inline-size: clamp(4.5rem, 3rem + 8vw, 8rem);
-      margin-block-end: var(--ruimte-xs);
-    }
-    .ondertitel {
-      font-size: var(--tekst-s);
-      letter-spacing: var(--letterspatie-kapitaal);
-      text-transform: uppercase;
-      color: var(--kleur-tekst-zacht);
-    }
-  }
-</style>
+<Basis
+  taal="nl"
+  beschrijving="Atelier Thomissen: schrijnwerk en maatmeubelen uit Veldwezelt (Lanaken). Website in opbouw."
+  alternatieven={{ nl: '/', en: '/en/' }}
+  noindex
+>
+  <Placeholder taal="nl" />
+</Basis>
