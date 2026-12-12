@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4321;
+// Eigen poort, zodat een draaiende `pnpm dev` (4321) nooit per ongeluk getest wordt.
+const PORT = 4322;
 
 export default defineConfig({
   testDir: 'tests/e2e',
