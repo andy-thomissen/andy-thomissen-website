@@ -17,7 +17,7 @@ describe('docs/features/INDEX.md', () => {
     for (const file of featureSpecs()) {
       const issue = file.match(/^(\d+)-/)?.[1];
       expect(issue, `bestandsnaam zonder issuenummer: ${file}`).toBeDefined();
-      expect(index, `#${issue} ontbreekt in INDEX.md`).toMatch(new RegExp(`#${issue}(?!\d)`));
+      expect(index, `#${issue} ontbreekt in INDEX.md`).toMatch(new RegExp(`#${issue}(?![0-9])`));
       expect(index, `${file} ontbreekt in INDEX.md`).toContain(`(${file})`);
     }
   });
