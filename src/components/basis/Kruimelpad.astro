@@ -1,6 +1,7 @@
 ---
 // Zichtbaar kruimelpad plus JSON-LD BreadcrumbList. Laatste stap = huidige pagina.
 import { absoluteUrl } from '../../lib/i18n/alternatieven';
+import { jsonLd } from '../../lib/seo/jsonld';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
 
@@ -38,7 +39,7 @@ const data = {
     ))}
   </ol>
 </nav>
-<script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\u003c')} />
+<script type="application/ld+json" set:html={jsonLd(data)} />
 <style>
   @layer componenten {
     .kruimelpad {
@@ -53,7 +54,7 @@ const data = {
       padding: 0;
     }
     li:not(:last-child)::after {
-      content: '/';
+      content: '/' / '';
       margin-inline-start: var(--ruimte-2xs);
       color: var(--kleur-tekst-zacht);
     }

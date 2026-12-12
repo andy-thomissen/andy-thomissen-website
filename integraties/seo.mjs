@@ -42,8 +42,9 @@ function ogSvg(titel) {
   const B = 1200;
   const H = 630;
   const marge = 80;
-  const regels = titelRegels(titel, 22, 3);
   const grootte = 76;
+  const meet = (tekst) => tekstPad(FRAUNCES, tekst, grootte, { spatiering: -0.01 }).breedte;
+  const regels = titelRegels(titel, B - 2 * marge, 3, meet);
   const regelHoogte = 88;
   const merkH = 90;
   let inhoud =

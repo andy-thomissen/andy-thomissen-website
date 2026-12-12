@@ -52,3 +52,8 @@ Als Andy wil ik dat zoekmachines elke pagina goed begrijpen en tonen, zodat ik h
   - JSON-LD `BreadcrumbList` met absolute URL's;
   - niet op de homepagina.
 - **Gedeelde merkbouwstenen** (`scripts/brand/merk-svg.mjs`) voor de logoset en de OG-afbeeldingen. Na de refactor is de logoset byte-voor-byte identiek.
+- **Review verwerkt:**
+  - **Veilige JSON-LD** via `src/lib/seo/jsonld.ts`: `<` en U+2028/2029 worden ge-escapet, met tests op `</script>`. De backslash wordt met `fromCharCode` opgebouwd, omdat een escape in de broncode twee keer ongemerkt werd omgezet in het teken zelf.
+  - **OG-titel afgebroken op gemeten letterbreedte** (Fraunces 76 px, maximaal 1040 px), niet op aantal tekens.
+  - **Een e2e-test controleert voor elke pagina** dat de OG-afbeelding bestaat.
+  - **Het scheidingsteken in het kruimelpad** wordt niet voorgelezen.

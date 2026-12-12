@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
 import { SITE_URL } from '../../src/lib/site';
+import { PAGINAS } from './paginas';
 
 test.describe('technische SEO', () => {
   test.skip(({ isMobile }) => isMobile, 'apparaatonafhankelijk');
@@ -75,4 +76,18 @@ test('kruimelpad: zichtbaar en als BreadcrumbList', async ({ page }) => {
     name: 'Iconset',
     item: `${SITE_URL}/brand/iconen/`,
   });
+});
+
+test.describe('OG-afbeelding bestaat voor elke pagina', () => {
+  test.skip(({ isMobile }) => isMobile, 'apparaatonafhankelijk');
+  for (const pad of PAGINAS) {
+    test(pad, async ({ page, request }) => {
+      await page.goto(pad);
+      const beeld = await page.locator('meta[property="og:image"]').getAttribute('content');
+      expect(beeld).toBeTruthy();
+      const antwoord = await request.get(new URL(beeld!).pathname);
+      expect(antwoord.status(), beeld!).toBe(200);
+      expect(antwoord.headers()['content-type']).toContain('image/png');
+    });
+  }
 });

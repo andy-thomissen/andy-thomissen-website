@@ -31,3 +31,22 @@ describe('titelRegels', () => {
     ]);
   });
 });
+
+describe('titelRegels met gemeten breedte', () => {
+  // Breed teken W telt 3, de rest 1: zo simuleren we proportionele letters.
+  const meet = (tekst: string) => [...tekst].reduce((som, c) => som + (c === 'W' ? 3 : 1), 0);
+
+  it('breekt op gemeten breedte, niet op aantal tekens', () => {
+    expect(titelRegels('WWW aaa', 9, 3, meet)).toEqual(['WWW', 'aaa']);
+  });
+  it('elke regel past binnen de maximale breedte', () => {
+    const regels = titelRegels('WAAAAW WAAAAW WWWWWWWWWW aa', 10, 5, meet);
+    for (const regel of regels) expect(meet(regel)).toBeLessThanOrEqual(10);
+  });
+  it('kapt af zonder spatie voor de ellips', () => {
+    expect(titelRegels('een twee drie vier vijf', 9, 1)).toEqual(['een twee…']);
+  });
+  it('lege titel geeft geen regels', () => {
+    expect(titelRegels('   ', 10, 3)).toEqual([]);
+  });
+});
