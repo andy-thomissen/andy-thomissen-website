@@ -28,6 +28,11 @@ const namen = Object.keys(ICONEN) as IcoonNaam[];
         Met label (voor hulptechnologie): <Icoon naam="schaaf" label="Handschaaf" grootte="2rem" />
       </p>
 
+      <p data-inline-voorbeeld>
+        In lopende tekst staat een icoon gewoon op de regel <Icoon naam="zaag" /> en schaalt het mee
+        met de letters.
+      </p>
+
       <ul class="raster" role="list">
         {namen.map((naam) => (
           <li class="tegel" data-icoon={naam}>
@@ -41,11 +46,11 @@ const namen = Object.keys(ICONEN) as IcoonNaam[];
         ))}
       </ul>
 
-      <section class="donker strook" aria-label="Iconen op donker">
+      <div class="donker strook" aria-hidden="true">
         {namen.map((naam) => (
           <Icoon naam={naam} grootte="2rem" />
         ))}
-      </section>
+      </div>
     </main>
   </body>
 </html>

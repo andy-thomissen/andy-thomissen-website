@@ -14,4 +14,4 @@ Twintig eigen iconen in één lijnstijl: een raster van 24 × 24, lijn 1,5, rond
 | Hout en verbinding | zwaluwstaart, pen-en-gat, houtnerf, schaafkrul, jaarringen            |
 | Werk (diensten)    | kast, tafel, trap                                                     |
 
-Nieuwe iconen volgen dezelfde regels. De unittest (`src/components/icoon/iconen.test.ts`) controleert het raster en de naamgeving.
+Nieuwe iconen volgen dezelfde regels. De unittest (`src/components/icoon/iconen.test.ts`) controleert de naamgeving en de padsyntaxis. De e2e-test (`tests/e2e/iconen.spec.ts`) meet elk icoon in de browser (`getBBox`) en controleert dat het, inclusief lijndikte, binnen het raster van 24 × 24 valt.

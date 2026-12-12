@@ -24,7 +24,7 @@ describe('iconset', () => {
   });
 
   it.each(Object.entries(ICONEN))(
-    '%s heeft geldige paden binnen het 24x24-raster',
+    '%s heeft een geldige naam en padsyntaxis (raster: zie tests/e2e/iconen.spec.ts)',
     (naam, paden) => {
       expect(naam).toMatch(/^[a-z]+(-[a-z]+)*$/);
       expect(paden.length).toBeGreaterThan(0);

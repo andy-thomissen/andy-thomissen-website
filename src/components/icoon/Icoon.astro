@@ -33,3 +33,14 @@ const paden = ICONEN[naam];
     <path d={d} />
   ))}
 </svg>
+
+<style>
+  @layer componenten {
+    /* Inline in lopende tekst en knoppen; de reset maakt svg's anders block. */
+    .icoon {
+      display: inline-block;
+      vertical-align: -0.25em;
+      flex-shrink: 0;
+    }
+  }
+</style>
