@@ -8,4 +8,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #2    | CLAUDE.md en de featurewerkwijze | afgerond           | [2-claude-md-en-featurewerkwijze.md](2-claude-md-en-featurewerkwijze.md)   |
 | #4    | CI-kwaliteitspoort               | afgerond           | [4-ci-kwaliteitspoort.md](4-ci-kwaliteitspoort.md)                         |
 | #3    | Cloudflare-hosting en previews   | wacht op koppeling | [3-cloudflare-hosting-en-previews.md](3-cloudflare-hosting-en-previews.md) |
-| #5    | Merkfundament en tone of voice   | in uitvoering      | [5-merkfundament-en-tone-of-voice.md](5-merkfundament-en-tone-of-voice.md) |
+| #5    | Merkfundament en tone of voice   | afgerond           | [5-merkfundament-en-tone-of-voice.md](5-merkfundament-en-tone-of-voice.md) |
