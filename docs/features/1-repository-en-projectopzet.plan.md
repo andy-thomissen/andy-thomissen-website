@@ -34,9 +34,11 @@
 ### Task 1: Astro-scaffold met TypeScript strict
 
 **Files:**
+
 - Create: `package.json`, `pnpm-workspace.yaml` (alleen voor `onlyBuiltDependencies`), `astro.config.mjs`, `tsconfig.json`, `src/pages/index.astro`, `src/env.d.ts` (indien de template het levert), `.nvmrc`, `.editorconfig`, `.gitignore`, `.gitattributes`, `public/favicon.svg` (template-favicon mag)
 
 **Interfaces:**
+
 - Produces: scripts `dev`, `build`, `preview`, `check` (`astro check`)
 
 - [ ] **Step 1: Scaffold** met `pnpm create astro@latest . --template minimal --typescript strict --no-install --no-git --skip-houston` (de map bevat al `docs/`; zo nodig in een tijdelijke map scaffolden en de bestanden verplaatsen).
@@ -49,10 +51,12 @@
 ### Task 2: ESLint en Prettier
 
 **Files:**
+
 - Create: `eslint.config.js`, `.prettierrc.json`, `.prettierignore`
 - Modify: `package.json` (scripts, devDependencies)
 
 **Interfaces:**
+
 - Produces: scripts `lint` (`eslint .`), `format` (`prettier --write .`), `format:check` (`prettier --check .`)
 
 - [ ] **Step 1: Installeren.** `pnpm add -D eslint @eslint/js typescript-eslint eslint-plugin-astro prettier prettier-plugin-astro`
@@ -63,13 +67,16 @@
 ### Task 3: Vitest met de helper `pageTitle`
 
 **Files:**
+
 - Create: `vitest.config.ts` (via `getViteConfig` uit `astro/config`), `src/lib/site.ts`, `src/lib/site.test.ts`
 - Modify: `src/pages/index.astro` (title via `pageTitle()`), `package.json` (script `test`: `vitest run`)
 
 **Interfaces:**
+
 - Produces: `export const SITE_NAME = 'Andy Thomissen Schrijnwerk'` en `export function pageTitle(title?: string): string` in `src/lib/site.ts`. Wordt later gebruikt door #11 en #12.
 
 - [ ] **Step 1: Failing test.** Schrijf de tests in `src/lib/site.test.ts`:
+
 ```ts
 import { describe, it, expect } from 'vitest';
 import { pageTitle, SITE_NAME } from './site';
@@ -89,6 +96,7 @@ describe('pageTitle', () => {
   });
 });
 ```
+
 - [ ] **Step 2: Run** `pnpm add -D vitest`, dan `pnpm test`. Verwacht: FAIL, module `./site` niet gevonden.
 - [ ] **Step 3: Implementeer** `SITE_NAME` en `pageTitle` in `src/lib/site.ts`. Gebruik ze in `index.astro` als `<title>{pageTitle()}</title>`.
 - [ ] **Step 4: Run** `pnpm test && pnpm lint && pnpm check`. Verwacht: 4 tests PASS, lint en check zonder fouten.
@@ -97,10 +105,12 @@ describe('pageTitle', () => {
 ### Task 4: Playwright-smoke-test
 
 **Files:**
+
 - Create: `playwright.config.ts`, `tests/e2e/smoke.spec.ts`
 - Modify: `package.json` (script `test:e2e`: `playwright test`), `vitest.config.ts` (exclude `tests/e2e/**`)
 
 **Interfaces:**
+
 - Consumes: placeholderpagina uit Task 1 en 3
 - Produces: e2e-opzet die #4 (CI) aanroept met `pnpm test:e2e`
 
@@ -119,6 +129,7 @@ describe('pageTitle', () => {
 ### Task 5: README, push en pull request
 
 **Files:**
+
 - Create: `README.md`
 - Modify: `docs/features/1-repository-en-projectopzet.md` (acceptatiecriteria afvinken, status "klaar voor review")
 

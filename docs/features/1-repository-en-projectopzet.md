@@ -6,9 +6,11 @@
 - Status: in uitvoering
 
 ## User story
+
 Als ontwikkelaar wil ik een schone Astro-projectopzet in GitHub, zodat elke story op hetzelfde fundament bouwt.
 
 ## Acceptatiecriteria
+
 - [ ] Astro (actuele stabiele versie) met TypeScript strict en pnpm
 - [ ] ESLint, Prettier, Vitest en Playwright geïnstalleerd en met een voorbeeldtest werkend
 - [ ] `.gitignore`, `.editorconfig`, `.nvmrc` aanwezig
@@ -16,9 +18,11 @@ Als ontwikkelaar wil ik een schone Astro-projectopzet in GitHub, zodat elke stor
 - [ ] Lokale Git-config op naam van Andy en repo-lokale credential-helper gedocumenteerd
 
 ## Scope
+
 **Wel:** een lege maar werkende Astro-site (één placeholderpagina), tooling en scripts (`dev`, `build`, `preview`, `check`, `lint`, `format`, `test`, `test:e2e`), één unit-test en één e2e-smoke-test.
 
 **Niet (hoort bij andere issues):**
+
 - Cloudflare-adapter en deploy (#3)
 - CI-workflows (#4)
 - CLAUDE.md en de featurewerkwijze (#2)
@@ -27,6 +31,7 @@ Als ontwikkelaar wil ik een schone Astro-projectopzet in GitHub, zodat elke stor
 - Design tokens (#8)
 
 ## Keuzes
+
 - **Node:** de versie die lokaal draait (v26), vastgelegd in `.nvmrc`. Het pnpm-veld `packageManager` legt pnpm vast.
 - **Placeholderpagina:** neutraal en noindex, met alleen de werktitel. Geen verzonnen content.
 - **Playwright:** alleen Chromium, om de installatie licht te houden.
