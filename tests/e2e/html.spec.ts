@@ -6,7 +6,10 @@ test.describe('HTML-kwaliteit', () => {
 
   for (const pad of PAGINAS) {
     test(`${pad}: geen woorden die aan een inline-element vastplakken`, async ({ request }) => {
-      const html = await (await request.get(pad)).text();
+      const antwoord = await request.get(pad);
+      expect(antwoord.status()).toBe(200);
+      // Scripts, stijlen en inline SVG niet meetellen: daar gelden andere regels.
+      const html = (await antwoord.text()).replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, '');
       // Een letter direct gevolgd door <strong>, <em>, <a> of <code> betekent dat een spatie
       // is weggevallen (bijvoorbeeld door een regelafbreking vóór het element).
       const plakkers = [...html.matchAll(/\p{L}<(strong|em|a|code)[\s>]/gu)].map((m) =>

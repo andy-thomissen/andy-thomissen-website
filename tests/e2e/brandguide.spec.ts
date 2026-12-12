@@ -19,7 +19,7 @@ test.describe('brandguide', () => {
     const links = await page
       .locator('a[download]')
       .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!));
-    expect(links.length).toBeGreaterThanOrEqual(9);
+    expect(links).toHaveLength(10);
     for (const href of links) {
       const antwoord = await request.get(href);
       expect(antwoord.status(), href).toBe(200);

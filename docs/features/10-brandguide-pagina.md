@@ -28,3 +28,9 @@ Als Andy wil ik één pagina met al mijn merkregels, zodat ik (of een drukker of
 - **Kleurstalen en contrast komen uit `tokens.css`** via `tokens.ts`, dezelfde parser als de contrasttests. De brandguide kan dus nooit afwijken van de site.
 - **Logo's als `<img>` met de afmetingen uit hun viewBox,** zodat er geen layoutverschuiving is.
 - **Nieuwe test `tests/e2e/html.spec.ts`:** op deze pagina viel een spatie weg tussen tekst en een `<strong>` ("deu-vorm"). Die test bewaakt dit nu op elke pagina.
+- **Review verwerkt:**
+  - de tokenparser volgt nu de browser (een `var()` op `:root` erft de `:root`-waarde, ook in `.donker`) en negeert `:root` binnen `@media`, beide met tests;
+  - kleurstalen gebruiken `var(--token)`;
+  - contrast heeft een label voor screenreaders en vlakkleuren tonen geen contrast;
+  - duidelijkere downloadnamen;
+  - strengere tests.

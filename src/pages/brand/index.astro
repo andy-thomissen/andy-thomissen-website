@@ -20,6 +20,8 @@ const gestapeld = maat(logoGestapeld);
 const licht = tokens(tokensCss);
 const donker = tokens(tokensCss, '.donker');
 
+const VLAKKEN = new Set(['--kleur-achtergrond', '--kleur-vlak', '--kleur-vlak-subtiel']);
+
 const STALEN = [
   ['--kleur-achtergrond', 'Achtergrond'],
   ['--kleur-vlak', 'Vlak (kaarten)'],
@@ -45,8 +47,8 @@ const stalen = (set: Record<string, string>) =>
   }));
 
 const DOWNLOADS = [
-  ['Logo horizontaal (licht)', '/brand/logo/logo-horizontaal.svg'],
-  ['Logo horizontaal (donker)', '/brand/logo/logo-horizontaal-licht.svg'],
+  ['Logo horizontaal, voor lichte achtergrond', '/brand/logo/logo-horizontaal.svg'],
+  ['Logo horizontaal, voor donkere achtergrond', '/brand/logo/logo-horizontaal-licht.svg'],
   ['Logo gestapeld', '/brand/logo/logo-gestapeld.svg'],
   ['Beeldmerk tweekleurig', '/brand/logo/beeldmerk.svg'],
   ['Beeldmerk eenkleurig op licht', '/brand/logo/beeldmerk-mono-donker.svg'],
@@ -182,13 +184,18 @@ const iconen = Object.keys(ICONEN) as IcoonNaam[];
             <ul class="stalen">
               {stalen(set as Record<string, string>).map((s) => (
                 <li class="staal" data-token={s.token}>
-                  <span class="kleurvlak" style={`background:${s.waarde}`} />
+                  <span class="kleurvlak" style={`background:var(${s.token})`} />
                   <strong>{s.naam}</strong>
                   <code>{s.token}</code>
                   <code>{s.waarde}</code>
-                  <span>
-                    {s.token === '--kleur-achtergrond' ? 'referentie' : `${s.contrast}:1`}
-                  </span>
+                  {VLAKKEN.has(s.token) ? (
+                    <span>vlakkleur</span>
+                  ) : (
+                    <span>
+                      <span class="visueel-verborgen">contrast met de achtergrond: </span>
+                      {s.contrast}:1
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -215,8 +222,8 @@ const iconen = Object.keys(ICONEN) as IcoonNaam[];
       <section aria-labelledby="iconen">
         <h2 id="iconen">Iconen</h2>
         <p>
-          Twintig eigen iconen in één lijnstijl. <a href="/brand/iconen/">Bekijk de hele iconset</a>
-          .
+          {iconen.length} eigen iconen in één lijnstijl.{' '}
+          <a href="/brand/iconen/">Bekijk de hele iconset</a>.
         </p>
         <div class="iconenrij" aria-hidden="true">
           {iconen.map((naam) => (
