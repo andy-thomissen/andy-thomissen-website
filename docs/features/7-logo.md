@@ -27,7 +27,7 @@ Als Andy wil ik een sterk, modern logo met een ambachtelijke hint, zodat mijn be
 
 **Niet:**
 
-- definitieve kleuren en fonts (#8). Het woordmerk gebruikt nu tijdelijke systeemfonts;
+- definitieve kleuren en typografie voor de site (#8). Het woordmerk zelf is definitief: Fraunces en Inter, omgezet naar paden;
 - brandguide (#10).
 
 ## Concepten
@@ -44,3 +44,5 @@ Als Andy wil ik een sterk, modern logo met een ambachtelijke hint, zodat mijn be
 - **Keuze: concept 4 (AT-zwaluwstaart),** gekozen door de gebruiker op 2026-12-12.
 - **Woordmerk** in Fraunces 500 met de ondertitel in Inter 500, met opentype.js omgezet naar paden. #8 bouwt de typografie hierop verder.
 - **Alle logobestanden worden gegenereerd** met `pnpm brand:genereer`, zodat varianten altijd consistent zijn. De kleuren staan als hex in de bestanden, omdat librsvg (sharp) en oudere tools geen OKLCH kennen.
+- **Het Apple-icoon is vierkant en volledig dekkend.** iOS maskeert zelf en kleurt transparante hoeken anders zwart.
+- **Inter-kerning:** opentype.js volgt de GPOS-extensielookups van Inter niet, waardoor de ondertitel geen kerning krijgt. Met 0,2 em spatiëring in hoofdletters is het effect verwaarloosbaar. Dit is geaccepteerd.

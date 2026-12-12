@@ -89,7 +89,7 @@ const NAAM = 'Atelier Thomissen';
 const ONDERTITEL = 'SCHRIJNWERK & MAATMEUBELEN';
 
 function svg({ breedte, hoogte, inhoud, titel = NAAM }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r(breedte)} ${r(hoogte)}" width="${r(breedte)}" height="${r(hoogte)}" role="img" aria-labelledby="t"><title id="t">${titel}</title>${inhoud}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r(breedte)} ${r(hoogte)}" width="${r(breedte)}" height="${r(hoogte)}" role="img" aria-label="${titel}"><title>${titel}</title>${inhoud}</svg>\n`;
 }
 
 // ---------- Logo's ----------
@@ -192,13 +192,16 @@ function youtubeProfiel() {
 }
 
 // ---------- Favicons ----------
-function icoonSvg({ volvlak = false } = {}) {
+function icoonSvg({ volvlak = false, vierkant = false } = {}) {
   // volvlak: achtergrond tot de rand (maskable), merk binnen de veilige zone (80%).
   const merkH = volvlak ? 50 : 62;
   const merkB = (merkH * MERK.b) / MERK.h;
-  const achtergrond = volvlak
-    ? `<rect width="100" height="100" fill="${KLEUREN.creme}"/>`
-    : `<rect width="100" height="100" rx="22" fill="${KLEUREN.creme}"/>`;
+  // vierkant/volvlak: geen afgeronde hoeken, want iOS en Android maskeren zelf
+  // en kleuren transparante hoeken anders zwart in.
+  const achtergrond =
+    volvlak || vierkant
+      ? `<rect width="100" height="100" fill="${KLEUREN.creme}"/>`
+      : `<rect width="100" height="100" rx="22" fill="${KLEUREN.creme}"/>`;
   const inhoud =
     achtergrond +
     merkGroep({
@@ -295,7 +298,7 @@ for (const maat of [16, 32, 48]) {
   icoPngs.push({ maat, data });
 }
 schrijf('favicon.ico', ico(icoPngs));
-await png(favicon, 180, 180, 'apple-touch-icon.png');
+await png(icoonSvg({ vierkant: true }), 180, 180, 'apple-touch-icon.png');
 await png(favicon, 192, 192, 'icon-192.png');
 await png(favicon, 512, 512, 'icon-512.png');
 await png(icoonSvg({ volvlak: true }), 512, 512, 'icon-maskable-512.png');

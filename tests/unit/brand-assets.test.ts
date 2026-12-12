@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import sharp from 'sharp';
 
 const PUBLIC = join(process.cwd(), 'public');
 const lees = (pad: string) => readFileSync(join(PUBLIC, pad));
@@ -60,5 +61,41 @@ describe('logoset', () => {
     expect(bronnen).toEqual(
       expect.arrayContaining(['/icon-192.png', '/icon-512.png', '/icon-maskable-512.png']),
     );
+  });
+
+  it('apple-touch-icon is volledig dekkend (iOS kleurt transparantie zwart)', async () => {
+    const { data, info } = await sharp(join(PUBLIC, 'apple-touch-icon.png'))
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const alfa = (x: number, y: number) => data[(y * info.width + x) * info.channels + 3];
+    expect([alfa(0, 0), alfa(info.width - 1, 0), alfa(0, info.height - 1)]).toEqual([
+      255, 255, 255,
+    ]);
+  });
+
+  it('logobestanden gebruiken exact de paden van het beeldmerkcomponent', () => {
+    const component = readFileSync(
+      join(process.cwd(), 'src/components/brand/MerkAtZwaluwstaart.astro'),
+      'utf-8',
+    );
+    const paden = [...component.matchAll(/d="([^"]+)"/g)].map((m) => m[1]);
+    expect(paden).toHaveLength(2);
+    for (const bestand of [
+      'brand/logo/beeldmerk.svg',
+      'favicon.svg',
+      'brand/logo/logo-horizontaal.svg',
+    ]) {
+      const svg = lees(bestand).toString('utf-8');
+      for (const d of paden) expect(svg, `${bestand} wijkt af van het component`).toContain(d);
+    }
+  });
+
+  it('SVG-bestanden gebruiken aria-label in plaats van een gedeelde id', () => {
+    for (const pad of SVGS) {
+      const svg = lees(pad).toString('utf-8');
+      expect(svg).toMatch(/aria-label="Atelier Thomissen"/);
+      expect(svg).not.toMatch(/\sid="/);
+    }
   });
 });
