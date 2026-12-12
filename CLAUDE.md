@@ -37,7 +37,7 @@ De actieve story is het issuenummer in de huidige branch `feature/<issue#>-<slug
 1. Pak het eerstvolgende open issue van Fase 1 op, tenzij de gebruiker een ander issue noemt.
 2. Maak de branch `feature/<issue#>-<slug>` vanaf een actuele `main`.
 3. Werk de story uit (superpowers brainstorming waar er iets open ligt) en schrijf de spec in `docs/features/<issue#>-<slug>.md` (sjabloon: `docs/features/_TEMPLATE.md`), **niet** in het standaardpad `docs/superpowers/specs/`. Basis zijn het issue en het ontwerpdocument. Voeg de story toe aan `docs/features/INDEX.md`. Een test bewaakt dat.
-4. Schrijf het plan in `docs/features/<issue#>-<slug>.plan.md` (superpowers writing-plans, maar met dit pad in plaats van het standaardpad).
+4. Schrijf voor stories met meerdere codestappen het plan in `docs/features/<issue#>-<slug>.plan.md` (superpowers writing-plans, maar met dit pad in plaats van het standaardpad). Bij kleine stories (één of twee bestanden, of alleen documenten) volstaan de keuzes en de scope in de spec.
 5. Bouw volgens het plan, met TDD voor alle logica. Elk commitbericht eindigt op `(#<issue#>)`.
 6. Laat een verse reviewer de hele branch bekijken bij elke story met code of configuratie. Los kritieke en belangrijke bevindingen op. Stories met alleen merk- of contentdocumenten die de gebruiker inhoudelijk heeft goedgekeurd, hebben geen aparte codereview nodig.
 7. Zet de status in het featuredocument en in `INDEX.md` op afgerond. Open een PR naar `main` met het PR-sjabloon en `Closes #<issue#>`.
