@@ -40,3 +40,8 @@ playwright-report/
 .dev.vars*
 .secrets*
 lighthouse-rapport/
+
+# Sanity Studio
+studio/dist/
+studio/.sanity/
+studio/node_modules/
