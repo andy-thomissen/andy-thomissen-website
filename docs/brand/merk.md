@@ -1,6 +1,6 @@
-# Merkfundament: Andy Thomissen Schrijnwerk
+# Merkfundament: Atelier Thomissen
 
-> **Status: concept, ter goedkeuring door Andy.** Alles hieronder is een voorstel. Feiten over Andy (achtergrond, ervaring, opleiding) staan er bewust niet in, zolang hij ze niet zelf heeft aangeleverd. Die komen in de content-intake (#17).
+> **Status: goedgekeurd op 2026-12-12.** Merknaam: **Atelier Thomissen**, ondertitel "schrijnwerk & maatmeubelen", domein `atelierthomissen.be` (nog te registreren, #40). Feiten over Andy (achtergrond, ervaring, opleiding) staan er bewust niet in, zolang hij ze niet zelf heeft aangeleverd. Die komen in de content-intake (#17).
 
 ## 1. Merkessentie
 
@@ -69,7 +69,7 @@ Voor **mensen die iets willen dat precies past**, in hun huis en bij hun smaak, 
 
 ## 7. Naam en online aanwezigheid
 
-Werktitel: **Andy Thomissen Schrijnwerk**. Alternatieven om te overwegen:
+**Gekozen: Atelier Thomissen.** Hieronder staan ter documentatie de overwogen opties:
 
 | Naam                       | Gedachte erachter                                                  | .be\* | .com\* | YouTube-handle\* |
 | -------------------------- | ------------------------------------------------------------------ | ----- | ------ | ---------------- |

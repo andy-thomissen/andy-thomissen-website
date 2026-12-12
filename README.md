@@ -1,4 +1,4 @@
-# Andy Thomissen Schrijnwerk: website
+# Atelier Thomissen: website
 
 Website van Andy Thomissen, schrijnwerker in Veldwezelt (Lanaken, Belgisch Limburg). De site is gebouwd met **Astro** (statische HTML, sterk voor SEO en GEO). Later komen **Sanity** (CMS) en hosting op **Cloudflare** erbij.
 
