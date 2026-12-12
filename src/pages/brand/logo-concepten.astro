@@ -1,0 +1,257 @@
+---
+import { pageTitle } from '../../lib/site';
+import MerkZwaluwstaart from '../../components/brand/MerkZwaluwstaart.astro';
+import MerkSchaafkrul from '../../components/brand/MerkSchaafkrul.astro';
+import MerkBrandmerk from '../../components/brand/MerkBrandmerk.astro';
+import MerkAtZwaluwstaart from '../../components/brand/MerkAtZwaluwstaart.astro';
+
+const concepten = [
+  {
+    id: 'zwaluwstaart',
+    nummer: 1,
+    naam: 'Zwaluwstaartverbinding',
+    Merk: MerkZwaluwstaart,
+    woordmerk: 'woordmerk--kapitaal',
+    uitleg:
+      'Twee delen hout die met een zwaluwstaart in elkaar haken: de klassieke verbinding zonder schroeven, als strak, modern blok. Werkt in één kleur en tweekleurig (antraciet en hout).',
+  },
+  {
+    id: 'schaafkrul',
+    nummer: 2,
+    naam: 'Schaafkrul',
+    Merk: MerkSchaafkrul,
+    woordmerk: 'woordmerk--klein',
+    uitleg:
+      'Eén doorlopende lijn: een rechte plank die opkrult tot een schaafkrul. Verwijst naar het schaven met de hand. Licht en vriendelijk, werkt mooi als animatie op de site.',
+  },
+  {
+    id: 'brandmerk',
+    nummer: 3,
+    naam: 'AT-brandmerk',
+    Merk: MerkBrandmerk,
+    woordmerk: 'woordmerk--serif',
+    uitleg:
+      'Monogram AT als brandijzer, zoals een maker zijn naam in het hout brandt. De platte top van de A is tegelijk de dwarsbalk van de T. Klassiek en herkenbaar, ook als stempel op een meubel.',
+  },
+  {
+    id: 'at-zwaluwstaart',
+    nummer: 4,
+    naam: 'AT-zwaluwstaart',
+    Merk: MerkAtZwaluwstaart,
+    woordmerk: 'woordmerk--serif',
+    uitleg:
+      'De A is de pen, de T is de staart: precies de twee vormen van een zwaluwstaartverbinding. Hun schuine kanten grijpen in elkaar, en de opening onder in de A is zelf een kleine zwaluwstaart. Met kader werkt het ook als brandmerk.',
+  },
+];
+---
+
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{pageTitle('Logoconcepten')}</title>
+    <style>
+      @layer reset, basis, pagina;
+
+      @layer reset {
+        *,
+        *::before,
+        *::after {
+          box-sizing: border-box;
+          margin: 0;
+        }
+      }
+
+      @layer basis {
+        :root {
+          --hout: oklch(0.6 0.1 62);
+          --hout-licht: oklch(0.76 0.08 68);
+          --antraciet: oklch(0.24 0.01 60);
+          --creme: oklch(0.96 0.015 80);
+          --tekst: oklch(0.25 0.01 60);
+          --tekst-zacht: oklch(0.45 0.01 60);
+          color-scheme: light;
+          font-family: system-ui, sans-serif;
+          color: var(--tekst);
+          background: var(--creme);
+          line-height: 1.55;
+        }
+      }
+
+      @layer pagina {
+        main {
+          max-inline-size: 72rem;
+          margin-inline: auto;
+          padding: clamp(1.5rem, 4vw, 4rem);
+        }
+        header {
+          margin-block-end: 3rem;
+        }
+        h1 {
+          font-size: clamp(2rem, 5vw, 3.5rem);
+          line-height: 1.1;
+        }
+        header p {
+          max-inline-size: 60ch;
+          margin-block-start: 1rem;
+          color: var(--tekst-zacht);
+        }
+        .concept {
+          container-type: inline-size;
+          padding-block: 3rem;
+          border-block-start: 1px solid color-mix(in oklch, var(--tekst) 20%, transparent);
+        }
+        .concept h2 {
+          font-size: 1.5rem;
+        }
+        .concept > p {
+          max-inline-size: 60ch;
+          margin-block: 0.5rem 1.5rem;
+        }
+        .tegels {
+          display: grid;
+          gap: 1rem;
+          grid-template-columns: 1fr;
+        }
+        @container (inline-size > 40rem) {
+          .tegels {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+        .tegel {
+          display: grid;
+          place-items: center;
+          gap: 1rem;
+          min-block-size: 14rem;
+          padding: 2rem;
+          border-radius: 0.75rem;
+          background: white;
+          color: var(--antraciet);
+        }
+        .tegel--donker {
+          background: var(--antraciet);
+          color: var(--hout);
+        }
+        .tegel--hout {
+          background: var(--hout-licht);
+          color: var(--antraciet);
+        }
+        .lockup {
+          display: flex;
+          align-items: center;
+          gap: 0.9rem;
+        }
+        .woordmerk {
+          display: grid;
+          line-height: 1.15;
+        }
+        .woordmerk small {
+          font-size: 0.7rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+        }
+        .woordmerk--kapitaal strong {
+          font-family: Georgia, 'Times New Roman', serif;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          font-weight: 400;
+          font-size: 1.15rem;
+        }
+        .woordmerk--klein strong {
+          font-weight: 600;
+          font-size: 1.35rem;
+          letter-spacing: -0.01em;
+          text-transform: lowercase;
+        }
+        .woordmerk--serif strong {
+          font-family: Georgia, 'Times New Roman', serif;
+          font-weight: 400;
+          font-size: 1.4rem;
+        }
+        .klein {
+          display: flex;
+          align-items: end;
+          gap: 1.25rem;
+        }
+        .klein figure {
+          display: grid;
+          justify-items: center;
+          gap: 0.35rem;
+        }
+        .klein figcaption {
+          font-size: 0.75rem;
+        }
+        footer {
+          padding-block: 3rem;
+          color: var(--tekst-zacht);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Logoconcepten</h1>
+        <p>
+          <strong>Gekozen: concept 4, AT-zwaluwstaart.</strong> De uitgewerkte logoset staat in{' '}
+          <code>public/brand/</code>.
+        </p>
+        <p>
+          Vier richtingen voor het logo van Atelier Thomissen: modern, met een knipoog naar het
+          ambacht. Per concept ziet u het beeldmerk op licht en donker, met de naam erbij, en op
+          favicon-formaat. Kies er één. Daarna werken we het uit in alle varianten. De lettertypes
+          zijn hier nog tijdelijk; de definitieve typografie volgt in de huisstijl.
+        </p>
+      </header>
+
+      {concepten.map(({ id, nummer, naam, Merk, woordmerk, uitleg }) => (
+        <section class="concept" data-concept={id} aria-labelledby={`titel-${id}`}>
+          <h2 id={`titel-${id}`}>
+            Concept {nummer}: {naam}
+          </h2>
+          <p>{uitleg}</p>
+          <div class="tegels">
+            <div class="tegel">
+              <Merk
+                size={120}
+                title={`Concept ${nummer}, beeldmerk op licht`}
+                {...(id === 'zwaluwstaart' || id === 'at-zwaluwstaart'
+                  ? { tweekleurig: true }
+                  : {})}
+              />
+            </div>
+            <div class="tegel tegel--donker">
+              <Merk
+                size={120}
+                title={`Concept ${nummer}, beeldmerk op donker`}
+                {...(id === 'at-zwaluwstaart' ? { kader: true } : {})}
+              />
+            </div>
+            <div class="tegel tegel--hout">
+              <div class="lockup">
+                <Merk size={56} title={`Concept ${nummer}, met naam`} />
+                <span class={`woordmerk ${woordmerk}`}>
+                  <strong>Atelier Thomissen</strong>
+                  <small>schrijnwerk &amp; maatmeubelen</small>
+                </span>
+              </div>
+              <div class="klein">
+                {[16, 32, 64].map((px) => (
+                  <figure>
+                    <Merk size={px} title={`Concept ${nummer}, ${px} pixels`} />
+                    <figcaption>{px} px</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <footer>
+        <p>Interne pagina, niet zichtbaar in zoekmachines.</p>
+      </footer>
+    </main>
+  </body>
+</html>

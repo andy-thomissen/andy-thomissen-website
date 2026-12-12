@@ -10,3 +10,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #3    | Cloudflare-hosting en previews   | wacht op koppeling | [3-cloudflare-hosting-en-previews.md](3-cloudflare-hosting-en-previews.md) |
 | #5    | Merkfundament en tone of voice   | afgerond           | [5-merkfundament-en-tone-of-voice.md](5-merkfundament-en-tone-of-voice.md) |
 | #6    | Keyword- en contentplan          | afgerond           | [6-keyword-en-contentplan.md](6-keyword-en-contentplan.md)                 |
+| #7    | Logo                             | afgerond           | [7-logo.md](7-logo.md)                                                     |
