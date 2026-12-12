@@ -31,6 +31,7 @@ jobs:
       - run: pnpm test
       - run: pnpm --filter studio lint
       - run: pnpm --filter studio typecheck
+      - run: pnpm --filter studio test
       - run: pnpm --filter studio build
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium webkit

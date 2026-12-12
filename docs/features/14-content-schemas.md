@@ -11,12 +11,12 @@ Als Andy wil ik diensten, projecten, video's, FAQ, reviews, regio's, pagina's en
 
 ## Acceptatiecriteria
 
-- [ ] Schema's volgens ontwerp 5.3, met veld-niveau vertaling NL/EN
-- [ ] Verplichte alt-teksten bij afbeeldingen
-- [ ] Validatie (verplichte velden, lengte meta-teksten)
-- [ ] Reviews alleen met bron en datum
-- [ ] Site-instellingen met adres Kiezelweg 116, 3620 Veldwezelt, KBO-nummer, socials en YouTube
-- [ ] Previews/thumbnails in de Studio
+- [x] Schema's volgens ontwerp 5.3, met veld-niveau vertaling NL/EN
+- [x] Verplichte alt-teksten bij afbeeldingen
+- [x] Validatie (verplichte velden, lengte meta-teksten)
+- [x] Reviews alleen met bron en datum
+- [x] Site-instellingen met adres Kiezelweg 116, 3620 Veldwezelt, KBO-nummer, socials en YouTube
+- [x] Previews/thumbnails in de Studio
 
 ## Scope
 
@@ -41,3 +41,7 @@ Als Andy wil ik diensten, projecten, video's, FAQ, reviews, regio's, pagina's en
 - **Site-instellingen** als singleton (geen "nieuw"/"verwijderen"). Het adres staat als beginwaarde ingevuld. Het KBO-nummer wordt gecontroleerd op het formaat `0123.456.789` (10 cijfers, begint met 0 of 1). Het wordt niet ingevuld, want het is nog onbekend.
 - **Projecten** hebben een `opAanvraag`-vlag (maatwerk op verzoek), materialen, afmetingen, een optionele plaats, een datum, een of meer diensten en een optionele video. Video's hebben een YouTube-ID, met validatie op URL of ID.
 - **Geen eigen React-componenten:** alleen schema-opties (icons via `@sanity/icons` mogen wel, dat zijn componenten van Sanity zelf).
+- **Reviews vragen ook om toestemming van de klant** (verplicht vinkje), naast naam, bron en datum.
+- **KBO-validatie** controleert ook het modulo-97-controlegetal.
+- **Schemavalidatie in de test** via de officiële `validateSchema` en `groupProblems`. Een eerdere versie las een intern veld dat niet bestond en slaagde daardoor zonder iets te controleren. Er is aangetoond dat de test een onbekend type afvangt.
+- **`@sanity/icons` v4:** iconen worden per subpad geïmporteerd (`@sanity/icons/Wrench`).
