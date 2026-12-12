@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/7
 - Epic: merk
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, sectie 6 (Epic 0); merk: `docs/brand/merk.md`
-- Status: in uitvoering
+- Status: afgerond
 
 ## User story
 
