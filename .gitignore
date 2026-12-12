@@ -31,3 +31,12 @@ playwright-report/
 
 # superpowers werkmap
 .superpowers/
+
+# Lighthouse CI
+.lighthouseci/
+
+# Cloudflare build-output
+.cloudflare/
+.dev.vars*
+.secrets*
+lighthouse-rapport/

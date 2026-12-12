@@ -6,3 +6,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | ----- | -------------------------------- | -------- | ------------------------------------------------------------------------ |
 | #1    | Repository en projectopzet       | afgerond | [1-repository-en-projectopzet.md](1-repository-en-projectopzet.md)       |
 | #2    | CLAUDE.md en de featurewerkwijze | afgerond | [2-claude-md-en-featurewerkwijze.md](2-claude-md-en-featurewerkwijze.md) |
+| #4    | CI-kwaliteitspoort               | afgerond | [4-ci-kwaliteitspoort.md](4-ci-kwaliteitspoort.md)                       |

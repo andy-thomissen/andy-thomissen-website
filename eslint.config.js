@@ -13,6 +13,7 @@ export default defineConfig(
       'playwright-report/',
       'test-results/',
       '.superpowers/',
+      '.cloudflare/',
     ],
   },
   js.configs.recommended,
