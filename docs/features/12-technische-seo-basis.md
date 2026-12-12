@@ -12,9 +12,9 @@ Als Andy wil ik dat zoekmachines elke pagina goed begrijpen en tonen, zodat ik h
 ## Acceptatiecriteria
 
 - [x] Unieke title/description per pagina, canonical en hreflang (geleverd in #11, `Basis.astro`)
-- [ ] XML-sitemaps per taal en `robots.txt`
-- [ ] Open Graph/Twitter cards met automatisch gegenereerde OG-afbeeldingen in de huisstijl
-- [ ] Breadcrumbs (zichtbaar en als data)
+- [x] XML-sitemaps per taal en `robots.txt`
+- [x] Open Graph/Twitter cards met automatisch gegenereerde OG-afbeeldingen in de huisstijl
+- [x] Breadcrumbs (zichtbaar en als data)
 
 ## Scope
 
@@ -51,3 +51,4 @@ Als Andy wil ik dat zoekmachines elke pagina goed begrijpen en tonen, zodat ik h
   - zichtbaar boven de inhoud, als `nav` met `aria-label` en `aria-current="page"` op de laatste stap;
   - JSON-LD `BreadcrumbList` met absolute URL's;
   - niet op de homepagina.
+- **Gedeelde merkbouwstenen** (`scripts/brand/merk-svg.mjs`) voor de logoset en de OG-afbeeldingen. Na de refactor is de logoset byte-voor-byte identiek.

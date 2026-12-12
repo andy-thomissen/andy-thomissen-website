@@ -12,6 +12,8 @@ const nl = {
   nietGevondenTekst: 'Deze pagina bestaat niet (meer). Misschien is ze verhuisd.',
   naarStart: 'Naar de startpagina',
   land: 'België',
+  kruimelpad: 'Kruimelpad',
+  start: 'Start',
 };
 
 export type UiTeksten = typeof nl;
@@ -27,6 +29,8 @@ const en: UiTeksten = {
   nietGevondenTekst: 'This page does not exist (anymore). It may have moved.',
   naarStart: 'Go to the home page',
   land: 'Belgium',
+  kruimelpad: 'Breadcrumb',
+  start: 'Home',
 };
 
 export const TEKSTEN: Record<Taal, UiTeksten> = { nl, en };
