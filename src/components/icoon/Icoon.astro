@@ -12,9 +12,6 @@ interface Props {
 
 const { naam, label, grootte = '1.5em', class: klasse } = Astro.props;
 const paden = ICONEN[naam];
-const toegankelijk = label
-  ? { role: 'img', 'aria-label': label }
-  : { 'aria-hidden': 'true' as const, focusable: 'false' };
 ---
 
 <svg
@@ -27,7 +24,10 @@ const toegankelijk = label
   stroke-width="1.5"
   stroke-linecap="round"
   stroke-linejoin="round"
-  {...toegankelijk}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable={label ? undefined : 'false'}
 >
   {paden.map((d) => (
     <path d={d} />
