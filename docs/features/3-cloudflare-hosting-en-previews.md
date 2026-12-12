@@ -11,13 +11,13 @@ Als ontwikkelaar wil ik dat elke push automatisch online komt, zodat ik en Andy 
 
 ## Acceptatiecriteria
 
-- [ ] Cloudflare-account op naam van Andy (checklist voor Andy waar inloggen nodig is)
-- [ ] Cloudflare Workers met static assets via de Astro Cloudflare-adapter
-- [ ] Productie vanaf `main` op een `*.workers.dev`-adres
-- [ ] Preview-URL per branch/PR via de Git-integratie
-- [ ] AI-botblokkering in Cloudflare staat uit
-- [ ] Environment variables gedocumenteerd
-- [ ] Gratis-laagvoorwaarden (commercieel gebruik) gecontroleerd en vastgelegd
+- [x] Cloudflare-account op naam van Andy (checklist voor Andy waar inloggen nodig is)
+- [x] Cloudflare Workers met static assets via de Astro Cloudflare-adapter
+- [x] Productie vanaf `main` op een `*.workers.dev`-adres
+- [x] Preview-URL per branch/PR via de Git-integratie
+- [x] AI-botblokkering in Cloudflare staat uit
+- [x] Environment variables gedocumenteerd
+- [x] Gratis-laagvoorwaarden (commercieel gebruik) gecontroleerd en vastgelegd
 
 ## Scope
 
@@ -42,3 +42,5 @@ Als ontwikkelaar wil ik dat elke push automatisch online komt, zodat ik en Andy 
 - **Pagina's blijven statisch** (prerendered). Alleen een route met `export const prerender = false` draait on-demand.
 - **AI-botblokkering** is een instelling per zone (domein). Op `*.workers.dev` speelt die niet. Bij het koppelen van het eigen domein (#40) moet "Block AI bots" expliciet uit. Dat staat in de handleiding en in #40.
 - **Environment variables:** voorlopig nul. Niet-gevoelige waarden komen later als `bindings.text(...)` in `cloudflare.config.ts`, secrets via `cf deploy --secrets-file` en lokaal via `.dev.vars`. Beide bestanden zijn git-ignored.
+- **pnpm 12 blokkeert build-scripts van dependencies.** `workerd` staat daarom expliciet toegestaan in `pnpm-workspace.yaml` (`allowBuilds`).
+- **Live:** https://andy-thomissen-website.andy-thomissen.workers.dev (eerste deploy handmatig met `pnpm cf:deploy`, daarna via Workers Builds).
