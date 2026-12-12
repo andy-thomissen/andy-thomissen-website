@@ -1,0 +1,136 @@
+/*
+ * Globale stijlen: laagvolgorde, reset en basistypografie.
+ * Componenten stijlen zichzelf in @layer componenten.
+ */
+@layer reset, tokens, basis, componenten, hulpmiddelen;
+
+@import './tokens.css';
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer basis {
+  html {
+    color-scheme: light;
+    background: var(--kleur-achtergrond);
+    color: var(--kleur-tekst);
+    font-family: var(--font-tekst);
+    font-size: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    min-block-size: 100dvh;
+    font-size: var(--tekst-m);
+    line-height: var(--regelhoogte-tekst);
+    overflow-wrap: break-word;
+    hyphens: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: var(--gewicht-medium);
+    line-height: var(--regelhoogte-kop);
+    text-wrap: balance;
+    hyphens: manual;
+  }
+  h1 {
+    font-size: var(--tekst-5xl);
+    letter-spacing: -0.015em;
+  }
+  h2 {
+    font-size: var(--tekst-3xl);
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: var(--tekst-xl);
+  }
+  h4 {
+    font-size: var(--tekst-l);
+  }
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+    max-inline-size: 70ch;
+  }
+  a {
+    color: var(--kleur-link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--kleur-focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-s);
+  }
+  ::selection {
+    background: var(--palet-hout-licht);
+    color: var(--palet-nacht);
+  }
+  .donker {
+    --kleur-achtergrond: var(--kleur-donker-achtergrond);
+    --kleur-tekst: var(--kleur-donker-tekst);
+    --kleur-tekst-zacht: var(--kleur-donker-tekst-zacht);
+    --kleur-link: var(--kleur-donker-accent);
+    --kleur-focus: var(--kleur-donker-focus);
+    background: var(--kleur-achtergrond);
+    color: var(--kleur-tekst);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer hulpmiddelen {
+  .visueel-verborgen:not(:focus):not(:active) {
+    clip-path: inset(50%);
+    block-size: 1px;
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+}
