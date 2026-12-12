@@ -1,0 +1,37 @@
+---
+// Concept 4: AT als zwaluwstaartverbinding. De A is de pen (smal boven,
+// breed onder), de T is de staart (breed boven, smaller onder). Hun schuine
+// kanten lopen evenwijdig en grijpen in elkaar, met een smalle naad ertussen.
+// De opening onder in de A is zelf een kleine zwaluwstaart-uitsparing.
+interface Props {
+  title?: string;
+  size?: number | string;
+  tweekleurig?: boolean;
+  kader?: boolean;
+}
+const { title = 'Atelier Thomissen', size = 96, tweekleurig = false, kader = false } = Astro.props;
+const hout = tweekleurig ? 'var(--merk-hout, oklch(0.6 0.1 62))' : 'currentColor';
+---
+
+<svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={title}>
+  {kader && (
+    <rect
+      x="3"
+      y="3"
+      width="94"
+      height="94"
+      rx="12"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="4"
+    />
+  )}
+  <g transform={kader ? 'translate(13 15) scale(0.74)' : undefined}>
+    <path
+      fill="currentColor"
+      fill-rule="evenodd"
+      d="M30 15H44L58 85H45L42.5 72H31.5L29 85H16Z M37 33L42.4 57H31.6Z"
+    ></path>
+    <path fill={hout} d="M48 15H88V30H75V85H62Z"></path>
+  </g>
+</svg>

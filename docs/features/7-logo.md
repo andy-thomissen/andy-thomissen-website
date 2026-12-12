@@ -11,7 +11,7 @@ Als Andy wil ik een sterk, modern logo met een ambachtelijke hint, zodat mijn be
 
 ## Acceptatiecriteria
 
-- [x] 3 concepten als SVG op een moodpagina (`/brand/logo-concepten/`, noindex)
+- [x] 3 concepten (plus een vierde combinatieconcept) als SVG op een moodpagina (`/brand/logo-concepten/`, noindex)
 - [ ] Na keuze: definitief logo in varianten (horizontaal, gestapeld, beeldmerk los, monochroom licht/donker)
 - [ ] Favicon en app-icons, YouTube-profielfoto en -banner
 - [x] Leesbaar op 16 px en groot (getoond per concept)
@@ -35,6 +35,7 @@ Als Andy wil ik een sterk, modern logo met een ambachtelijke hint, zodat mijn be
 1. **Zwaluwstaartverbinding:** twee delen hout die in elkaar haken, eenkleurig of tweekleurig (antraciet en hout).
 2. **Schaafkrul:** een plank die opkrult, als één lijn. Kan geanimeerd worden.
 3. **AT-brandmerk:** een monogram in een brandijzerkader.
+4. **AT-zwaluwstaart** (op verzoek van de gebruiker): de A als pen en de T als staart van een zwaluwstaartverbinding, met in elkaar grijpende schuine kanten. Tweekleurig of met kader als brandmerk.
 
 ## Keuzes
 

@@ -3,6 +3,7 @@ import { pageTitle } from '../../lib/site';
 import MerkZwaluwstaart from '../../components/brand/MerkZwaluwstaart.astro';
 import MerkSchaafkrul from '../../components/brand/MerkSchaafkrul.astro';
 import MerkBrandmerk from '../../components/brand/MerkBrandmerk.astro';
+import MerkAtZwaluwstaart from '../../components/brand/MerkAtZwaluwstaart.astro';
 
 const concepten = [
   {
@@ -31,6 +32,15 @@ const concepten = [
     woordmerk: 'woordmerk--serif',
     uitleg:
       'Monogram AT als brandijzer, zoals een maker zijn naam in het hout brandt. De platte top van de A is tegelijk de dwarsbalk van de T. Klassiek en herkenbaar, ook als stempel op een meubel.',
+  },
+  {
+    id: 'at-zwaluwstaart',
+    nummer: 4,
+    naam: 'AT-zwaluwstaart',
+    Merk: MerkAtZwaluwstaart,
+    woordmerk: 'woordmerk--serif',
+    uitleg:
+      'De A is de pen, de T is de staart: precies de twee vormen van een zwaluwstaartverbinding. Hun schuine kanten grijpen in elkaar, en de opening onder in de A is zelf een kleine zwaluwstaart. Met kader werkt het ook als brandmerk.',
   },
 ];
 ---
@@ -184,7 +194,7 @@ const concepten = [
       <header>
         <h1>Logoconcepten</h1>
         <p>
-          Drie richtingen voor het logo van Atelier Thomissen: modern, met een knipoog naar het
+          Vier richtingen voor het logo van Atelier Thomissen: modern, met een knipoog naar het
           ambacht. Per concept ziet u het beeldmerk op licht en donker, met de naam erbij, en op
           favicon-formaat. Kies er één. Daarna werken we het uit in alle varianten. De lettertypes
           zijn hier nog tijdelijk; de definitieve typografie volgt in de huisstijl.
@@ -202,11 +212,17 @@ const concepten = [
               <Merk
                 size={120}
                 title={`Concept ${nummer}, beeldmerk op licht`}
-                {...(id === 'zwaluwstaart' ? { tweekleurig: true } : {})}
+                {...(id === 'zwaluwstaart' || id === 'at-zwaluwstaart'
+                  ? { tweekleurig: true }
+                  : {})}
               />
             </div>
             <div class="tegel tegel--donker">
-              <Merk size={120} title={`Concept ${nummer}, beeldmerk op donker`} />
+              <Merk
+                size={120}
+                title={`Concept ${nummer}, beeldmerk op donker`}
+                {...(id === 'at-zwaluwstaart' ? { kader: true } : {})}
+              />
             </div>
             <div class="tegel tegel--hout">
               <div class="lockup">
