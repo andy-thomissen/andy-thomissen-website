@@ -11,11 +11,11 @@ Als bezoeker wil ik de site in het Nederlands of Engels kunnen bekijken, zodat i
 
 ## Acceptatiecriteria
 
-- [ ] Astro i18n: NL op `/`, EN op `/en/`, vertaalde slugs
-- [ ] Taalwisselaar gaat naar de vertaalde pagina (of verbergt de link als die er niet is)
-- [ ] Basislayout met `<head>`-component (meta, hreflang incl. x-default, canonical), header, footer, skip-link
-- [ ] 404-pagina per taal
-- [ ] UI-teksten in vertaalbestanden (Claude vertaalt mee, Andy leest na)
+- [x] Astro i18n: NL op `/`, EN op `/en/`, vertaalde slugs
+- [x] Taalwisselaar gaat naar de vertaalde pagina (of verbergt de link als die er niet is)
+- [x] Basislayout met `<head>`-component (meta, hreflang incl. x-default, canonical), header, footer, skip-link
+- [x] 404-pagina per taal
+- [x] UI-teksten in vertaalbestanden (Claude vertaalt mee, Andy leest na)
 
 ## Scope
 
@@ -43,3 +43,8 @@ Als bezoeker wil ik de site in het Nederlands of Engels kunnen bekijken, zodat i
 - **404:** `404.astro` (NL) en `en/404.astro` (EN). Cloudflare levert via `assets.notFoundHandling: '404-page'` de dichtstbijzijnde 404 met status 404.
 - **Header:** logo naar de homepagina van de huidige taal plus de taalwisselaar. **Footer:** naam, ondertitel en adres (Kiezelweg 116, 3620 Veldwezelt). Het KBO-nummer volgt zodra het bekend is (#35); het wordt niet verzonnen.
 - **Skip-link** "Naar de inhoud" / "Skip to content" als eerste focusbaar element.
+- **hreflang ook op noindex-pagina's.** Zoekmachines negeren het daar, en bij de lancering hoeft er niets te veranderen.
+- **EN-404:** Astro bouwt `en/404/index.html`. De integratie `integraties/taal-404.mjs` verplaatst die na de build naar `en/404.html`, zodat Cloudflare hem vindt.
+- **`body` als grid met `minmax(0, 1fr)`,** zodat brede inhoud de pagina nooit breder maakt (gevonden door de breedtetest op 320 px).
+- **Header op heel smalle schermen (< 22rem):** alleen het beeldmerk. De naam staat in het `aria-label` van de link.
+- **De brandpagina's gebruiken nu ook `Basis`.**

@@ -1,0 +1,34 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import { t } from '../../lib/i18n/teksten';
+const teksten = t('en');
+const home = '/en/';
+---
+
+<Basis
+  taal="en"
+  titel={teksten.nietGevondenTitel}
+  beschrijving={teksten.nietGevondenTekst}
+  alternatieven={{ en: '/en/404/' }}
+  noindex
+>
+  <div class="niet-gevonden">
+    <h1>{teksten.nietGevondenTitel}</h1>
+    <p>{teksten.nietGevondenTekst}</p>
+    <p>
+      <a href={home}>{teksten.naarStart}</a>
+    </p>
+  </div>
+</Basis>
+
+<style>
+  @layer componenten {
+    .niet-gevonden {
+      display: grid;
+      gap: var(--ruimte-s);
+      max-inline-size: var(--inhoud-smal);
+      margin-inline: auto;
+      padding: var(--ruimte-2xl) var(--kantlijn);
+    }
+  }
+</style>

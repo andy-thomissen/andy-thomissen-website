@@ -8,7 +8,7 @@ test('homepage laadt als placeholder', async ({ page }) => {
 
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'nl-BE');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Atelier Thomissen');
   await expect(page).toHaveTitle('Atelier Thomissen');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');

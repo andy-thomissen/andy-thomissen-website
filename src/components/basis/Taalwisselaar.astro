@@ -1,0 +1,44 @@
+---
+// Links naar dezelfde pagina in de andere talen. Talen zonder vertaling worden niet getoond.
+import { TALEN, TAALNAAM, HTML_LANG, type Taal } from '../../lib/i18n/talen';
+import { t } from '../../lib/i18n/teksten';
+import type { Alternatieven } from '../../lib/i18n/alternatieven';
+
+interface Props {
+  taal: Taal;
+  alternatieven: Alternatieven;
+}
+const { taal, alternatieven } = Astro.props;
+const anderen = TALEN.filter((andere) => andere !== taal && alternatieven[andere]);
+---
+
+{anderen.length > 0 && (
+  <nav class="taalwisselaar" aria-label={t(taal).taalKiezen}>
+    <ul role="list">
+      {anderen.map((andere) => (
+        <li>
+          <a href={alternatieven[andere]} hreflang={HTML_LANG[andere]} lang={HTML_LANG[andere]}>
+            {TAALNAAM[andere]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  @layer componenten {
+    .taalwisselaar ul {
+      display: flex;
+      gap: var(--ruimte-xs);
+      list-style: none;
+      padding: 0;
+    }
+    .taalwisselaar a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--doel-min);
+      font-size: var(--tekst-s);
+    }
+  }
+</style>

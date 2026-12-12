@@ -1,12 +1,22 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
+import taal404 from './integraties/taal-404.mjs';
 
 // https://astro.build/config
 // Pagina's zijn standaard statisch (prerendered). Alleen routes met
 // `export const prerender = false` draaien on-demand op de Worker.
 export default defineConfig({
+  // Tijdelijk adres; wordt het eigen domein bij #40 (atelierthomissen.be).
+  site: 'https://andy-thomissen-website.andy-thomissen.workers.dev',
+  trailingSlash: 'always',
+  i18n: {
+    locales: ['nl', 'en'],
+    defaultLocale: 'nl',
+    routing: { prefixDefaultLocale: false },
+  },
   adapter: cloudflare(),
+  integrations: [taal404({ talen: ['en'] })],
   // Fonts worden zelf gehost vanuit npm-pakketten (geen Google Fonts, geen tracking).
   // Astro genereert passende fallbacks (size-adjust) tegen layoutverschuiving.
   fonts: [

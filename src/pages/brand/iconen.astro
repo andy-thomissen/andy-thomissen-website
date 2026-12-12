@@ -1,6 +1,5 @@
 ---
-import { pageTitle } from '../../lib/site';
-import Stijlen from '../../components/basis/Stijlen.astro';
+import Basis from '../../layouts/Basis.astro';
 import Icoon from '../../components/icoon/Icoon.astro';
 import { ICONEN, type IcoonNaam } from '../../components/icoon/iconen';
 import { ICOON_NAMEN } from '../../components/icoon/namen';
@@ -8,52 +7,49 @@ import { ICOON_NAMEN } from '../../components/icoon/namen';
 const namen = Object.keys(ICONEN) as IcoonNaam[];
 ---
 
-<html lang="nl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Stijlen />
-    <meta name="robots" content="noindex" />
-    <title>{pageTitle('Iconset')}</title>
-  </head>
-  <body>
-    <main class="iconen">
-      <h1>Iconset</h1>
-      <p>
-        Eigen iconen van Atelier Thomissen: handgereedschap, houtverbindingen en meubels, in één
-        lijnstijl. Ze worden gebruikt in de site en als zwevende iconen in de bewegingslaag.
-      </p>
+<Basis
+  taal="nl"
+  titel="Iconset"
+  beschrijving="Iconset van Atelier Thomissen."
+  alternatieven={{ nl: '/brand/iconen/' }}
+  noindex
+>
+  <div class="iconen">
+    <h1>Iconset</h1>
+    <p>
+      Eigen iconen van Atelier Thomissen: handgereedschap, houtverbindingen en meubels, in één
+      lijnstijl. Ze worden gebruikt in de site en als zwevende iconen in de bewegingslaag.
+    </p>
 
-      <p class="voorbeeld">
-        Met label (voor hulptechnologie): <Icoon naam="schaaf" label="Handschaaf" grootte="2rem" />
-      </p>
+    <p class="voorbeeld">
+      Met label (voor hulptechnologie): <Icoon naam="schaaf" label="Handschaaf" grootte="2rem" />
+    </p>
 
-      <p data-inline-voorbeeld>
-        In lopende tekst staat een icoon gewoon op de regel <Icoon naam="zaag" /> en schaalt het mee
-        met de letters.
-      </p>
+    <p data-inline-voorbeeld>
+      In lopende tekst staat een icoon gewoon op de regel <Icoon naam="zaag" /> en schaalt het mee
+      met de letters.
+    </p>
 
-      <ul class="raster" role="list">
-        {namen.map((naam) => (
-          <li class="tegel" data-icoon={naam}>
-            <Icoon naam={naam} grootte="3rem" />
-            <span>{ICOON_NAMEN[naam]}</span>
-            <span class="klein" aria-hidden="true">
-              <Icoon naam={naam} grootte="24" />
-              <Icoon naam={naam} grootte="16" />
-            </span>
-          </li>
-        ))}
-      </ul>
+    <ul class="raster" role="list">
+      {namen.map((naam) => (
+        <li class="tegel" data-icoon={naam}>
+          <Icoon naam={naam} grootte="3rem" />
+          <span>{ICOON_NAMEN[naam]}</span>
+          <span class="klein" aria-hidden="true">
+            <Icoon naam={naam} grootte="24" />
+            <Icoon naam={naam} grootte="16" />
+          </span>
+        </li>
+      ))}
+    </ul>
 
-      <div class="donker strook" aria-hidden="true">
-        {namen.map((naam) => (
-          <Icoon naam={naam} grootte="2rem" />
-        ))}
-      </div>
-    </main>
-  </body>
-</html>
+    <div class="donker strook" aria-hidden="true">
+      {namen.map((naam) => (
+        <Icoon naam={naam} grootte="2rem" />
+      ))}
+    </div>
+  </div>
+</Basis>
 
 <style>
   @layer componenten {
