@@ -31,3 +31,8 @@ playwright-report/
 
 # superpowers werkmap
 .superpowers/
+
+# Cloudflare build-output
+.cloudflare/
+.dev.vars*
+.secrets*
