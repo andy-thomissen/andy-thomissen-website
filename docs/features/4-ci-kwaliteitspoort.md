@@ -11,10 +11,10 @@ Als ontwikkelaar wil ik automatische controles op elke pull request, zodat kwali
 
 ## Acceptatiecriteria
 
-- [ ] GitHub Actions-workflow op elke PR: build, typecheck, lint, unit tests
-- [ ] Playwright smoke-test en axe-toegankelijkheidscheck
-- [ ] Lighthouse CI met budgetten uit ontwerp 5.7
-- [ ] Branch protection op `main`: mergen alleen als alle checks groen zijn
+- [x] GitHub Actions-workflow op elke PR: build, typecheck, lint, unit tests
+- [x] Playwright smoke-test en axe-toegankelijkheidscheck
+- [x] Lighthouse CI met budgetten uit ontwerp 5.7
+- [x] Branch protection op `main`: mergen alleen als alle checks groen zijn
 
 ## Scope
 
