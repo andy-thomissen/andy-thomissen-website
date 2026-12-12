@@ -16,9 +16,18 @@ interface Props {
   /** Pad van deze pagina per taal. De huidige taal is verplicht. */
   alternatieven: Alternatieven;
   noindex?: boolean;
+  /** Foutpagina (404): geen canonical en geen hreflang, want /404/ antwoordt met status 200. */
+  foutpagina?: boolean;
 }
 
-const { taal, titel, beschrijving, alternatieven, noindex = false } = Astro.props;
+const {
+  taal,
+  titel,
+  beschrijving,
+  alternatieven,
+  noindex = false,
+  foutpagina = false,
+} = Astro.props;
 const site = Astro.site!;
 const eigenPad = alternatieven[taal] ?? Astro.url.pathname;
 const teksten = t(taal);
@@ -32,8 +41,8 @@ const teksten = t(taal);
     <title>{pageTitle(titel)}</title>
     <meta name="description" content={beschrijving} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={absoluteUrl(eigenPad, site)} />
-    {hreflangLinks(alternatieven, site).map(({ hreflang, href }) => (
+    {!foutpagina && <link rel="canonical" href={absoluteUrl(eigenPad, site)} />}
+    {(foutpagina ? [] : hreflangLinks(alternatieven, site)).map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />
     ))}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -74,6 +83,7 @@ const teksten = t(taal);
       border-radius: var(--radius-m);
       transform: translateY(-200%);
     }
+    .skip-link:focus,
     .skip-link:focus-visible {
       transform: none;
     }

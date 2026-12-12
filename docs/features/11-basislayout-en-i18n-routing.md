@@ -48,3 +48,10 @@ Als bezoeker wil ik de site in het Nederlands of Engels kunnen bekijken, zodat i
 - **`body` als grid met `minmax(0, 1fr)`,** zodat brede inhoud de pagina nooit breder maakt (gevonden door de breedtetest op 320 px).
 - **Header op heel smalle schermen (< 22rem):** alleen het beeldmerk. De naam staat in het `aria-label` van de link.
 - **De brandpagina's gebruiken nu ook `Basis`.**
+- **Review verwerkt:**
+  - 404-pagina's (`foutpagina`) hebben geen canonical en geen hreflang, omdat `/404/` met status 200 antwoordt;
+  - de 404-pagina's draaien mee in de toegankelijkheids- en breedtetests;
+  - de skip-link verschijnt ook bij gewone focus;
+  - de landnaam staat in de vertaalbestanden;
+  - één gedeelde `SITE_URL` in `src/lib/site.ts`, gebruikt door de config en de tests.
+- **Let op:** de Engelse 404 werkt alleen in een productiebuild (de build-hook). In `pnpm dev` krijgt `/en/x` de Nederlandse 404.

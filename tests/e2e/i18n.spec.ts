@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const SITE = 'https://andy-thomissen-website.andy-thomissen.workers.dev';
+import { SITE_URL as SITE } from '../../src/lib/site';
 
 test.describe('tweetaligheid en basislayout', () => {
   test('NL-home: taal, canonical en hreflang', async ({ page }) => {
@@ -70,11 +70,14 @@ test.describe('404 per taal', () => {
     expect(antwoord?.status()).toBe(404);
     await expect(page.locator('html')).toHaveAttribute('lang', 'nl-BE');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pagina niet gevonden');
+    // Geen canonical of hreflang: die zouden naar /404/ wijzen, dat met status 200 antwoordt.
+    await expect(page.locator('link[rel="canonical"], link[rel="alternate"]')).toHaveCount(0);
   });
   test('EN', async ({ page }) => {
     const antwoord = await page.goto('/en/does-not-exist/');
     expect(antwoord?.status()).toBe(404);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+    await expect(page.locator('link[rel="canonical"], link[rel="alternate"]')).toHaveCount(0);
   });
 });

@@ -2,13 +2,13 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import taal404 from './integraties/taal-404.mjs';
+import { SITE_URL } from './src/lib/site.ts';
 
 // https://astro.build/config
 // Pagina's zijn standaard statisch (prerendered). Alleen routes met
 // `export const prerender = false` draaien on-demand op de Worker.
 export default defineConfig({
-  // Tijdelijk adres; wordt het eigen domein bij #40 (atelierthomissen.be).
-  site: 'https://andy-thomissen-website.andy-thomissen.workers.dev',
+  site: SITE_URL,
   trailingSlash: 'always',
   i18n: {
     locales: ['nl', 'en'],
