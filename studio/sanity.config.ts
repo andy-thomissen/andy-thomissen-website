@@ -18,12 +18,15 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
-    // Bedrijfsgegevens niet als "nieuw document" aanbieden.
-    templates: (sjablonen) =>
-      sjablonen.filter(({ schemaType }) => !SINGLETONS.includes(schemaType)),
   },
 
   document: {
+    // Bedrijfsgegevens niet in het globale "nieuw"-menu. Het sjabloon (met beginwaarden
+    // zoals het adres) blijft bestaan voor het vaste document in het menu.
+    newDocumentOptions: (opties, { creationContext }) =>
+      creationContext.type === 'global'
+        ? opties.filter(({ templateId }) => !SINGLETONS.includes(templateId))
+        : opties,
     // Enkelvoudige documenten: niet dupliceren of verwijderen.
     actions: (acties, { schemaType }) =>
       SINGLETONS.includes(schemaType)

@@ -63,4 +63,58 @@ describe('schema', () => {
       expect.arrayContaining(['titel', 'slug', 'fotos', 'diensten', 'video', 'opAanvraag']),
     );
   });
+
+  it.each(DOCUMENTEN)('%s is een document', (naam) => {
+    expect(schema.get(naam)?.type?.name).toBe('document');
+  });
+
+  // [type, veld]: deze velden moeten een validatieregel hebben (verplicht of NL verplicht).
+  it.each([
+    ['dienst', 'titel'],
+    ['dienst', 'slug'],
+    ['dienst', 'kort'],
+    ['project', 'titel'],
+    ['project', 'slug'],
+    ['project', 'samenvatting'],
+    ['project', 'fotos'],
+    ['project', 'diensten'],
+    ['project', 'datum'],
+    ['video', 'titel'],
+    ['video', 'youtube'],
+    ['video', 'uploaddatum'],
+    ['faqItem', 'vraag'],
+    ['faqItem', 'antwoord'],
+    ['review', 'naam'],
+    ['review', 'tekst'],
+    ['review', 'bron'],
+    ['review', 'datum'],
+    ['review', 'toestemming'],
+    ['regio', 'titel'],
+    ['regio', 'slug'],
+    ['pagina', 'titel'],
+    ['pagina', 'slug'],
+    ['afbeelding', 'alt'],
+  ])('%s.%s heeft een validatieregel', (type, veld) => {
+    const definitie = schemaTypes.find((t) => t.name === type) as
+      { fields?: { name: string; validation?: unknown }[] } | undefined;
+    const v = definitie?.fields?.find((f) => f.name === veld);
+    expect(v, `${type}.${veld} ontbreekt`).toBeDefined();
+    expect(typeof v?.validation, `${type}.${veld} zonder eigen validatie`).toBe('function');
+  });
+
+  it('dienst heeft kenmerkende projecten', () => {
+    expect(velden('dienst')).toContain('projecten');
+  });
+
+  it('video en project zijn maar in één richting gekoppeld (project.video)', () => {
+    expect(velden('project')).toContain('video');
+    expect(velden('video')).not.toContain('project');
+  });
+
+  it('vertaalde velden heten Nederlands en Engels', () => {
+    const titels = (schema.get('tekstNlEn')?.fields ?? []).map(
+      (v: { type: { title: string } }) => v.type.title,
+    );
+    expect(titels).toEqual(['Nederlands', 'Engels']);
+  });
 });

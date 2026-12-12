@@ -68,7 +68,7 @@ export const siteInstellingen = defineType({
     defineField({
       name: 'kbo',
       title: 'Ondernemingsnummer (KBO)',
-      description: 'Verplicht op de website. Formaat: 0123.456.789',
+      description: 'Nog in te vullen; verplicht vóór de lancering. Formaat: 0123.456.749',
       type: 'string',
       validation: (r) =>
         r.custom((waarde) => (!waarde || isKbo(waarde) ? true : 'Geen geldig ondernemingsnummer.')),

@@ -22,5 +22,10 @@ export const structuur: StructureResolver = (S) =>
       S.listItem()
         .title('Bedrijfsgegevens')
         .id('siteInstellingen')
-        .child(S.document().schemaType('siteInstellingen').documentId('siteInstellingen')),
+        .child(
+          S.document()
+            .schemaType('siteInstellingen')
+            .documentId('siteInstellingen')
+            .initialValueTemplate('siteInstellingen'),
+        ),
     ]);

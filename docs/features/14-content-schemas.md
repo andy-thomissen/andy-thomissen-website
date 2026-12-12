@@ -45,3 +45,10 @@ Als Andy wil ik diensten, projecten, video's, FAQ, reviews, regio's, pagina's en
 - **KBO-validatie** controleert ook het modulo-97-controlegetal.
 - **Schemavalidatie in de test** via de officiële `validateSchema` en `groupProblems`. Een eerdere versie las een intern veld dat niet bestond en slaagde daardoor zonder iets te controleren. Er is aangetoond dat de test een onbekend type afvangt.
 - **`@sanity/icons` v4:** iconen worden per subpad geïmporteerd (`@sanity/icons/Wrench`).
+- **Review verwerkt:**
+  - **Bedrijfsgegevens** houden hun sjabloon, zodat het adres als beginwaarde verschijnt. Ze verdwijnen alleen uit het globale "nieuw"-menu.
+  - **Een dienst heeft "kenmerkende projecten"** (ontwerp 5.3).
+  - **Video en project zijn in één richting gekoppeld** (`project.video`), zodat er één bron van waarheid is.
+  - **De validatieregels worden getest op de schemadefinities.** Een eerdere variant las het gecompileerde type, dat altijd een standaardregel heeft, en controleerde daardoor niets. Aangetoond met een verwijderde regel.
+  - **"Engels" in plaats van "English"**, en een geldig KBO-voorbeeld in de helptekst.
+- **Voor #15:** video's bewaren de invoer (een URL of ID). De site moet die normaliseren met dezelfde `youtubeId`-logica, die nu in `studio/lib/validatie.ts` staat.

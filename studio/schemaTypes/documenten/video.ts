@@ -38,12 +38,6 @@ export const video = defineType({
       type: 'date',
       validation: (r) => r.required(),
     }),
-    defineField({
-      name: 'project',
-      title: 'Bijbehorend project (optioneel)',
-      type: 'reference',
-      to: [{ type: 'project' }],
-    }),
   ],
   preview: { select: { title: 'titel.nl', subtitle: 'uploaddatum' } },
 });

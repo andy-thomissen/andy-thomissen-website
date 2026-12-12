@@ -50,6 +50,13 @@ export const dienst = defineType({
     defineField({ name: 'icoon', title: 'Icoon', type: 'string', options: { list: ICOON_OPTIES } }),
     defineField({ name: 'afbeelding', title: 'Afbeelding', type: 'afbeelding' }),
     defineField({
+      name: 'projecten',
+      title: 'Kenmerkende projecten',
+      description: 'Een selectie projecten die deze dienst goed laten zien.',
+      type: 'array',
+      of: [defineArrayMember({ type: 'reference', to: [{ type: 'project' }] })],
+    }),
+    defineField({
       name: 'faq',
       title: 'Veelgestelde vragen bij deze dienst',
       type: 'array',

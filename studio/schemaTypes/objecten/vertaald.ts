@@ -10,7 +10,7 @@ export const tekstNlEn = defineType({
   options: kolommen,
   fields: [
     defineField({ name: 'nl', title: 'Nederlands', type: 'string' }),
-    defineField({ name: 'en', title: 'English', type: 'string' }),
+    defineField({ name: 'en', title: 'Engels', type: 'string' }),
   ],
 });
 
@@ -21,7 +21,7 @@ export const langeTekstNlEn = defineType({
   options: kolommen,
   fields: [
     defineField({ name: 'nl', title: 'Nederlands', type: 'text', rows: 4 }),
-    defineField({ name: 'en', title: 'English', type: 'text', rows: 4 }),
+    defineField({ name: 'en', title: 'Engels', type: 'text', rows: 4 }),
   ],
 });
 
@@ -43,7 +43,7 @@ export const rijkeTekstNlEn = defineType({
   type: 'object',
   fields: [
     defineField({ name: 'nl', title: 'Nederlands', type: 'array', of: blokken }),
-    defineField({ name: 'en', title: 'English', type: 'array', of: blokken }),
+    defineField({ name: 'en', title: 'Engels', type: 'array', of: blokken }),
   ],
 });
 
@@ -66,7 +66,7 @@ export const slugNlEn = defineType({
     }),
     defineField({
       name: 'en',
-      title: 'English',
+      title: 'Engels',
       type: 'slug',
       options: {
         source: (document) => (document as { titel?: { en?: string } }).titel?.en ?? '',
