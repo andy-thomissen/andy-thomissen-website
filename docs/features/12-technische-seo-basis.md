@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/12
 - Epic: seo
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, sectie 5.7
-- Status: in uitvoering
+- Status: afgerond
 
 ## User story
 

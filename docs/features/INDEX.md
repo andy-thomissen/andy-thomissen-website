@@ -15,4 +15,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #9    | Iconset en illustraties            | afgerond           | [9-iconset-en-illustraties.md](9-iconset-en-illustraties.md)                     |
 | #10   | Brandguide-pagina                  | afgerond           | [10-brandguide-pagina.md](10-brandguide-pagina.md)                               |
 | #11   | Basislayout en i18n-routing        | afgerond           | [11-basislayout-en-i18n-routing.md](11-basislayout-en-i18n-routing.md)           |
-| #12   | Technische SEO-basis               | in uitvoering      | [12-technische-seo-basis.md](12-technische-seo-basis.md)                         |
+| #12   | Technische SEO-basis               | afgerond           | [12-technische-seo-basis.md](12-technische-seo-basis.md)                         |
