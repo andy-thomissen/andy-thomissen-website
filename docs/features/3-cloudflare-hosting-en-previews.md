@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/3
 - Epic: fundament
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, secties 3 en 5.1
-- Status: in uitvoering
+- Status: code gemerged; wacht op de Workers Builds-koppeling
 
 ## User story
 
@@ -14,7 +14,7 @@ Als ontwikkelaar wil ik dat elke push automatisch online komt, zodat ik en Andy 
 - [x] Cloudflare-account op naam van Andy (checklist voor Andy waar inloggen nodig is)
 - [x] Cloudflare Workers met static assets via de Astro Cloudflare-adapter
 - [x] Productie vanaf `main` op een `*.workers.dev`-adres
-- [x] Preview-URL per branch/PR via de Git-integratie
+- [ ] Preview-URL per branch/PR via de Git-integratie (wacht op de dashboardkoppeling)
 - [x] AI-botblokkering in Cloudflare staat uit
 - [x] Environment variables gedocumenteerd
 - [x] Gratis-laagvoorwaarden (commercieel gebruik) gecontroleerd en vastgelegd
