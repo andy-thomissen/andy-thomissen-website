@@ -2,7 +2,6 @@
   "name": "studio",
   "private": true,
   "version": "1.0.0",
-  "main": "package.json",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "sanity dev",
@@ -23,7 +22,6 @@
     "@sanity/eslint-config-studio": "^7",
     "@types/react": "^19.2.14",
     "eslint": "^10.8.1",
-    "prettier": "^3.5",
     "typescript": "~6.0"
   }
 }

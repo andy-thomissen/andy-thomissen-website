@@ -36,4 +36,3 @@ Als Andy wil ik inloggen in een eigen beheeromgeving, zodat ik zelf content kan 
 - **Publieke dataset:** het gratis plan kent alleen publieke datasets. Daardoor leest de site zonder token. Gepubliceerde content is dus via de API publiek leesbaar, en dat is voor websitecontent prima. Concepten (drafts) blijven afgeschermd.
 - **`autoUpdates: false`:** de Studio-versie loopt mee met de repo en wordt in CI gecontroleerd.
 - **Studio-workspace los van de site:** eigen ESLint-configuratie (Sanity-preset), root-ESLint negeert `studio/`, Prettier is gelijk voor de hele repo.
-- **Bij het inloggen** zette de Sanity CLI de computernaam (met de voornaam van de ontwikkelaar) als tokenlabel in de login-URL. Dat label is vervangen door `atelier-thomissen-website`.
