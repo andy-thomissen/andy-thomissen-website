@@ -1,0 +1,42 @@
+# #7 Logo
+
+- Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/7
+- Epic: merk
+- Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, sectie 6 (Epic 0); merk: `docs/brand/merk.md`
+- Status: concepten klaar, wacht op keuze
+
+## User story
+
+Als Andy wil ik een sterk, modern logo met een ambachtelijke hint, zodat mijn bedrijf er vanaf dag één professioneel uitziet.
+
+## Acceptatiecriteria
+
+- [x] 3 concepten als SVG op een moodpagina (`/brand/logo-concepten/`, noindex)
+- [ ] Na keuze: definitief logo in varianten (horizontaal, gestapeld, beeldmerk los, monochroom licht/donker)
+- [ ] Favicon en app-icons, YouTube-profielfoto en -banner
+- [x] Leesbaar op 16 px en groot (getoond per concept)
+- [ ] Advies vastgelegd: merkcheck (BOIP) vóór drukwerk/belettering
+
+## Scope
+
+**Wel:**
+
+- beeldmerken als Astro-componenten in `src/components/brand/`;
+- de conceptpagina;
+- na keuze: de varianten als SVG/PNG-bestanden in `public/brand/` en de favicons.
+
+**Niet:**
+
+- definitieve kleuren en fonts (#8). Het woordmerk gebruikt nu tijdelijke systeemfonts;
+- brandguide (#10).
+
+## Concepten
+
+1. **Zwaluwstaartverbinding:** twee delen hout die in elkaar haken, eenkleurig of tweekleurig (antraciet en hout).
+2. **Schaafkrul:** een plank die opkrult, als één lijn. Kan geanimeerd worden.
+3. **AT-brandmerk:** een monogram in een brandijzerkader.
+
+## Keuzes
+
+- **Beeldmerken als componenten met `currentColor`,** zodat ze in elke kleur en grootte werken en later bruikbaar zijn als zwevende iconen of animatie.
+- **Een eerste versie van concept 1** (de A als zwaluwstaart-pen) is na visuele controle vervangen. De zwaluwstaart was daarin niet herkenbaar.

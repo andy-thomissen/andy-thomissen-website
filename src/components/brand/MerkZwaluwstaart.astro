@@ -1,0 +1,19 @@
+---
+// Concept 1: een zwaluwstaartverbinding. Twee delen hout haken in elkaar;
+// de smalle naad tussen de delen tekent de zwaluwstaart. Met `tweekleurig`
+// krijgt het rechterdeel de houtkleur.
+interface Props {
+  title?: string;
+  size?: number | string;
+  tweekleurig?: boolean;
+}
+const { title = 'Atelier Thomissen', size = 96, tweekleurig = false } = Astro.props;
+---
+
+<svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={title}>
+  <path fill="currentColor" d="M10 10H50V40L76 26V74L50 60V90H10Z"></path>
+  <path
+    fill={tweekleurig ? 'var(--merk-hout, oklch(0.6 0.1 62))' : 'currentColor'}
+    d="M54 10H90V90H54V66.7L80 80.7V19.3L54 33.3Z"
+  ></path>
+</svg>

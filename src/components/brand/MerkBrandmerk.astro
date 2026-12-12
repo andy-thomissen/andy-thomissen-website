@@ -1,0 +1,21 @@
+---
+// Concept 3: monogram AT als brandmerk (zoals een brandijzer in hout). De
+// afgeplatte top van de A is tegelijk de dwarsbalk van de T.
+interface Props {
+  title?: string;
+  size?: number | string;
+}
+const { title = 'Atelier Thomissen', size = 96 } = Astro.props;
+---
+
+<svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={title}>
+  <g fill="none" stroke="currentColor" stroke-linejoin="miter">
+    <rect x="6" y="6" width="88" height="88" rx="14" stroke-width="5"></rect>
+    <rect x="14" y="14" width="72" height="72" rx="8" stroke-width="1.5"></rect>
+  </g>
+  <path
+    fill="currentColor"
+    fill-rule="evenodd"
+    d="M28 24H72V32H56.5L69 76H61L57.6 63H42.4L39 76H31L43.5 32H28Z M44.5 55H55.5L50 35.5Z"
+  ></path>
+</svg>

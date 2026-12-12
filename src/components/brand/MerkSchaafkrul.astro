@@ -1,0 +1,19 @@
+---
+// Concept 2: een schaafkrul die uit een rechte plank opkrult.
+interface Props {
+  title?: string;
+  size?: number | string;
+}
+const { title = 'Atelier Thomissen', size = 96 } = Astro.props;
+---
+
+<svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={title}>
+  <path
+    fill="none"
+    stroke="currentColor"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M10 74H56C76 74 87 58 82 42C77 26 57 22 47 34C39 44 46 58 58 55C66 53 67 42 59 40"
+  ></path>
+</svg>
