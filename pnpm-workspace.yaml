@@ -1,2 +1,6 @@
+# De site staat in de root; de Sanity Studio (React, gehost door Sanity) in studio/.
+packages:
+  - studio
+
 allowBuilds:
   workerd: true

@@ -29,6 +29,9 @@ jobs:
       - run: pnpm lint
       - run: pnpm check
       - run: pnpm test
+      - run: pnpm --filter studio lint
+      - run: pnpm --filter studio typecheck
+      - run: pnpm --filter studio build
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium webkit
       - run: pnpm test:e2e

@@ -16,3 +16,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #10   | Brandguide-pagina                  | afgerond           | [10-brandguide-pagina.md](10-brandguide-pagina.md)                               |
 | #11   | Basislayout en i18n-routing        | afgerond           | [11-basislayout-en-i18n-routing.md](11-basislayout-en-i18n-routing.md)           |
 | #12   | Technische SEO-basis               | afgerond           | [12-technische-seo-basis.md](12-technische-seo-basis.md)                         |
+| #13   | Sanity-project en Studio           | in uitvoering      | [13-sanity-project-en-studio.md](13-sanity-project-en-studio.md)                 |

@@ -15,6 +15,8 @@ export default defineConfig(
       'test-results/',
       '.superpowers/',
       '.cloudflare/',
+      // De Studio heeft een eigen ESLint-configuratie (pnpm --filter studio lint).
+      'studio/',
     ],
   },
   js.configs.recommended,

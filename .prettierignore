@@ -7,3 +7,5 @@ test-results
 .lighthouseci
 .cloudflare
 lighthouse-rapport
+studio/dist
+studio/.sanity
