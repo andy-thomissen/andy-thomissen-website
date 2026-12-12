@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/1
 - Epic: fundament
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, secties 3 en 5.1
-- Status: in uitvoering
+- Status: klaar voor review
 
 ## User story
 
@@ -11,11 +11,11 @@ Als ontwikkelaar wil ik een schone Astro-projectopzet in GitHub, zodat elke stor
 
 ## Acceptatiecriteria
 
-- [ ] Astro (actuele stabiele versie) met TypeScript strict en pnpm
-- [ ] ESLint, Prettier, Vitest en Playwright geïnstalleerd en met een voorbeeldtest werkend
-- [ ] `.gitignore`, `.editorconfig`, `.nvmrc` aanwezig
-- [ ] README met setup-instructies (installeren, dev-server, tests)
-- [ ] Lokale Git-config op naam van Andy en repo-lokale credential-helper gedocumenteerd
+- [x] Astro (actuele stabiele versie) met TypeScript strict en pnpm
+- [x] ESLint, Prettier, Vitest en Playwright geïnstalleerd en met een voorbeeldtest werkend
+- [x] `.gitignore`, `.editorconfig`, `.nvmrc` aanwezig
+- [x] README met setup-instructies (installeren, dev-server, tests)
+- [x] Lokale Git-config op naam van Andy en repo-lokale credential-helper gedocumenteerd
 
 ## Scope
 
