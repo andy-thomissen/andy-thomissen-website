@@ -1,0 +1,46 @@
+---
+// Eén icoon uit de iconset. Zonder `label` is het decoratief (verborgen voor
+// screenreaders); met `label` is het een afbeelding met toegankelijke naam.
+import { ICONEN, type IcoonNaam } from './iconen';
+
+interface Props {
+  naam: IcoonNaam;
+  label?: string;
+  grootte?: string | number;
+  class?: string;
+}
+
+const { naam, label, grootte = '1.5em', class: klasse } = Astro.props;
+const paden = ICONEN[naam];
+---
+
+<svg
+  class:list={['icoon', klasse]}
+  viewBox="0 0 24 24"
+  width={grootte}
+  height={grootte}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable={label ? undefined : 'false'}
+>
+  {paden.map((d) => (
+    <path d={d} />
+  ))}
+</svg>
+
+<style>
+  @layer componenten {
+    /* Inline in lopende tekst en knoppen; de reset maakt svg's anders block. */
+    .icoon {
+      display: inline-block;
+      vertical-align: -0.25em;
+      flex-shrink: 0;
+    }
+  }
+</style>

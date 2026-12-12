@@ -12,3 +12,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #6    | Keyword- en contentplan            | afgerond           | [6-keyword-en-contentplan.md](6-keyword-en-contentplan.md)                       |
 | #7    | Logo                               | afgerond           | [7-logo.md](7-logo.md)                                                           |
 | #8    | Kleur, typografie en design tokens | afgerond           | [8-kleur-typografie-en-design-tokens.md](8-kleur-typografie-en-design-tokens.md) |
+| #9    | Iconset en illustraties            | afgerond           | [9-iconset-en-illustraties.md](9-iconset-en-illustraties.md)                     |
