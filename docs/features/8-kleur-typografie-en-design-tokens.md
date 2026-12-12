@@ -42,3 +42,9 @@ Als ontwikkelaar wil ik vastgelegde design tokens, zodat de hele site consistent
 - **Geen donkere modus voor de hele site.** Wel donkere secties via de klasse `.donker`, omdat dark mode niet gevraagd is en scope toevoegt.
 - **Typeschaal:** vloeiend van 360 tot 1280 px, met verhouding 1,2 op mobiel en 1,27 op desktop.
 - **Testen op apparaten:** WebKit voor iPhone en iPad, omdat Safari daar de enige engine is. De overflowtest draait alleen op desktop-chromium, omdat hij zelf de breedtes 320, 768 en 1280 instelt.
+- **Review verwerkt:**
+  - de laagvolgorde staat inline als eerste in `<head>`, omdat Lightning CSS de `@layer`-declaratie uit de bundel haalt;
+  - het volledige donkere thema (`.donker`) staat in `tokens.css`, met dezelfde contrasttests als licht;
+  - `text-size-adjust` staat op 100% (zoomen blijft werken);
+  - geen woordafbreking in links, code en invoervelden.
+- **Bekend risico:** op Android bestaan de fallback-fonts met aangepaste metrics (Times New Roman en Arial) niet, dus daar kan de fontwissel een kleine verschuiving geven. Dit is geaccepteerd. Opnieuw bekijken bij echte veldgegevens (Search Console, Core Web Vitals).

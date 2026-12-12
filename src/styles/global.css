@@ -1,6 +1,8 @@
 /*
  * Globale stijlen: laagvolgorde, reset en basistypografie.
  * Componenten stijlen zichzelf in @layer componenten.
+ * De laagvolgorde staat óók inline als eerste in <head> (Stijlen.astro), omdat
+ * de CSS-minifier deze declaratie uit de bundel haalt.
  */
 @layer reset, tokens, basis, componenten, hulpmiddelen;
 
@@ -16,8 +18,8 @@
     margin: 0;
   }
   html {
-    -webkit-text-size-adjust: none;
-    text-size-adjust: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   img,
   picture,
@@ -97,19 +99,16 @@
     border-radius: var(--radius-s);
   }
   ::selection {
-    background: var(--palet-hout-licht);
-    color: var(--palet-nacht);
+    background: var(--kleur-selectie);
+    color: var(--kleur-selectie-tekst);
   }
-  .donker {
-    --kleur-achtergrond: var(--kleur-donker-achtergrond);
-    --kleur-tekst: var(--kleur-donker-tekst);
-    --kleur-tekst-zacht: var(--kleur-donker-tekst-zacht);
-    --kleur-link: var(--kleur-donker-accent);
-    --kleur-focus: var(--kleur-donker-focus);
-    background: var(--kleur-achtergrond);
-    color: var(--kleur-tekst);
+  a,
+  code,
+  pre,
+  input,
+  textarea {
+    hyphens: manual;
   }
-
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

@@ -1,5 +1,6 @@
 ---
 import { pageTitle } from '../../lib/site';
+import Stijlen from '../../components/basis/Stijlen.astro';
 import MerkZwaluwstaart from '../../components/brand/MerkZwaluwstaart.astro';
 import MerkSchaafkrul from '../../components/brand/MerkSchaafkrul.astro';
 import MerkBrandmerk from '../../components/brand/MerkBrandmerk.astro';
@@ -49,37 +50,18 @@ const concepten = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Stijlen />
     <meta name="robots" content="noindex" />
     <title>{pageTitle('Logoconcepten')}</title>
     <style>
-      @layer reset, basis, pagina;
-
-      @layer reset {
-        *,
-        *::before,
-        *::after {
-          box-sizing: border-box;
-          margin: 0;
+      @layer componenten {
+        .conceptpagina {
+          --hout: var(--palet-hout);
+          --hout-licht: var(--palet-hout-licht);
+          --antraciet: var(--palet-antraciet);
+          --tekst: var(--kleur-tekst);
+          --tekst-zacht: var(--kleur-tekst-zacht);
         }
-      }
-
-      @layer basis {
-        :root {
-          --hout: oklch(0.6 0.1 62);
-          --hout-licht: oklch(0.76 0.08 68);
-          --antraciet: oklch(0.24 0.01 60);
-          --creme: oklch(0.96 0.015 80);
-          --tekst: oklch(0.25 0.01 60);
-          --tekst-zacht: oklch(0.45 0.01 60);
-          color-scheme: light;
-          font-family: system-ui, sans-serif;
-          color: var(--tekst);
-          background: var(--creme);
-          line-height: 1.55;
-        }
-      }
-
-      @layer pagina {
         main {
           max-inline-size: 72rem;
           margin-inline: auto;
@@ -190,7 +172,7 @@ const concepten = [
     </style>
   </head>
   <body>
-    <main>
+    <main class="conceptpagina">
       <header>
         <h1>Logoconcepten</h1>
         <p>
