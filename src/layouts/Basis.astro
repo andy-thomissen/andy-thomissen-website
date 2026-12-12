@@ -3,8 +3,10 @@
 import Stijlen from '../components/basis/Stijlen.astro';
 import Kop from '../components/basis/Kop.astro';
 import Voet from '../components/basis/Voet.astro';
-import { pageTitle } from '../lib/site';
-import { HTML_LANG, type Taal } from '../lib/i18n/talen';
+import Kruimelpad, { type Kruimel } from '../components/basis/Kruimelpad.astro';
+import { ogPad } from '../lib/seo/og';
+import { pageTitle, SITE_NAME } from '../lib/site';
+import { HTML_LANG, OG_LOCALE, TALEN, type Taal } from '../lib/i18n/talen';
 import { t } from '../lib/i18n/teksten';
 import { absoluteUrl, hreflangLinks, type Alternatieven } from '../lib/i18n/alternatieven';
 
@@ -18,6 +20,8 @@ interface Props {
   noindex?: boolean;
   /** Foutpagina (404): geen canonical en geen hreflang, want /404/ antwoordt met status 200. */
   foutpagina?: boolean;
+  /** Kruimelpad vanaf de startpagina; de laatste is de huidige pagina. */
+  kruimels?: Kruimel[];
 }
 
 const {
@@ -27,10 +31,12 @@ const {
   alternatieven,
   noindex = false,
   foutpagina = false,
+  kruimels,
 } = Astro.props;
 const site = Astro.site!;
 const eigenPad = alternatieven[taal] ?? Astro.url.pathname;
 const teksten = t(taal);
+const andereTalen = TALEN.filter((andere) => andere !== taal && alternatieven[andere]);
 ---
 
 <html lang={HTML_LANG[taal]}>
@@ -45,6 +51,24 @@ const teksten = t(taal);
     {(foutpagina ? [] : hreflangLinks(alternatieven, site)).map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />
     ))}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={titel?.trim() || SITE_NAME} />
+    <meta property="og:description" content={beschrijving} />
+    <meta property="og:locale" content={OG_LOCALE[taal]} />
+    {andereTalen.map((andere) => (
+      <meta property="og:locale:alternate" content={OG_LOCALE[andere]} />
+    ))}
+    {!foutpagina && (
+      <>
+        <meta property="og:url" content={absoluteUrl(eigenPad, site)} />
+        <meta property="og:image" content={absoluteUrl(ogPad(eigenPad), site)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={titel?.trim() || SITE_NAME} />
+      </>
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -55,6 +79,7 @@ const teksten = t(taal);
       {teksten.naarInhoud}
     </a>
     <Kop taal={taal} alternatieven={alternatieven} />
+    {kruimels && kruimels.length > 1 && <Kruimelpad taal={taal} kruimels={kruimels} />}
     <main id="inhoud" tabindex="-1">
       <slot />
     </main>

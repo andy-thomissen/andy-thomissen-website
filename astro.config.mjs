@@ -2,6 +2,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import taal404 from './integraties/taal-404.mjs';
+import seo from './integraties/seo.mjs';
 import { SITE_URL } from './src/lib/site.ts';
 
 // https://astro.build/config
@@ -16,7 +17,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   adapter: cloudflare(),
-  integrations: [taal404({ talen: ['en'] })],
+  integrations: [taal404({ talen: ['en'] }), seo({ site: SITE_URL })],
   // Fonts worden zelf gehost vanuit npm-pakketten (geen Google Fonts, geen tracking).
   // Astro genereert passende fallbacks (size-adjust) tegen layoutverschuiving.
   fonts: [

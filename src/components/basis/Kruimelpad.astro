@@ -1,0 +1,70 @@
+---
+// Zichtbaar kruimelpad plus JSON-LD BreadcrumbList. Laatste stap = huidige pagina.
+import { absoluteUrl } from '../../lib/i18n/alternatieven';
+import { jsonLd } from '../../lib/seo/jsonld';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+export interface Kruimel {
+  naam: string;
+  pad: string;
+}
+interface Props {
+  taal: Taal;
+  kruimels: Kruimel[];
+}
+const { taal, kruimels } = Astro.props;
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: kruimels.map((k, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: k.naam,
+    item: absoluteUrl(k.pad, Astro.site!),
+  })),
+};
+---
+
+<nav class="kruimelpad" aria-label={t(taal).kruimelpad}>
+  <ol role="list">
+    {kruimels.map((k, i) => (
+      <li>
+        {i < kruimels.length - 1 ? (
+          <a href={k.pad}>{k.naam}</a>
+        ) : (
+          <span aria-current="page">{k.naam}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={jsonLd(data)} />
+<style>
+  @layer componenten {
+    .kruimelpad {
+      padding: var(--ruimte-2xs) var(--kantlijn) 0;
+      font-size: var(--tekst-s);
+    }
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruimte-3xs) var(--ruimte-2xs);
+      list-style: none;
+      padding: 0;
+    }
+    li:not(:last-child)::after {
+      content: '/' / '';
+      margin-inline-start: var(--ruimte-2xs);
+      color: var(--kleur-tekst-zacht);
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 1.5rem;
+    }
+    [aria-current='page'] {
+      color: var(--kleur-tekst-zacht);
+    }
+  }
+</style>
