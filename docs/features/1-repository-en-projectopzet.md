@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/1
 - Epic: fundament
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, secties 3 en 5.1
-- Status: klaar voor review
+- Status: afgerond (PR #51)
 
 ## User story
 
