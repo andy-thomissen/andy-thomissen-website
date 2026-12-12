@@ -9,7 +9,13 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: `http://localhost:${PORT}` },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  // Elke test draait op desktop, mobiel (Android en iPhone) en tablet (iPad).
+  projects: [
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobiel-android', use: { ...devices['Pixel 7'] } },
+    { name: 'mobiel-iphone', use: { ...devices['iPhone 14'] } },
+    { name: 'tablet-ipad', use: { ...devices['iPad Mini'] } },
+  ],
   webServer: {
     command: `pnpm build && pnpm preview --port ${PORT}`,
     url: `http://localhost:${PORT}`,

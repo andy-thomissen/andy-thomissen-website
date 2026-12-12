@@ -1,0 +1,2 @@
+/** Alle pagina's die in de e2e-, toegankelijkheids- en responsiviteitstests meedraaien. */
+export const PAGINAS = ['/', '/brand/logo-concepten/'];

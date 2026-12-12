@@ -1,0 +1,147 @@
+/*
+ * Design tokens voor Atelier Thomissen.
+ * Documentatie: docs/design/tokens.md. Contrast wordt bewaakt door tests/unit/tokens.test.ts.
+ *
+ * Opbouw:
+ *   1. Basispalet: ruwe kleuren, gebruik ze niet rechtstreeks in componenten.
+ *   2. Semantische tokens: gebruik deze in componenten.
+ *   3. Typografie, ruimte, vorm, beweging en layout.
+ */
+@layer tokens {
+  :root {
+    /* ---------- 1. Basispalet (OKLCH) ---------- */
+    --palet-papier: oklch(0.99 0.005 80);
+    --palet-creme: oklch(0.97 0.012 80);
+    --palet-zand: oklch(0.93 0.02 75);
+    --palet-steen: oklch(0.8 0.015 70);
+    --palet-grafiet: oklch(0.45 0.012 60);
+    --palet-antraciet: oklch(0.24 0.01 60);
+    --palet-nacht: oklch(0.18 0.008 60);
+    --palet-kool: oklch(0.3 0.01 60);
+    --palet-kool-licht: oklch(0.34 0.012 60);
+    --palet-kool-rand: oklch(0.42 0.012 60);
+    --palet-hout: oklch(0.6 0.1 62);
+    --palet-hout-donker: oklch(0.47 0.09 56);
+    --palet-hout-licht: oklch(0.78 0.08 70);
+    --palet-bos: oklch(0.45 0.07 165);
+    --palet-bos-licht: oklch(0.78 0.08 165);
+    --palet-rood: oklch(0.5 0.17 28);
+    --palet-groen: oklch(0.48 0.1 150);
+    --palet-rood-licht: oklch(0.78 0.11 28);
+    --palet-groen-licht: oklch(0.8 0.1 150);
+
+    /* ---------- 2. Semantische tokens: licht (standaard) ---------- */
+    --kleur-achtergrond: var(--palet-creme);
+    --kleur-vlak: var(--palet-papier);
+    --kleur-vlak-subtiel: var(--palet-zand);
+    --kleur-tekst: var(--palet-antraciet);
+    --kleur-tekst-zacht: var(--palet-grafiet);
+    --kleur-merk: var(--palet-hout);
+    --kleur-link: var(--palet-hout-donker);
+    --kleur-knop: var(--palet-antraciet);
+    --kleur-knop-tekst: var(--palet-creme);
+    --kleur-accent: var(--palet-bos);
+    --kleur-focus: var(--palet-bos);
+    --kleur-rand: var(--palet-steen);
+    --kleur-rand-sterk: var(--palet-grafiet);
+    --kleur-fout: var(--palet-rood);
+    --kleur-succes: var(--palet-groen);
+    --kleur-selectie: var(--palet-hout-licht);
+    --kleur-selectie-tekst: var(--palet-nacht);
+
+    /* ---------- 3. Typografie ---------- */
+    /* --font-inter-bron en --font-fraunces-bron worden door de Astro Fonts-API gezet. */
+    --font-tekst: var(--font-inter-bron, system-ui), system-ui, sans-serif;
+    --font-display: var(--font-fraunces-bron, Georgia), Georgia, 'Times New Roman', serif;
+
+    /* Vloeiende typeschaal: 360 px (verhouding 1,2) tot 1280 px (verhouding 1,27). */
+    --tekst-xs: clamp(0.75rem, 0.7255rem + 0.1087vw, 0.8125rem);
+    --tekst-s: clamp(0.8333rem, 0.8128rem + 0.0913vw, 0.8858rem);
+    --tekst-m: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem);
+    --tekst-l: clamp(1.2rem, 1.11rem + 0.3978vw, 1.429rem);
+    --tekst-xl: clamp(1.44rem, 1.293rem + 0.6513vw, 1.815rem);
+    --tekst-2xl: clamp(1.728rem, 1.502rem + 1.002vw, 2.304rem);
+    --tekst-3xl: clamp(2.074rem, 1.74rem + 1.484vw, 2.927rem);
+    --tekst-4xl: clamp(2.488rem, 2.008rem + 2.137vw, 3.717rem);
+    --tekst-5xl: clamp(2.986rem, 2.307rem + 3.016vw, 4.72rem);
+
+    --regelhoogte-tekst: 1.6;
+    --regelhoogte-kop: 1.12;
+    --letterspatie-kapitaal: 0.14em;
+    --gewicht-normaal: 400;
+    --gewicht-medium: 500;
+    --gewicht-vet: 650;
+
+    /* ---------- Ruimte (vloeiend) ---------- */
+    --ruimte-3xs: clamp(0.25rem, 0.2255rem + 0.1087vw, 0.3125rem);
+    --ruimte-2xs: clamp(0.5rem, 0.4511rem + 0.2174vw, 0.625rem);
+    --ruimte-xs: clamp(0.75rem, 0.6766rem + 0.3261vw, 0.9375rem);
+    --ruimte-s: clamp(1rem, 0.9022rem + 0.4348vw, 1.25rem);
+    --ruimte-m: clamp(1.5rem, 1.353rem + 0.6522vw, 1.875rem);
+    --ruimte-l: clamp(2rem, 1.804rem + 0.8696vw, 2.5rem);
+    --ruimte-xl: clamp(3rem, 2.707rem + 1.304vw, 3.75rem);
+    --ruimte-2xl: clamp(4rem, 3.609rem + 1.739vw, 5rem);
+    --ruimte-3xl: clamp(6rem, 5.413rem + 2.609vw, 7.5rem);
+
+    /* ---------- Vorm ---------- */
+    --radius-s: 0.25rem;
+    --radius-m: 0.5rem;
+    --radius-l: 1rem;
+    --radius-rond: 999px;
+    --rand-dun: 1px;
+    --rand-dik: 2px;
+    --schaduw-s: 0 1px 2px oklch(0.24 0.01 60 / 0.08);
+    --schaduw-m: 0 4px 12px -2px oklch(0.24 0.01 60 / 0.12), 0 2px 4px oklch(0.24 0.01 60 / 0.06);
+    --schaduw-l: 0 16px 40px -8px oklch(0.24 0.01 60 / 0.18), 0 4px 8px oklch(0.24 0.01 60 / 0.06);
+
+    /* ---------- Beweging ---------- */
+    --duur-snel: 150ms;
+    --duur-normaal: 300ms;
+    --duur-traag: 600ms;
+    --easing-uit: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --easing-in-uit: cubic-bezier(0.65, 0, 0.35, 1);
+    --easing-veer: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* ---------- Layout ---------- */
+    --inhoud-smal: 42rem;
+    --inhoud-breed: 76rem;
+    --inhoud-vol: 90rem;
+    --kantlijn: clamp(1rem, 0.2174rem + 3.478vw, 3rem);
+    --doel-min: 2.75rem; /* aanraakdoel 44 px (WCAG 2.5.8 vraagt minimaal 24 px) */
+  }
+
+  /*
+   * Donker thema voor secties (footer, hero op antraciet): zet de klasse
+   * `.donker` op de sectie. Alle semantische tokens wisselen mee; contrast wordt
+   * net als voor licht getest in tests/unit/tokens.test.ts.
+   */
+  .donker {
+    --kleur-achtergrond: var(--palet-antraciet);
+    --kleur-vlak: var(--palet-kool);
+    --kleur-vlak-subtiel: var(--palet-kool-licht);
+    --kleur-tekst: var(--palet-creme);
+    --kleur-tekst-zacht: var(--palet-steen);
+    --kleur-merk: var(--palet-hout-licht);
+    --kleur-link: var(--palet-hout-licht);
+    --kleur-knop: var(--palet-creme);
+    --kleur-knop-tekst: var(--palet-antraciet);
+    --kleur-accent: var(--palet-bos-licht);
+    --kleur-focus: var(--palet-bos-licht);
+    --kleur-rand: var(--palet-kool-rand);
+    --kleur-rand-sterk: var(--palet-steen);
+    --kleur-fout: var(--palet-rood-licht);
+    --kleur-succes: var(--palet-groen-licht);
+    --kleur-selectie: var(--palet-hout-licht);
+    --kleur-selectie-tekst: var(--palet-nacht);
+    background: var(--kleur-achtergrond);
+    color: var(--kleur-tekst);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duur-snel: 0ms;
+      --duur-normaal: 0ms;
+      --duur-traag: 0ms;
+    }
+  }
+}

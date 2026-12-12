@@ -24,7 +24,7 @@ Volledig ontwerp, de bindende bron bij twijfel: `docs/superpowers/specs/2026-12-
 | `pnpm check`                      | Typecheck (astro check, TypeScript 6)                                  |
 | `pnpm lint` / `pnpm format:check` | ESLint / Prettier                                                      |
 | `pnpm test`                       | Unit tests (Vitest: `src/**`, `tests/unit/**`)                         |
-| `pnpm test:e2e`                   | Playwright (bouwt en start preview op poort 4322)                      |
+| `pnpm test:e2e`                   | Playwright op desktop, Android, iPhone en iPad (preview op poort 4322) |
 
 Een story is pas klaar als `pnpm format:check && pnpm lint && pnpm check && pnpm test && pnpm test:e2e` groen is.
 
@@ -60,6 +60,16 @@ De actieve story is het issuenummer in de huidige branch `feature/<issue#>-<slug
 - **Content:** alle content staat als server-gerenderde HTML en is zichtbaar zonder JavaScript. Animaties zijn progressive enhancement.
 - **Animaties:** `prefers-reduced-motion` wordt altijd gerespecteerd. Geen layoutverschuiving door animaties.
 - **Toegankelijkheid:** WCAG 2.2 AA is de ondergrens.
+- **Responsief (mobiel, tablet, desktop):**
+  - mobile-first bouwen;
+  - geen horizontaal scrollen vanaf 320 px;
+  - aanraakdoelen minimaal 24 px, streef naar 44 px (`--doel-min`);
+  - geen interacties die alleen met hover werken;
+  - container queries voor componenten;
+  - responsive afbeeldingen.
+  - Elke nieuwe pagina komt in `tests/e2e/paginas.ts`, zodat de toegankelijkheids- en breedtetests erop draaien op desktop, Android, iPhone en iPad.
+  - Bij visuele stories: schermafdrukken op telefoon, tablet en desktop zelf bekijken.
+- **Design tokens:** alleen de semantische tokens (`--kleur-*`, `--tekst-*`, `--ruimte-*`) uit `src/styles/tokens.css` gebruiken (zie `docs/design/tokens.md`). Geen losse kleur- of maatwaarden in componenten.
 - **Performancebudget (mobiel):**
   - Lighthouse ≥ 95 op alle categorieën;
   - LCP < 2,5 s;

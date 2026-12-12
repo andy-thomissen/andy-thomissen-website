@@ -1,0 +1,13 @@
+---
+// Laadt de laagvolgorde, fonts (met preload) en globale stijlen.
+// Neem dit op als EERSTE element in elke <head> na de meta charset/viewport.
+import { Font } from 'astro:assets';
+import '../../styles/global.css';
+---
+
+<!-- Laagvolgorde eerst vastleggen: de eerste vermelding van een laag bepaalt de volgorde. -->
+<style is:inline>
+  @layer reset, tokens, basis, componenten, hulpmiddelen;
+</style>
+<Font cssVariable="--font-fraunces-bron" preload />
+<Font cssVariable="--font-inter-bron" preload />
