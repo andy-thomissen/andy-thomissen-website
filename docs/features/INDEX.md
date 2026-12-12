@@ -11,4 +11,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #5    | Merkfundament en tone of voice     | afgerond           | [5-merkfundament-en-tone-of-voice.md](5-merkfundament-en-tone-of-voice.md)       |
 | #6    | Keyword- en contentplan            | afgerond           | [6-keyword-en-contentplan.md](6-keyword-en-contentplan.md)                       |
 | #7    | Logo                               | afgerond           | [7-logo.md](7-logo.md)                                                           |
-| #8    | Kleur, typografie en design tokens | in uitvoering      | [8-kleur-typografie-en-design-tokens.md](8-kleur-typografie-en-design-tokens.md) |
+| #8    | Kleur, typografie en design tokens | afgerond           | [8-kleur-typografie-en-design-tokens.md](8-kleur-typografie-en-design-tokens.md) |

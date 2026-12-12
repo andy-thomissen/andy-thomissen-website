@@ -17,6 +17,9 @@
     --palet-grafiet: oklch(0.45 0.012 60);
     --palet-antraciet: oklch(0.24 0.01 60);
     --palet-nacht: oklch(0.18 0.008 60);
+    --palet-kool: oklch(0.3 0.01 60);
+    --palet-kool-licht: oklch(0.34 0.012 60);
+    --palet-kool-rand: oklch(0.42 0.012 60);
     --palet-hout: oklch(0.6 0.1 62);
     --palet-hout-donker: oklch(0.47 0.09 56);
     --palet-hout-licht: oklch(0.78 0.08 70);
@@ -24,6 +27,8 @@
     --palet-bos-licht: oklch(0.78 0.08 165);
     --palet-rood: oklch(0.5 0.17 28);
     --palet-groen: oklch(0.48 0.1 150);
+    --palet-rood-licht: oklch(0.78 0.11 28);
+    --palet-groen-licht: oklch(0.8 0.1 150);
 
     /* ---------- 2. Semantische tokens: licht (standaard) ---------- */
     --kleur-achtergrond: var(--palet-creme);
@@ -41,17 +46,11 @@
     --kleur-rand-sterk: var(--palet-grafiet);
     --kleur-fout: var(--palet-rood);
     --kleur-succes: var(--palet-groen);
-
-    /* Donkere secties (bijvoorbeeld footer, hero op antraciet) */
-    --kleur-donker-achtergrond: var(--palet-antraciet);
-    --kleur-donker-vlak: var(--palet-nacht);
-    --kleur-donker-tekst: var(--palet-creme);
-    --kleur-donker-tekst-zacht: var(--palet-steen);
-    --kleur-donker-accent: var(--palet-hout-licht);
-    --kleur-donker-focus: var(--palet-bos-licht);
+    --kleur-selectie: var(--palet-hout-licht);
+    --kleur-selectie-tekst: var(--palet-nacht);
 
     /* ---------- 3. Typografie ---------- */
-    /* --font-tekst-bron en --font-display-bron worden door de Astro Fonts-API gezet. */
+    /* --font-inter-bron en --font-fraunces-bron worden door de Astro Fonts-API gezet. */
     --font-tekst: var(--font-inter-bron, system-ui), system-ui, sans-serif;
     --font-display: var(--font-fraunces-bron, Georgia), Georgia, 'Times New Roman', serif;
 
@@ -109,6 +108,33 @@
     --inhoud-vol: 90rem;
     --kantlijn: clamp(1rem, 0.2174rem + 3.478vw, 3rem);
     --doel-min: 2.75rem; /* aanraakdoel 44 px (WCAG 2.5.8 vraagt minimaal 24 px) */
+  }
+
+  /*
+   * Donker thema voor secties (footer, hero op antraciet): zet de klasse
+   * `.donker` op de sectie. Alle semantische tokens wisselen mee; contrast wordt
+   * net als voor licht getest in tests/unit/tokens.test.ts.
+   */
+  .donker {
+    --kleur-achtergrond: var(--palet-antraciet);
+    --kleur-vlak: var(--palet-kool);
+    --kleur-vlak-subtiel: var(--palet-kool-licht);
+    --kleur-tekst: var(--palet-creme);
+    --kleur-tekst-zacht: var(--palet-steen);
+    --kleur-merk: var(--palet-hout-licht);
+    --kleur-link: var(--palet-hout-licht);
+    --kleur-knop: var(--palet-creme);
+    --kleur-knop-tekst: var(--palet-antraciet);
+    --kleur-accent: var(--palet-bos-licht);
+    --kleur-focus: var(--palet-bos-licht);
+    --kleur-rand: var(--palet-kool-rand);
+    --kleur-rand-sterk: var(--palet-steen);
+    --kleur-fout: var(--palet-rood-licht);
+    --kleur-succes: var(--palet-groen-licht);
+    --kleur-selectie: var(--palet-hout-licht);
+    --kleur-selectie-tekst: var(--palet-nacht);
+    background: var(--kleur-achtergrond);
+    color: var(--kleur-tekst);
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -4,7 +4,7 @@ Bron: `src/styles/tokens.css`. Globale basis en lagen: `src/styles/global.css`. 
 
 ## Lagen (cascade layers)
 
-`reset → tokens → basis → componenten → hulpmiddelen`. Componentstijlen staan altijd in `@layer componenten`.
+`reset → tokens → basis → componenten → hulpmiddelen`. Componentstijlen staan altijd in `@layer componenten`. De volgorde wordt inline als eerste in `<head>` gedeclareerd door `Stijlen.astro`, omdat de minifier de declaratie uit de bundel haalt. Neem `<Stijlen />` daarom direct na de meta-tags op. `tests/e2e/css-lagen.spec.ts` bewaakt dit.
 
 ## Kleur
 
@@ -22,7 +22,9 @@ Gebruik in componenten **alleen semantische tokens** (`--kleur-*`), nooit het ba
 | `--kleur-fout` / `--kleur-succes`                               | Formulierfeedback                                                                              |
 | `--kleur-donker-*`                                              | Donkere secties. Zet de klasse `.donker` op een sectie, dan wisselen de semantische tokens mee |
 
-Alle tekst- en UI-combinaties worden getest op WCAG 2.2 AA (`tests/unit/tokens.test.ts`, met `src/lib/kleur.ts`). Een nieuwe combinatie voeg je toe aan die test.
+**Donkere secties:** zet de klasse `.donker` op een sectie (gedefinieerd in `tokens.css`). Dan wisselen **alle** semantische tokens mee: vlakken, tekst, links, knoppen, accent, focus, randen en feedbackkleuren.
+
+Alle tekst- en UI-combinaties worden voor licht én donker getest op WCAG 2.2 AA (`tests/unit/tokens.test.ts`, met `src/lib/kleur.ts`). Een nieuwe combinatie voeg je toe aan die test.
 
 ## Typografie
 

@@ -3,12 +3,32 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { contrast } from '../../src/lib/kleur';
 
-const css = readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf-8');
+const css = readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf-8').replace(
+  /\/\*[\s\S]*?\*\//g,
+  '',
+);
 
-/** Alle custom properties uit tokens.css, met var()-verwijzingen opgelost. */
-function tokens(): Record<string, string> {
-  const ruw: Record<string, string> = {};
-  for (const m of css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) ruw[m[1]] ??= m[2].trim();
+/** Inhoud van het eerste blok met deze selector. */
+function blok(selector: string): string {
+  const start = css.indexOf(`${selector} {`);
+  if (start < 0) throw new Error(`Blok ${selector} ontbreekt in tokens.css`);
+  let diepte = 0;
+  for (let i = css.indexOf('{', start); i < css.length; i++) {
+    if (css[i] === '{') diepte++;
+    if (css[i] === '}' && --diepte === 0) return css.slice(start, i);
+  }
+  throw new Error(`Blok ${selector} niet afgesloten`);
+}
+
+function declaraties(tekst: string): Record<string, string> {
+  const uit: Record<string, string> = {};
+  for (const m of tekst.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) uit[m[1]] ??= m[2].trim();
+  return uit;
+}
+
+/** Tokens voor :root, eventueel met de overrides van een thema-selector, var() opgelost. */
+function tokens(thema?: string): Record<string, string> {
+  const ruw = { ...declaraties(blok(':root')), ...(thema ? declaraties(blok(thema)) : {}) };
   const los = (v: string, diepte = 0): string => {
     const m = /^var\((--[\w-]+)\)$/.exec(v);
     if (!m || diepte > 5) return v;
@@ -21,29 +41,32 @@ function tokens(): Record<string, string> {
 const t = tokens();
 
 // [voorgrond, achtergrond, minimum]; 4.5 = normale tekst (AA), 3 = grote tekst en UI (AA).
-const PAREN: [string, string, number][] = [
-  ['--kleur-tekst', '--kleur-achtergrond', 4.5],
-  ['--kleur-tekst-zacht', '--kleur-achtergrond', 4.5],
-  ['--kleur-link', '--kleur-achtergrond', 4.5],
-  ['--kleur-tekst', '--kleur-vlak', 4.5],
-  ['--kleur-tekst-zacht', '--kleur-vlak', 4.5],
-  ['--kleur-link', '--kleur-vlak', 4.5],
-  ['--kleur-knop-tekst', '--kleur-knop', 4.5],
-  ['--kleur-focus', '--kleur-achtergrond', 3],
-  ['--kleur-rand-sterk', '--kleur-achtergrond', 3],
-  ['--kleur-fout', '--kleur-achtergrond', 4.5],
-  ['--kleur-succes', '--kleur-achtergrond', 4.5],
-  ['--kleur-donker-tekst', '--kleur-donker-achtergrond', 4.5],
-  ['--kleur-donker-tekst-zacht', '--kleur-donker-achtergrond', 4.5],
-  ['--kleur-donker-accent', '--kleur-donker-achtergrond', 4.5],
-  ['--kleur-donker-focus', '--kleur-donker-achtergrond', 3],
-];
+const PAREN: [string, string, number][] = [];
+for (const vlak of ['--kleur-achtergrond', '--kleur-vlak', '--kleur-vlak-subtiel']) {
+  PAREN.push(
+    ['--kleur-tekst', vlak, 4.5],
+    ['--kleur-tekst-zacht', vlak, 4.5],
+    ['--kleur-link', vlak, 4.5],
+    ['--kleur-accent', vlak, 4.5],
+    ['--kleur-fout', vlak, 4.5],
+    ['--kleur-succes', vlak, 4.5],
+    ['--kleur-merk', vlak, 3],
+    ['--kleur-focus', vlak, 3],
+    ['--kleur-rand-sterk', vlak, 3],
+    ['--kleur-knop', vlak, 3],
+  );
+}
+PAREN.push(['--kleur-knop-tekst', '--kleur-knop', 4.5]);
 
-describe('design tokens: kleurcontrast (WCAG 2.2 AA)', () => {
+describe.each([
+  ['licht (:root)', undefined],
+  ['donker (.donker)', '.donker'],
+])('design tokens %s: kleurcontrast (WCAG 2.2 AA)', (_naam, thema) => {
+  const k = tokens(thema);
   it.each(PAREN)('%s op %s haalt minimaal %s:1', (voor, achter, minimum) => {
-    expect(t[voor], `${voor} ontbreekt`).toBeDefined();
-    expect(t[achter], `${achter} ontbreekt`).toBeDefined();
-    expect(contrast(t[voor], t[achter])).toBeGreaterThanOrEqual(minimum);
+    expect(k[voor], `${voor} ontbreekt`).toBeDefined();
+    expect(k[achter], `${achter} ontbreekt`).toBeDefined();
+    expect(contrast(k[voor], k[achter])).toBeGreaterThanOrEqual(minimum);
   });
 });
 
