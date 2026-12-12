@@ -4,6 +4,8 @@ about: Nieuwe user story voor de website
 labels: ''
 ---
 
+<!-- Vergeet niet: een epic-label (epic:...) en de milestone (Fase 1 of Fase 2) toevoegen. -->
+
 ## User story
 
 Als <rol> wil ik <actie>, zodat <waarde>.
