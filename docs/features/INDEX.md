@@ -2,7 +2,8 @@
 
 Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het gelinkte document, het plan staat ernaast als `.plan.md`. Lees bij het oppakken of voortzetten van een story **altijd** het document van die story. Andere featuredocumenten lees je alleen als de story ernaar verwijst.
 
-| Issue | Titel                            | Status   | Document                                                                 |
-| ----- | -------------------------------- | -------- | ------------------------------------------------------------------------ |
-| #1    | Repository en projectopzet       | afgerond | [1-repository-en-projectopzet.md](1-repository-en-projectopzet.md)       |
-| #2    | CLAUDE.md en de featurewerkwijze | afgerond | [2-claude-md-en-featurewerkwijze.md](2-claude-md-en-featurewerkwijze.md) |
+| Issue | Titel                            | Status        | Document                                                                 |
+| ----- | -------------------------------- | ------------- | ------------------------------------------------------------------------ |
+| #1    | Repository en projectopzet       | afgerond      | [1-repository-en-projectopzet.md](1-repository-en-projectopzet.md)       |
+| #2    | CLAUDE.md en de featurewerkwijze | afgerond      | [2-claude-md-en-featurewerkwijze.md](2-claude-md-en-featurewerkwijze.md) |
+| #4    | CI-kwaliteitspoort               | in uitvoering | [4-ci-kwaliteitspoort.md](4-ci-kwaliteitspoort.md)                       |

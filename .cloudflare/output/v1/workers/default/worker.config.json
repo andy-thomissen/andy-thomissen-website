@@ -1,0 +1,9 @@
+{
+  "name": "andy-thomissen-website",
+  "compatibilityDate": "2026-12-12",
+  "env": {
+    "SESSION": { "type": "kv" },
+    "IMAGES": { "type": "images" },
+    "ASSETS": { "type": "assets" }
+  }
+}

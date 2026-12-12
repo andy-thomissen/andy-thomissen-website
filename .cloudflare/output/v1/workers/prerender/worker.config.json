@@ -1,0 +1,7 @@
+{
+  "name": "prerender",
+  "compatibilityDate": "2026-12-12",
+  "compatibilityFlags": ["nodejs_als"],
+  "env": { "SESSION": { "type": "kv" }, "IMAGES": { "type": "images" } },
+  "manifest": { "type": "partial", "mainModule": "prerender-entry.CB-D4e0E.mjs", "modules": {} }
+}
