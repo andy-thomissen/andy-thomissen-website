@@ -2,43 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { contrast } from '../../src/lib/kleur';
+import { tokens } from '../../src/lib/tokens';
 
-const css = readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf-8').replace(
-  /\/\*[\s\S]*?\*\//g,
-  '',
-);
-
-/** Inhoud van het eerste blok met deze selector. */
-function blok(selector: string): string {
-  const start = css.indexOf(`${selector} {`);
-  if (start < 0) throw new Error(`Blok ${selector} ontbreekt in tokens.css`);
-  let diepte = 0;
-  for (let i = css.indexOf('{', start); i < css.length; i++) {
-    if (css[i] === '{') diepte++;
-    if (css[i] === '}' && --diepte === 0) return css.slice(start, i);
-  }
-  throw new Error(`Blok ${selector} niet afgesloten`);
-}
-
-function declaraties(tekst: string): Record<string, string> {
-  const uit: Record<string, string> = {};
-  for (const m of tekst.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) uit[m[1]] ??= m[2].trim();
-  return uit;
-}
-
-/** Tokens voor :root, eventueel met de overrides van een thema-selector, var() opgelost. */
-function tokens(thema?: string): Record<string, string> {
-  const ruw = { ...declaraties(blok(':root')), ...(thema ? declaraties(blok(thema)) : {}) };
-  const los = (v: string, diepte = 0): string => {
-    const m = /^var\((--[\w-]+)\)$/.exec(v);
-    if (!m || diepte > 5) return v;
-    if (!(m[1] in ruw)) throw new Error(`Onbekend token ${m[1]}`);
-    return los(ruw[m[1]], diepte + 1);
-  };
-  return Object.fromEntries(Object.entries(ruw).map(([k, v]) => [k, los(v)]));
-}
-
-const t = tokens();
+const css = readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf-8');
+const t = tokens(css);
 
 // [voorgrond, achtergrond, minimum]; 4.5 = normale tekst (AA), 3 = grote tekst en UI (AA).
 const PAREN: [string, string, number][] = [];
@@ -62,7 +29,7 @@ describe.each([
   ['licht (:root)', undefined],
   ['donker (.donker)', '.donker'],
 ])('design tokens %s: kleurcontrast (WCAG 2.2 AA)', (_naam, thema) => {
-  const k = tokens(thema);
+  const k = tokens(css, thema);
   it.each(PAREN)('%s op %s haalt minimaal %s:1', (voor, achter, minimum) => {
     expect(k[voor], `${voor} ontbreekt`).toBeDefined();
     expect(k[achter], `${achter} ontbreekt`).toBeDefined();
