@@ -8,9 +8,11 @@
     "build": "sanity build",
     "deploy": "sanity deploy",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@sanity/icons": "^5.4.1",
     "@sanity/locale-nl-nl": "^1.1.43",
     "@sanity/vision": "^7.0.0",
     "react": "^19.2.4",
@@ -20,8 +22,10 @@
   },
   "devDependencies": {
     "@sanity/eslint-config-studio": "^7",
+    "@sanity/schema": "^7.0.0",
     "@types/react": "^19.2.14",
     "eslint": "^10.8.1",
-    "typescript": "~6.0"
+    "typescript": "~6.0",
+    "vitest": "^5.1.2"
   }
 }
