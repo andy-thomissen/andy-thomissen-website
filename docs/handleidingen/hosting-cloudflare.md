@@ -12,7 +12,7 @@ De site draait op **Cloudflare Workers met static assets**, in de gratis laag, o
 ## Eenmalige setup (checklist)
 
 1. **Account (Andy):** maak een gratis account aan op https://dash.cloudflare.com/sign-up, met het e-mailadres van Andy.
-2. **Inloggen vanaf de ontwikkelmachine:** `pnpm exec cf auth login` opent een browser. Log in met het account van Andy.
+2. **Inloggen vanaf de ontwikkelmachine, met een eigen profiel voor deze repo:** `pnpm exec cf auth create andy` opent een browser. Log in met het account van Andy. Bind het profiel daarna aan deze map met `pnpm exec cf auth activate andy .`. Zo gebruikt deze repo altijd het account van Andy, ook als je elders andere Cloudflare-accounts gebruikt. Controleer met `pnpm exec cf auth whoami`.
 3. **Eerste deploy:** `pnpm cf:build && pnpm cf:deploy`. De output toont het adres `https://andy-thomissen-website.<subdomein>.workers.dev`.
 4. **Git-koppeling (Workers Builds), in het dashboard:** ga naar Compute → Workers & Pages → de Worker `andy-thomissen-website` → Settings → Builds → Connect. Kies GitHub, autoriseer alleen de repo `andy-thomissen/andy-thomissen-website` en stel in:
    - production branch: `main`;
