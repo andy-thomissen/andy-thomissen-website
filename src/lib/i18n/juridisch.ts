@@ -47,7 +47,7 @@ const nl: Juridisch = {
         alineas: ['Voor deze website werken wij met de volgende dienstverleners:'],
         lijst: [
           'Cloudflare: hosting van de website. Op de pagina van het aanvraagformulier laadt de spambescherming Turnstile van Cloudflare; daarbij ontvangt Cloudflare technische gegevens zoals uw IP-adres.',
-          'Resend: het versturen van uw aanvraag per e-mail naar ons. Resend bewaart verzonden e-mails een beperkte tijd in zijn eigen logboek.',
+          'Resend: het versturen van uw aanvraag per e-mail naar ons, en eventueel van een ontvangstbevestiging naar u. Resend bewaart verzonden e-mails een beperkte tijd in zijn eigen logboek.',
           'YouTube (Google): pas als u zelf op een video klikt, laadt de speler van youtube-nocookie.com en ontvangt Google gegevens zoals uw IP-adres. Vóór die klik wordt er niets van YouTube geladen.',
           'OpenStreetMap: pas als u zelf op “kaart laden” klikt, laadt de kaart van de OpenStreetMap Foundation en ontvangt die uw IP-adres.',
         ],
@@ -133,7 +133,7 @@ const en: Juridisch = {
         alineas: ['For this website we work with the following service providers:'],
         lijst: [
           'Cloudflare: hosting of the website. On the request form page, Cloudflare’s Turnstile spam protection loads; Cloudflare then receives technical data such as your IP address.',
-          'Resend: sending your request to us by email. Resend keeps sent emails in its own log for a limited time.',
+          'Resend: sending your request to us by email, and possibly a confirmation of receipt to you. Resend keeps sent emails in its own log for a limited time.',
           'YouTube (Google): only when you click a video yourself does the player load from youtube-nocookie.com, and Google then receives data such as your IP address. Nothing is loaded from YouTube before that click.',
           'OpenStreetMap: only when you click “load map” yourself does the map load from the OpenStreetMap Foundation, which then receives your IP address.',
         ],

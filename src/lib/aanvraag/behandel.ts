@@ -85,7 +85,7 @@ export async function behandelAanvraag(
     const verwerking = await verwerkAanvraag(
       resultaat.aanvraag,
       config,
-      { geverifieerd: turnstileOk && !resultaat.verdacht },
+      { geverifieerd: turnstileOk && !resultaat.verdacht, taal },
       deps.fetcher,
     );
     if (verwerking.verzonden) {

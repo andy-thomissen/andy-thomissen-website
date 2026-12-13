@@ -3,10 +3,12 @@
 // Er wordt niets opgeslagen: de aanvraag gaat rechtstreeks in de mail.
 import type { Aanvraag } from './validatie';
 import type { MailConfig } from './verwerk';
+import type { Taal } from '../i18n/talen';
 
 export type Fetcher = (url: string, init: RequestInit) => Promise<Response>;
 
-const AFZENDER = 'Atelier Thomissen <onboarding@resend.dev>';
+/** Testadres van Resend: werkt zonder eigen domein, maar alleen naar het eigen account. */
+const TEST_AFZENDER = 'Atelier Thomissen <onboarding@resend.dev>';
 
 /** Eén regel, zonder regeleinden (onderwerp en namen). */
 const regel = (t: string) => t.replace(/[\r\n]+/g, ' ').trim();
@@ -77,7 +79,7 @@ export async function verstuurViaResend(
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: AFZENDER,
+        from: config.afzender ?? TEST_AFZENDER,
         to: [config.ontvanger],
         reply_to: aanvraag.email,
         subject: onderwerp,
@@ -97,6 +99,71 @@ export async function verstuurViaResend(
     return antwoord.ok;
   } catch (fout) {
     console.error(`Resend niet bereikbaar: ${fout instanceof Error ? fout.name : 'onbekend'}`);
+    return false;
+  }
+}
+
+const BEVESTIGING: Record<Taal, { onderwerp: string; tekst: (naam: string) => string }> = {
+  nl: {
+    onderwerp: 'Uw aanvraag bij Atelier Thomissen is ontvangen',
+    tekst: (naam) =>
+      [
+        `Beste ${naam},`,
+        '',
+        'Bedankt voor uw aanvraag. Andy Thomissen heeft ze goed ontvangen en neemt zo snel mogelijk contact met u op.',
+        '',
+        'Dit is een automatisch bericht.',
+        '',
+        'Met vriendelijke groet,',
+        'Atelier Thomissen',
+      ].join('\n'),
+  },
+  en: {
+    onderwerp: 'Your request to Atelier Thomissen has been received',
+    tekst: (naam) =>
+      [
+        `Dear ${naam},`,
+        '',
+        'Thank you for your request. Andy Thomissen has received it and will get back to you as soon as possible.',
+        '',
+        'This is an automated message.',
+        '',
+        'Kind regards,',
+        'Atelier Thomissen',
+      ].join('\n'),
+  },
+};
+
+/** Korte bevestiging voor de aanvrager. Herhaalt bewust geen vrije tekst uit het formulier. */
+export function bevestigingVoorAanvrager(aanvraag: Aanvraag, taal: Taal) {
+  const b = BEVESTIGING[taal];
+  return { onderwerp: b.onderwerp, tekst: b.tekst(regel(aanvraag.naam)) };
+}
+
+export async function verstuurBevestiging(
+  aanvraag: Aanvraag,
+  afzender: string,
+  apiSleutel: string,
+  taal: Taal,
+  fetcher: Fetcher = fetch,
+): Promise<boolean> {
+  const { onderwerp, tekst } = bevestigingVoorAanvrager(aanvraag, taal);
+  try {
+    const antwoord = await fetcher('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiSleutel}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: afzender,
+        to: [aanvraag.email],
+        subject: onderwerp,
+        text: tekst,
+      }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!antwoord.ok) console.error(`Bevestiging niet verstuurd: status ${antwoord.status}`);
+    return antwoord.ok;
+  } catch (fout) {
+    console.error(`Bevestiging niet verstuurd: ${fout instanceof Error ? fout.name : 'onbekend'}`);
     return false;
   }
 }

@@ -43,7 +43,20 @@ Komt die niet:
 
 Resend (VS) is verwerker van de aanvraag, en Cloudflare is dat voor Turnstile. Beide moeten in de privacyverklaring staan (#35). Er wordt niets bewaard op de site zelf.
 
-## Later (na het eigen domein, #40)
+## Na het eigen domein (#40): eigen afzender en bevestiging
 
-- Het domein verifiëren in Resend en de afzender aanpassen (bijvoorbeeld `aanvraag@atelierthomissen.be`).
-- Een bevestigingsmail aan de aanvrager aanzetten. Dat kan pas met een geverifieerd domein.
+De code staat klaar; alleen de instelling ontbreekt.
+
+1. Resend: **Domains → Add domain** → `atelierthomissen.be`. Zet de DNS-records die Resend toont (SPF en DKIM) in Cloudflare (DNS van het domein) en wacht tot Resend "Verified" toont.
+2. Cloudflare: Workers → `andy-thomissen-website` → Settings → Variables and Secrets → **Add**:
+   - `AANVRAAG_AFZENDER` (type **Text**): `Atelier Thomissen <aanvraag@atelierthomissen.be>`.
+3. Deploy (Actions → Deploy → Run workflow) of wacht op de volgende publicatie.
+
+Daarna:
+
+- komt de mail aan Andy van dat adres in plaats van `onboarding@resend.dev`;
+- krijgt de aanvrager een korte ontvangstbevestiging in de taal van het formulier, met alleen zijn naam (geen ingevulde tekst);
+- die bevestiging gaat **alleen** uit als Turnstile geslaagd is en de aanvraag niet verdacht is. Zo kan niemand het formulier gebruiken om mails naar vreemde adressen te sturen. Turnstile moet dus ingesteld zijn (stap 2 hierboven), anders gaat er nooit een bevestiging uit;
+- maakt een mislukte bevestiging de aanvraag niet ongedaan: Andy heeft ze al. De fout staat in de Workers-logs.
+
+Een ongeldige waarde voor `AANVRAAG_AFZENDER` wordt genegeerd: dan blijft alles zoals vóór het domein.
