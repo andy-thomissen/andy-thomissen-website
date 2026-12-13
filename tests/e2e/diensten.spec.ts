@@ -17,6 +17,8 @@ for (const [taal, overzicht] of [
     test('elke detailpagina: in het kort, kruimelpad, CTA, toegankelijk en zonder 404', async ({
       page,
     }) => {
+      // Axe op elke detailpagina: dat duurt op WebKit langer dan de standaard 30 s.
+      test.setTimeout(150_000);
       await page.goto(overzicht);
       const hrefs = await links(page, '.kaartraster .kaart h2 a');
       for (const href of hrefs) {
