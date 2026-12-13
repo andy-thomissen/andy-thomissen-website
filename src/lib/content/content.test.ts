@@ -164,3 +164,34 @@ describe('controleerLancering', () => {
     expect(() => controleerLancering({ voorbeeld: [] }, false)).not.toThrow();
   });
 });
+
+import { videoItems } from './weergave';
+
+describe('video’s', () => {
+  const video = {
+    _id: 'v1',
+    titel: { _type: 'tekstNlEn' as const, nl: 'Zo maak ik een tafel', en: 'How I make a table' },
+    youtube: 'https://youtu.be/dQw4w9WgXcQ',
+    beschrijving: null,
+    duurSeconden: null,
+    uploaddatum: '2026-10-02',
+    project: { ...VOORBEELD.projecten[0]!, fotos: [{ alt: null }] },
+  };
+  it('met titel in de taal, link naar het project en de projectfoto als poster', () => {
+    const [v] = videoItems([video], VOORBEELD.projecten, 'en');
+    expect(v).toMatchObject({
+      titel: 'How I make a table',
+      projectHref: '/en/projects/example-dining-table/',
+      projectTitel: 'Example project: dining table',
+    });
+    expect(v!.poster?.src).toBe('/voorbeeld/tafel.svg');
+  });
+  it('video zonder titel in de taal valt weg; zonder project geen link', () => {
+    expect(
+      videoItems([{ ...video, titel: { _type: 'tekstNlEn', nl: 'Alleen NL' } }], [], 'en'),
+    ).toEqual([]);
+    const [v] = videoItems([{ ...video, project: null }], [], 'nl');
+    expect(v!.projectHref).toBeUndefined();
+    expect(v!.poster).toBeNull();
+  });
+});

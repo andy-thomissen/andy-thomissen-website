@@ -5,7 +5,7 @@ import { inTaal } from '../sanity/taal';
 import type { Taal } from '../i18n/talen';
 import type { IcoonNaam } from '../../components/icoon/iconen';
 import { detailPad } from './routes';
-import type { Dienst, FaqItem, Project } from './inhoud';
+import type { Dienst, FaqItem, Project, Video } from './inhoud';
 
 type MetVoorbeeld = BeeldInvoer & { voorbeeld?: Voorbeeld };
 
@@ -87,5 +87,28 @@ export function faqItems(items: Pick<FaqItem, 'vraag' | 'antwoord'>[], taal: Taa
     const vraag = inTaal(f.vraag, taal);
     const antwoord = inTaal(f.antwoord, taal);
     return vraag && antwoord ? [{ vraag, antwoord }] : [];
+  });
+}
+
+/** Video's in deze taal, met link naar het bijbehorende project en de projectfoto als poster. */
+export function videoItems(videos: Video[], projecten: Project[], taal: Taal) {
+  const perId = new Map(projecten.map((p) => [p._id, p]));
+  return videos.flatMap((v) => {
+    const titel = inTaal(v.titel, taal);
+    if (!titel) return [];
+    const project = v.project ? perId.get(v.project._id) : undefined;
+    const projectHref = project ? detailPad('projecten', project, taal) : undefined;
+    return [
+      {
+        id: v._id,
+        youtube: v.youtube,
+        titel,
+        beschrijving: inTaal(v.beschrijving, taal),
+        uploaddatum: v.uploaddatum,
+        projectHref,
+        projectTitel: projectHref ? inTaal(project!.titel, taal) : undefined,
+        poster: project ? beeldVan(project.fotos[0] as MetVoorbeeld | undefined) : null,
+      },
+    ];
   });
 }

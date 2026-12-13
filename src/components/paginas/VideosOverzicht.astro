@@ -1,0 +1,110 @@
+---
+// Overzicht van alle video's (NL en EN), met link naar het project en de kanaal-CTA.
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import VideoFacade from '../video/VideoFacade.astro';
+import CtaBlok from '../ui/CtaBlok.astro';
+import Pijllink from '../ui/Pijllink.astro';
+import { inhoud } from '../../lib/content/inhoud';
+import { alternatievenVan, pagina } from '../../lib/content/routes';
+import { videoItems } from '../../lib/content/weergave';
+import { VIDEOS } from '../../lib/i18n/videos';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  taal: Taal;
+}
+const { taal } = Astro.props;
+const v = VIDEOS[taal];
+const teksten = t(taal);
+const data = await inhoud();
+const videos = videoItems(data.videos, data.projecten, taal);
+const kanaal = data.instellingen.youtubeKanaal;
+---
+
+<Basis
+  taal={taal}
+  titel={v.titel}
+  beschrijving={v.beschrijving}
+  alternatieven={alternatievenVan('videos')}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: v.titel, pad: pagina('videos', taal) },
+  ]}
+>
+  <div class="pagina">
+    <Paginakop titel={v.titel} kicker={v.kicker} intro={v.intro} />
+
+    {videos.length > 0 ? (
+      <ul class="videos" role="list">
+        {videos.map((video) => (
+          <li>
+            <article class="video-item" aria-labelledby={`video-${video.id}`}>
+              <VideoFacade
+                youtube={video.youtube}
+                titel={video.titel}
+                taal={taal}
+                poster={video.poster}
+                sizes="(min-width: 64rem) 36rem, 100vw"
+              />
+              <div class="tekst">
+                <h2 id={`video-${video.id}`}>{video.titel}</h2>
+                {video.beschrijving && <p>{video.beschrijving}</p>}
+                {video.projectHref && (
+                  <Pijllink href={video.projectHref}>
+                    {v.bekijkProject}: {video.projectTitel}
+                  </Pijllink>
+                )}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="leeg">{v.leeg}</p>
+    )}
+
+    {kanaal && (
+      <CtaBlok id="cta" titel={v.abonneerTitel} knop={{ href: kanaal, label: v.abonneerKnop }}>
+        <p>{v.abonneerTekst}</p>
+      </CtaBlok>
+    )}
+  </div>
+</Basis>
+
+<style>
+  @layer componenten {
+    .videos {
+      display: grid;
+      gap: var(--ruimte-2xl);
+      padding: 0;
+      list-style: none;
+    }
+    .video-item {
+      container-type: inline-size;
+      display: grid;
+      gap: var(--ruimte-m);
+    }
+    .tekst {
+      display: grid;
+      gap: var(--ruimte-xs);
+      align-content: start;
+    }
+    .tekst h2 {
+      font-size: var(--tekst-2xl);
+    }
+    .leeg {
+      padding: var(--ruimte-l);
+      border-radius: var(--radius-l);
+      background: var(--kleur-vlak-subtiel);
+      font-size: var(--tekst-l);
+    }
+    @media (min-width: 60rem) {
+      .video-item {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: start;
+      }
+    }
+  }
+</style>
