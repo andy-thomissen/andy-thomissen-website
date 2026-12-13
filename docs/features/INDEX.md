@@ -36,4 +36,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #30   | Aanvraagformulier                          | afgerond         | [30-aanvraagformulier.md](30-aanvraagformulier.md)                               |
 | #31   | Verwerking, spambescherming en notificatie | wacht op setup   | [31-verwerking-en-notificatie.md](31-verwerking-en-notificatie.md)               |
 | #32   | Structured data                            | afgerond         | [32-structured-data.md](32-structured-data.md)                                   |
-| #33   | llms.txt en AI-crawlers                    | in uitvoering    | [33-llms-txt-en-ai-crawlers.md](33-llms-txt-en-ai-crawlers.md)                   |
+| #33   | llms.txt en AI-crawlers                    | afgerond         | [33-llms-txt-en-ai-crawlers.md](33-llms-txt-en-ai-crawlers.md)                   |
