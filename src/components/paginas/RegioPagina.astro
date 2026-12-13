@@ -1,0 +1,125 @@
+---
+// Regiopagina (NL en EN), alleen gebouwd met unieke inhoud (zie lib/content/regio.ts).
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import Sectiekop from '../ui/Sectiekop.astro';
+import ProjectKaart from '../ui/ProjectKaart.astro';
+import DienstKaart from '../ui/DienstKaart.astro';
+import CtaBlok from '../ui/CtaBlok.astro';
+import { inhoud, type Regio } from '../../lib/content/inhoud';
+import { pagina } from '../../lib/content/routes';
+import { dienstKaarten, projectKaarten } from '../../lib/content/weergave';
+import { rijkeTekstHtml } from '../../lib/content/rijke-tekst';
+import { inTaal } from '../../lib/sanity/taal';
+import { REGIO } from '../../lib/i18n/regio';
+import { HOME } from '../../lib/i18n/home';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+import type { Alternatieven } from '../../lib/i18n/alternatieven';
+
+interface Props {
+  doc: Regio;
+  taal: Taal;
+  alternatieven: Alternatieven;
+}
+const { doc, taal, alternatieven } = Astro.props;
+const r = REGIO[taal];
+const teksten = t(taal);
+const data = await inhoud();
+
+const titel = inTaal(doc.titel, taal)!;
+const intro = rijkeTekstHtml(doc.intro?.[taal]);
+const gemeenten = (doc.gemeenten ?? []).filter((g) => g.trim());
+const ids = new Set((doc.projecten ?? []).map((p) => p._id));
+const projecten = projectKaarten(
+  data.projecten.filter((p) => ids.has(p._id)),
+  taal,
+);
+const diensten = dienstKaarten(data.diensten, taal);
+---
+
+<Basis
+  taal={taal}
+  titel={inTaal(doc.seo?.titel, taal) ?? titel}
+  beschrijving={inTaal(doc.seo?.beschrijving, taal) ?? r.beschrijving(titel)}
+  alternatieven={alternatieven}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: titel, pad: alternatieven[taal]! },
+  ]}
+>
+  <article class="pagina">
+    <Paginakop titel={titel} kicker={r.kicker} />
+
+    <div class="proza" set:html={intro} />
+
+    {gemeenten.length > 0 && (
+      <section aria-labelledby="gemeenten">
+        <Sectiekop id="gemeenten" titel={r.gemeenten} />
+        <ul class="gemeenten" role="list">
+          {gemeenten.map((g) => (
+            <li>{g}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {projecten.length > 0 && (
+      <section class="onthul" aria-labelledby="projecten">
+        <Sectiekop id="projecten" titel={r.projecten(titel)} />
+        <ul class="kaartraster" role="list">
+          {projecten.map((k) => (
+            <li>
+              <ProjectKaart
+                href={k.href}
+                titel={k.titel}
+                samenvatting={k.samenvatting}
+                meta={k.meta}
+                bronnen={k.bronnen}
+                alt={k.alt}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {diensten.length > 0 && (
+      <section class="onthul" aria-labelledby="diensten">
+        <Sectiekop id="diensten" titel={r.diensten} />
+        <ul class="kaartraster" role="list">
+          {diensten.map((d) => (
+            <li>
+              <DienstKaart href={d.href} titel={d.titel} kort={d.kort} icoon={d.icoon} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <CtaBlok
+      id="cta"
+      titel={HOME[taal].ctaTitel}
+      knop={{ href: pagina('aanvraag', taal), label: teksten.ctaAanvraag }}
+    >
+      <p>{HOME[taal].ctaTekst}</p>
+    </CtaBlok>
+  </article>
+</Basis>
+
+<style>
+  @layer componenten {
+    .gemeenten {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruimte-2xs);
+      padding: 0;
+      list-style: none;
+    }
+    .gemeenten li {
+      padding: var(--ruimte-3xs) var(--ruimte-s);
+      border-radius: var(--radius-rond);
+      background: var(--kleur-vlak-subtiel);
+    }
+  }
+</style>

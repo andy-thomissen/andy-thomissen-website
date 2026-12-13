@@ -1,0 +1,13 @@
+---
+import RegioPagina from '../../../components/paginas/RegioPagina.astro';
+import { inhoud } from '../../../lib/content/inhoud';
+import { regioPaden } from '../../../lib/content/regio';
+
+export async function getStaticPaths() {
+  return regioPaden((await inhoud()).regios, 'en');
+}
+
+const { doc, taal, alternatieven } = Astro.props;
+---
+
+<RegioPagina doc={doc} taal={taal} alternatieven={alternatieven} />
