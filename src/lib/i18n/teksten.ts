@@ -69,7 +69,7 @@ const en: UiTeksten = {
   navProjecten: 'Projects',
   navVideos: 'Videos',
   navOverAndy: 'About Andy',
-  navWerkwijze: 'How we work',
+  navWerkwijze: 'How Andy works',
   navFaq: 'FAQ',
   navContact: 'Contact',
   ctaAanvraag: 'Request a bespoke piece',
