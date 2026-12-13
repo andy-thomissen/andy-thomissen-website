@@ -58,6 +58,8 @@ test.describe('zwevende iconen', () => {
   test('muisbeweging verschuift de laag (alleen fijne aanwijzer)', async ({ page, isMobile }) => {
     test.skip(isMobile, 'geen muis');
     await page.goto(PAGINA);
+    // Vloeiend scrollen uit, anders meten we de positie halverwege het scrollen.
+    await page.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' });
     const laag = page.locator('.zwevende-iconen').first();
     await laag.scrollIntoViewIfNeeded();
     const doos = (await laag.boundingBox())!;
@@ -106,6 +108,8 @@ test.describe('zwevende iconen', () => {
   }) => {
     test.skip(isMobile, 'geen muis');
     await page.goto(PAGINA);
+    // Vloeiend scrollen uit, anders meten we de positie halverwege het scrollen.
+    await page.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' });
     const vlak = page.locator('.demo-beweging');
     await vlak.scrollIntoViewIfNeeded();
     const zweef = page.locator('.zwevende-iconen .zweef').first();

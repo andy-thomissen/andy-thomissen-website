@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/22
 - Epic: youtube
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, sectie 5.6
-- Status: in uitvoering
+- Status: afgerond
 
 ## User story
 
