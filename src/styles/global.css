@@ -45,7 +45,10 @@
     color: var(--kleur-tekst);
     font-family: var(--font-tekst);
     font-size: 100%;
+    /* Native vloeiend scrollen (geen scroll-hijacking, zie #19). */
     scroll-behavior: smooth;
+    /* Scrollbar in de huisstijl: houtkleur op een zandkleurige baan. */
+    scrollbar-color: var(--kleur-merk) var(--kleur-vlak-subtiel);
   }
   body {
     min-block-size: 100dvh;

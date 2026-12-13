@@ -1,6 +1,7 @@
 ---
 // Basislayout voor elke pagina: head (SEO, hreflang), skip-link, header, main en footer.
 import Stijlen from '../components/basis/Stijlen.astro';
+import Scrollvoortgang from '../components/basis/Scrollvoortgang.astro';
 import Kop from '../components/basis/Kop.astro';
 import Voet from '../components/basis/Voet.astro';
 import Kruimelpad, { type Kruimel } from '../components/basis/Kruimelpad.astro';
@@ -78,6 +79,7 @@ const andereTalen = TALEN.filter((andere) => andere !== taal && alternatieven[an
     <a class="skip-link" href="#inhoud">
       {teksten.naarInhoud}
     </a>
+    <Scrollvoortgang />
     <Kop taal={taal} alternatieven={alternatieven} />
     {kruimels && kruimels.length > 1 && <Kruimelpad taal={taal} kruimels={kruimels} />}
     <main id="inhoud" tabindex="-1">

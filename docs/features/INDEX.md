@@ -22,3 +22,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #16   | Publiceren = live                  | afgerond         | [16-publiceren-is-live.md](16-publiceren-is-live.md)                             |
 | #17   | Content-intake met Andy            | wacht op content | [17-content-intake.md](17-content-intake.md)                                     |
 | #18   | Componentenbibliotheek             | afgerond         | [18-componentenbibliotheek.md](18-componentenbibliotheek.md)                     |
+| #19   | Vloeiende scroll en scrollbar      | in uitvoering    | [19-vloeiende-scroll-en-scrollbar.md](19-vloeiende-scroll-en-scrollbar.md)       |
