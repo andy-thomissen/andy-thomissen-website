@@ -3,6 +3,7 @@
 import Basis from '../../layouts/Basis.astro';
 import Paginakop from './Paginakop.astro';
 import Knop from '../ui/Knop.astro';
+import KaartFacade from '../ui/KaartFacade.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
 import { kaartEmbed, kaartLink, telefoonLink } from '../../lib/content/contact';
@@ -21,6 +22,7 @@ const { instellingen } = await inhoud();
 const adres = instellingen.adres;
 const embed = kaartEmbed(instellingen.geo);
 const link = adres ? kaartLink(adres, instellingen.geo) : undefined;
+const telLink = instellingen.telefoon ? telefoonLink(instellingen.telefoon) : undefined;
 const werkgebied = inTaal(instellingen.werkgebied, taal);
 const bereikbaarheid = inTaal(instellingen.openingstijden, taal);
 const profielen = [instellingen.youtubeKanaal, ...(instellingen.socials ?? [])].filter(
@@ -76,7 +78,7 @@ const plaats = adres?.deelgemeente
             <div>
               <dt>{c.telefoon}</dt>
               <dd>
-                <a href={telefoonLink(instellingen.telefoon)}>{instellingen.telefoon}</a>
+                {telLink ? <a href={telLink}>{instellingen.telefoon}</a> : instellingen.telefoon}
               </dd>
             </div>
           )}
@@ -127,12 +129,12 @@ const plaats = adres?.deelgemeente
       <section aria-labelledby="kaart">
         <h2 id="kaart">{c.kaartTitel}</h2>
         {embed && (
-          <div class="kaart" data-kaart data-src={embed} data-titel={c.kaartIframe}>
-            <button type="button" class="kaartknop">
-              {c.kaartLaden}
-            </button>
-            <p class="kaartprivacy">{c.kaartPrivacy}</p>
-          </div>
+          <KaartFacade
+            embed={embed}
+            titel={c.kaartIframe}
+            laden={c.kaartLaden}
+            privacy={c.kaartPrivacy}
+          />
         )}
         {link && (
           <p>
@@ -145,21 +147,6 @@ const plaats = adres?.deelgemeente
     </div>
   </div>
 </Basis>
-
-<script>
-  for (const kaart of document.querySelectorAll<HTMLElement>('[data-kaart]')) {
-    kaart.querySelector('button')?.addEventListener('click', () => {
-      const src = kaart.dataset.src ?? '';
-      if (!src.startsWith('https://www.openstreetmap.org/export/embed.html?')) return;
-      const iframe = document.createElement('iframe');
-      iframe.src = src;
-      iframe.title = kaart.dataset.titel ?? '';
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      kaart.replaceChildren(iframe);
-      iframe.focus();
-    });
-  }
-</script>
 
 <style>
   @layer componenten {
@@ -222,41 +209,6 @@ const plaats = adres?.deelgemeente
       display: inline-flex;
       align-items: center;
       min-block-size: var(--doel-min);
-    }
-    .kaart {
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: var(--ruimte-xs);
-      aspect-ratio: 4 / 3;
-      padding: var(--ruimte-m);
-      border-radius: var(--radius-l);
-      background: var(--kleur-vlak-subtiel);
-      text-align: center;
-      overflow: hidden;
-    }
-    .kaart:has(iframe) {
-      padding: 0;
-      place-content: stretch;
-    }
-    .kaart :global(iframe) {
-      inline-size: 100%;
-      block-size: 100%;
-      border: 0;
-    }
-    .kaartknop {
-      min-block-size: var(--doel-min);
-      padding: var(--ruimte-2xs) var(--ruimte-m);
-      border: var(--rand-dun) solid var(--kleur-rand-sterk);
-      border-radius: var(--radius-rond);
-      background: var(--kleur-vlak);
-      color: var(--kleur-tekst);
-      font-weight: var(--gewicht-medium);
-      cursor: pointer;
-    }
-    .kaartprivacy {
-      font-size: var(--tekst-s);
-      color: var(--kleur-tekst-zacht);
     }
   }
 </style>

@@ -11,9 +11,12 @@ type Adres = {
 };
 
 const geldig = (geo: Geopoint | null | undefined): geo is Geopoint & { lat: number; lng: number } =>
-  typeof geo?.lat === 'number' && typeof geo?.lng === 'number';
+  Number.isFinite(geo?.lat) &&
+  Number.isFinite(geo?.lng) &&
+  Math.abs(geo!.lat!) <= 90 &&
+  Math.abs(geo!.lng!) <= 180;
 
-/** OpenStreetMap-embed rond het punt (± ~500 m), of undefined zonder locatie. */
+/** OpenStreetMap-embed rond het punt (± ~500 m), of undefined zonder (geldige) locatie. */
 export function kaartEmbed(geo: Geopoint | null | undefined): string | undefined {
   if (!geldig(geo)) return undefined;
   const d = 0.003;
@@ -35,10 +38,14 @@ export function kaartLink(adres: Adres, geo: Geopoint | null | undefined): strin
   return `https://www.openstreetmap.org/search?query=${encodeURIComponent(query)}`;
 }
 
-/** tel:-link in internationaal formaat (België als standaard). */
-export function telefoonLink(nummer: string): string {
-  let cijfers = nummer.replace(/[^\d+]/g, '');
+/**
+ * tel:-link in internationaal formaat (België als standaard), of undefined als het
+ * nummer daarvoor te kort of ongeldig is (dan tonen we het als gewone tekst).
+ */
+export function telefoonLink(nummer: string): string | undefined {
+  // "+32 (0)470 …": de (0) na de landcode valt weg.
+  let cijfers = nummer.replace(/\(0\)/g, '').replace(/[^\d+]/g, '');
   if (cijfers.startsWith('00')) cijfers = `+${cijfers.slice(2)}`;
   else if (cijfers.startsWith('0')) cijfers = `+32${cijfers.slice(1)}`;
-  return `tel:${cijfers}`;
+  return /^\+\d{8,15}$/.test(cijfers) ? `tel:${cijfers}` : undefined;
 }
