@@ -12,6 +12,7 @@ import Faq from '../../components/ui/Faq.astro';
 import CtaBlok from '../../components/ui/CtaBlok.astro';
 import Veld from '../../components/ui/Veld.astro';
 import Keuzegroep from '../../components/ui/Keuzegroep.astro';
+import ZwevendeIconen from '../../components/beweging/ZwevendeIconen.astro';
 import { voorbeeldBeeld, VOORBEELDEN } from '../../lib/voorbeeld';
 
 const galerij = VOORBEELDEN.map((naam) => ({
@@ -38,6 +39,19 @@ const galerij = VOORBEELDEN.map((naam) => ({
       De bouwstenen van de site, gebouwd op de design tokens. Alle teksten en beelden op deze pagina
       zijn voorbeelden.
     </p>
+
+    <section class="demo-beweging" aria-labelledby="beweging">
+      <ZwevendeIconen />
+      <div class="demo-inhoud">
+        <Sectiekop
+          id="beweging"
+          kicker="Bewegingslaag"
+          titel="Zwevende iconen"
+          intro="Ambachtelijke iconen die zachtjes zweven en meebewegen met scrollen en de muis. Stil bij verminderde beweging."
+          uitlijning="midden"
+        />
+      </div>
+    </section>
 
     <section aria-labelledby="knoppen">
       <Sectiekop id="knoppen" kicker="Interactie" titel="Knoppen en links" />
@@ -266,6 +280,20 @@ const galerij = VOORBEELDEN.map((naam) => ({
     }
     .breed {
       margin-block-end: var(--ruimte-m);
+    }
+    .demo-beweging {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-block-size: 24rem;
+      padding: var(--ruimte-xl) var(--kantlijn);
+      border-radius: var(--radius-l);
+      background: var(--kleur-vlak-subtiel);
+    }
+    .demo-inhoud {
+      position: relative;
+      z-index: 1;
+      max-inline-size: var(--inhoud-smal);
     }
     .formulier {
       display: grid;

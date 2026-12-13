@@ -1,0 +1,143 @@
+---
+// Decoratieve laag met ambachtelijke iconen die zachtjes zweven, met parallax op
+// scroll (CSS scroll-driven) en op de muis (klein script, alleen fijne aanwijzer).
+// Gebruik: in een ouder met `position: relative` (en eigen inhoud met z-index 1).
+// Geen layoutimpact (absoluut + contain), verborgen voor hulptechnologie, statisch
+// bij reduced motion. Zonder JavaScript zweven de iconen gewoon, zonder muisparallax.
+import Icoon from '../icoon/Icoon.astro';
+import type { IcoonNaam } from '../icoon/iconen';
+
+interface Plek {
+  icoon: IcoonNaam;
+  x: string;
+  y: string;
+  grootte: string;
+  /** 0–1: hoe ver weg (meer diepte = meer parallax). */
+  diepte: number;
+  duur: number;
+  draai: number;
+}
+
+const STANDAARD: Plek[] = [
+  { icoon: 'schaaf', x: '6%', y: '14%', grootte: '3.5rem', diepte: 0.8, duur: 13, draai: -8 },
+  { icoon: 'zwaluwstaart', x: '84%', y: '10%', grootte: '4rem', diepte: 0.5, duur: 17, draai: 6 },
+  { icoon: 'beitel', x: '90%', y: '56%', grootte: '3rem', diepte: 0.9, duur: 11, draai: 12 },
+  { icoon: 'schaafkrul', x: '3%', y: '68%', grootte: '3rem', diepte: 0.4, duur: 15, draai: -10 },
+  { icoon: 'winkelhaak', x: '72%', y: '82%', grootte: '3.25rem', diepte: 0.7, duur: 19, draai: 8 },
+  { icoon: 'pen-en-gat', x: '22%', y: '86%', grootte: '2.75rem', diepte: 0.6, duur: 14, draai: -6 },
+  { icoon: 'zaag', x: '46%', y: '4%', grootte: '2.5rem', diepte: 0.3, duur: 16, draai: 5 },
+  { icoon: 'potlood', x: '94%', y: '28%', grootte: '2.5rem', diepte: 0.5, duur: 12, draai: -12 },
+];
+
+interface Props {
+  plekken?: Plek[];
+}
+const { plekken = STANDAARD } = Astro.props;
+---
+
+<div class="zwevende-iconen" aria-hidden="true">
+  {plekken.map((p, i) => (
+    <span
+      class="zweef"
+      style={`--x:${p.x};--y:${p.y};--grootte:${p.grootte};--diepte:${p.diepte};--duur:${p.duur}s;--vertraging:${-i * 1.7}s;--draai:${p.draai}deg`}
+    >
+      <span class="diepte">
+        <Icoon naam={p.icoon} grootte="100%" />
+      </span>
+    </span>
+  ))}
+</div>
+
+<script>
+  const fijn = matchMedia('(pointer: fine)');
+  const rustig = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const laag of document.querySelectorAll<HTMLElement>('.zwevende-iconen')) {
+    const vlak = laag.parentElement;
+    if (!vlak) continue;
+    let frame = 0;
+    vlak.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!fijn.matches || rustig.matches || frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          const r = vlak.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          laag.style.setProperty('--muis-x', x.toFixed(3));
+          laag.style.setProperty('--muis-y', y.toFixed(3));
+        });
+      },
+      { passive: true },
+    );
+  }
+</script>
+
+<style>
+  @layer componenten {
+    .zwevende-iconen {
+      --muis-x: 0;
+      --muis-y: 0;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      contain: strict;
+      pointer-events: none;
+      color: color-mix(in oklch, var(--kleur-merk) 45%, transparent);
+    }
+    .zweef {
+      position: absolute;
+      inset-inline-start: var(--x);
+      inset-block-start: var(--y);
+      inline-size: var(--grootte);
+      aspect-ratio: 1;
+      translate: calc(var(--muis-x) * var(--diepte) * -1.5rem)
+        calc(var(--muis-y) * var(--diepte) * -1.5rem);
+      transition: translate var(--duur-traag) var(--easing-uit);
+      animation: zweven var(--duur) var(--easing-in-uit) var(--vertraging) infinite alternate;
+    }
+    .diepte {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+    @supports (animation-timeline: view()) {
+      .diepte {
+        animation: parallax linear both;
+        animation-timeline: view();
+      }
+    }
+    /* Op smalle schermen minder iconen: rustiger en minder kans op overlap met tekst. */
+    @media (width < 40rem) {
+      .zweef:nth-child(3),
+      .zweef:nth-child(n + 5) {
+        display: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .zweef,
+      .diepte {
+        animation: none;
+        translate: none;
+        transition: none;
+      }
+    }
+    @keyframes zweven {
+      from {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      to {
+        transform: translate(0.6rem, -1.2rem) rotate(var(--draai));
+      }
+    }
+    @keyframes parallax {
+      from {
+        transform: translateY(calc(var(--diepte) * 3rem));
+      }
+      to {
+        transform: translateY(calc(var(--diepte) * -3rem));
+      }
+    }
+  }
+</style>
