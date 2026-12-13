@@ -39,3 +39,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #33   | llms.txt en AI-crawlers                    | afgerond              | [33-llms-txt-en-ai-crawlers.md](33-llms-txt-en-ai-crawlers.md)                   |
 | #34   | Citeerbare content                         | wacht op FAQ van Andy | [34-citeerbare-content.md](34-citeerbare-content.md)                             |
 | #35   | Privacyverklaring en colofon               | wacht op Andy         | [35-privacy-en-colofon.md](35-privacy-en-colofon.md)                             |
+| #36   | Cookieloze statistieken                    | wacht op setup        | [36-cookieloze-statistieken.md](36-cookieloze-statistieken.md)                   |

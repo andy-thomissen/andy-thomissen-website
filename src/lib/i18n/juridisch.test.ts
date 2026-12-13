@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { JURIDISCH } from './juridisch';
+import { JURIDISCH, privacySecties } from './juridisch';
 
 const vorm = (secties: { alineas: string[]; lijst?: string[]; link?: unknown }[]) =>
   secties.map((s) => [s.alineas.length, s.lijst?.length ?? 0, Boolean(s.link)]);
@@ -35,7 +35,21 @@ describe('juridische teksten', () => {
   it('NL in de u-vorm, nooit je/jij', () => {
     expect(JSON.stringify(JURIDISCH.nl)).not.toMatch(/\b(je|jij|jouw)\b/i);
   });
-  it('geen statistieken genoemd zolang die er niet zijn (#36 voegt ze toe)', () => {
-    expect(JSON.stringify(JURIDISCH)).not.toMatch(/statistiek|statistics|analytics/i);
+  it('zonder statistieken noemt de verklaring ze niet', () => {
+    for (const taal of ['nl', 'en'] as const) {
+      expect(JSON.stringify(privacySecties(taal, false))).not.toMatch(
+        /statistiek|statistics|analytics/i,
+      );
+    }
+  });
+  it('met statistieken: Cloudflare Web Analytics als verwerker, en zonder cookies', () => {
+    for (const taal of ['nl', 'en'] as const) {
+      const zonder = privacySecties(taal, false);
+      const met = privacySecties(taal, true);
+      expect(met).toHaveLength(zonder.length);
+      expect(JSON.stringify(met)).toContain('Cloudflare Web Analytics');
+      const cookies = met.find((s) => s.kop === 'Cookies')!;
+      expect(cookies.alineas.join(' ')).toMatch(/zonder cookies|without cookies/);
+    }
   });
 });

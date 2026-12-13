@@ -70,6 +70,9 @@ jobs:
       - name: Bouwen (haalt de gepubliceerde content uit Sanity)
         if: steps.ci.outputs.groen == 'true'
         run: pnpm cf:build
+        env:
+          # Sitetoken van Cloudflare Web Analytics (publiek, geen secret). Leeg = geen statistieken.
+          PUBLIC_CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
       - name: Deployen
         if: steps.ci.outputs.groen == 'true'
         run: |

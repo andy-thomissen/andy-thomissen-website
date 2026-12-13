@@ -31,6 +31,21 @@ Er zijn er op dit moment geen. Komen ze later, dan gaat het zo:
 
 "Block AI bots" en vergelijkbare botinstellingen gelden per **domein (zone)**. Op `*.workers.dev` spelen ze niet. Zodra het eigen domein gekoppeld is (#40), moet je in het dashboard onder Security → Bots controleren dat **Block AI bots uit staat**. Zo kunnen GPTBot, ClaudeBot, PerplexityBot en vergelijkbare crawlers de site lezen. Dat is nodig voor GEO.
 
+## Statistieken (Cloudflare Web Analytics)
+
+Cookieloze bezoekersstatistieken, gratis. Ze staan pas aan als er een sitetoken is.
+
+1. Cloudflare-dashboard: **Analytics & Logs → Web Analytics → Add a site**. Hostname: `andy-thomissen-website.andy-thomissen.workers.dev` (na #40: `atelierthomissen.be`). Kies de JS-snippet (niet "automatic setup").
+2. Kopieer het token uit de snippet: de 32 tekens bij `"token": "..."`.
+3. GitHub: repository → **Settings → Secrets and variables → Actions → Variables** → nieuwe variabele `CF_BEACON_TOKEN` met dat token. Het token is publiek (het staat in de HTML), dus een variabele volstaat; een secret is niet nodig.
+4. Start een deploy (Actions → Deploy → Run workflow), of wacht op de volgende publicatie.
+
+Daarna laadt elke pagina het beacon van `static.cloudflareinsights.com`, en de privacyverklaring noemt de statistieken automatisch. Zonder token gebeurt geen van beide.
+
+**Cookiebanner:** volgens Cloudflare gebruikt Web Analytics geen cookies, geen local storage en geen fingerprinting. Een cookiebanner is dus niet nodig. Dat blijft zo zolang er geen tracking, advertentiepixels of andere cookies bijkomen. Komt er toch zoiets bij, dan zijn een cookiebanner en een aangepaste privacyverklaring nodig.
+
+Bij een eigen domein (#40) kan Cloudflare de statistieken ook zonder snippet injecteren ("automatic setup"). Kies één van beide, niet allebei; anders telt elk bezoek dubbel.
+
 ## Gratis laag en commercieel gebruik
 
 De gratis laag van Workers sluit commercieel gebruik niet uit. Dat is het belangrijkste verschil met het Hobby-abonnement van Vercel. Controleer de actuele voorwaarden (https://www.cloudflare.com/terms/ en de limieten op https://developers.cloudflare.com/workers/platform/limits/) opnieuw vóór de lancering (#42).
