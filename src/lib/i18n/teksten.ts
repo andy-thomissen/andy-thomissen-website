@@ -33,6 +33,8 @@ const nl = {
   navWerkwijze: 'Werkwijze',
   navFaq: 'Vragen',
   navContact: 'Contact',
+  navPrivacy: 'Privacy',
+  navColofon: 'Colofon',
   ctaAanvraag: 'Laat iets op maat maken',
   inOpbouwMelding:
     'Deze website is in opbouw. Teksten, beelden en projecten zijn voorlopig voorbeelden en worden binnenkort vervangen door het echte werk en de eigen woorden van Andy.',
@@ -72,6 +74,8 @@ const en: UiTeksten = {
   navWerkwijze: 'How Andy works',
   navFaq: 'FAQ',
   navContact: 'Contact',
+  navPrivacy: 'Privacy',
+  navColofon: 'Legal notice',
   ctaAanvraag: 'Request a bespoke piece',
   inOpbouwMelding:
     'This website is under construction. Texts, images and projects are examples for now and will soon be replaced by Andy’s real work and his own words.',

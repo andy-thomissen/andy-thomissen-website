@@ -1,0 +1,100 @@
+---
+// Privacyverklaring en colofon (NL en EN). Concepttekst, zie lib/i18n/juridisch.ts.
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import { inhoud } from '../../lib/content/inhoud';
+import { alternatievenVan, pagina } from '../../lib/content/routes';
+import { adresRegel, telefoonLink } from '../../lib/content/contact';
+import { JURIDISCH } from '../../lib/i18n/juridisch';
+import { CONTACT } from '../../lib/i18n/contact';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  taal: Taal;
+  soort: 'privacy' | 'colofon';
+}
+const { taal, soort } = Astro.props;
+const j = JURIDISCH[taal];
+const c = CONTACT[taal].contact;
+const teksten = t(taal);
+const { instellingen } = await inhoud();
+const tekst = soort === 'privacy' ? j.privacy : j.colofon;
+const telLink = instellingen.telefoon ? telefoonLink(instellingen.telefoon) : undefined;
+---
+
+<Basis
+  taal={taal}
+  titel={tekst.titel}
+  beschrijving={tekst.beschrijving}
+  alternatieven={alternatievenVan(soort)}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: tekst.titel, pad: pagina(soort, taal) },
+  ]}
+>
+  <article class="pagina">
+    <Paginakop titel={tekst.titel} />
+    {soort === 'privacy' && <p class="concept">{j.privacy.concept}</p>}
+    <div class="proza">
+      {tekst.secties.map((s, i) => (
+        <>
+          <h2>{s.kop}</h2>
+          {soort === 'colofon' && i === 0 && (
+            <dl>
+              <dt>{instellingen.bedrijfsnaam}</dt>
+              {instellingen.adres && <dd>{adresRegel(instellingen.adres, taal)}</dd>}
+              {instellingen.kbo && (
+                <dd>
+                  {c.kbo}: {instellingen.kbo}
+                </dd>
+              )}
+              {instellingen.telefoon && (
+                <dd>
+                  {c.telefoon}:{' '}
+                  {telLink ? <a href={telLink}>{instellingen.telefoon}</a> : instellingen.telefoon}
+                </dd>
+              )}
+              {instellingen.email && (
+                <dd>
+                  {c.email}: <a href={`mailto:${instellingen.email}`}>{instellingen.email}</a>
+                </dd>
+              )}
+              <dd>
+                <a href={pagina('contact', taal)}>{teksten.navContact}</a>
+              </dd>
+            </dl>
+          )}
+          {s.alineas.map((a) => (
+            <p>{a}</p>
+          ))}
+          {s.lijst && (
+            <ul>
+              {s.lijst.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </>
+      ))}
+    </div>
+  </article>
+</Basis>
+
+<style>
+  @layer componenten {
+    .concept {
+      max-inline-size: var(--inhoud-smal);
+      padding: var(--ruimte-s) var(--ruimte-m);
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak-subtiel);
+    }
+    dl {
+      display: grid;
+      gap: var(--ruimte-3xs);
+    }
+    dt {
+      font-weight: var(--gewicht-medium);
+    }
+  }
+</style>
