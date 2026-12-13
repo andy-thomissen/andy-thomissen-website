@@ -156,7 +156,8 @@
       .onthul {
         animation: onthul linear both;
         animation-timeline: view();
-        animation-range: entry 0% entry 100%;
+        /* Vaste afstand: ook een sectie die hoger is dan het scherm is na 10rem volledig zichtbaar. */
+        animation-range: entry 0 entry 10rem;
       }
     }
   }

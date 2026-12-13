@@ -6,7 +6,8 @@ import Kop from '../components/basis/Kop.astro';
 import Voet from '../components/basis/Voet.astro';
 import Kruimelpad, { type Kruimel } from '../components/basis/Kruimelpad.astro';
 import { ogPad } from '../lib/seo/og';
-import { pageTitle, SITE_NAME } from '../lib/site';
+import { pageTitle, SITE_NAME, VOOR_LANCERING } from '../lib/site';
+import { inhoud } from '../lib/content/inhoud';
 import { HTML_LANG, OG_LOCALE, TALEN, type Taal } from '../lib/i18n/talen';
 import { t } from '../lib/i18n/teksten';
 import { absoluteUrl, hreflangLinks, type Alternatieven } from '../lib/i18n/alternatieven';
@@ -30,7 +31,7 @@ const {
   titel,
   beschrijving,
   alternatieven,
-  noindex = false,
+  noindex = VOOR_LANCERING,
   foutpagina = false,
   kruimels,
 } = Astro.props;
@@ -38,6 +39,8 @@ const site = Astro.site!;
 const eigenPad = alternatieven[taal] ?? Astro.url.pathname;
 const teksten = t(taal);
 const andereTalen = TALEN.filter((andere) => andere !== taal && alternatieven[andere]);
+// Zolang er voorbeeldinhoud op de site staat, zeggen we dat eerlijk (zie #17).
+const toonInOpbouw = VOOR_LANCERING && (await inhoud()).voorbeeld.length > 0;
 ---
 
 <html lang={HTML_LANG[taal]}>
@@ -81,6 +84,11 @@ const andereTalen = TALEN.filter((andere) => andere !== taal && alternatieven[an
     </a>
     <Scrollvoortgang />
     <Kop taal={taal} alternatieven={alternatieven} />
+    {toonInOpbouw && (
+      <p class="in-opbouw" role="note">
+        {teksten.inOpbouwMelding}
+      </p>
+    )}
     {kruimels && kruimels.length > 1 && <Kruimelpad taal={taal} kruimels={kruimels} />}
     <main id="inhoud" tabindex="-1">
       <slot />
@@ -92,9 +100,22 @@ const andereTalen = TALEN.filter((andere) => andere !== taal && alternatieven[an
 <style>
   @layer componenten {
     body {
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      grid-template-columns: minmax(0, 1fr);
+      display: flex;
+      flex-direction: column;
+    }
+    body > :global(*) {
+      min-inline-size: 0;
+    }
+    main {
+      flex: 1 0 auto;
+    }
+    .in-opbouw {
+      max-inline-size: none;
+      padding: var(--ruimte-2xs) var(--kantlijn);
+      background: var(--kleur-vlak-subtiel);
+      color: var(--kleur-tekst);
+      font-size: var(--tekst-s);
+      text-align: center;
     }
     main:focus {
       outline: none;

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('homepage laadt als placeholder', async ({ page }) => {
+test('homepage laadt', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(msg.text());
@@ -9,8 +9,8 @@ test('homepage laadt als placeholder', async ({ page }) => {
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
   await expect(page.locator('html')).toHaveAttribute('lang', 'nl-BE');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Atelier Thomissen');
-  await expect(page).toHaveTitle('Atelier Thomissen');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page).toHaveTitle(/\| Atelier Thomissen$/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
     'href',

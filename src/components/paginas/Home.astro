@@ -1,0 +1,285 @@
+---
+// Startpagina (NL en EN). Content uit Sanity (of voorbeeldinhoud), teksten uit i18n/home.ts.
+import Basis from '../../layouts/Basis.astro';
+import MerkAtZwaluwstaart from '../brand/MerkAtZwaluwstaart.astro';
+import ZwevendeIconen, { type Plek } from '../beweging/ZwevendeIconen.astro';
+import Knop from '../ui/Knop.astro';
+import Pijllink from '../ui/Pijllink.astro';
+import Sectiekop from '../ui/Sectiekop.astro';
+import DienstKaart from '../ui/DienstKaart.astro';
+import ProjectKaart from '../ui/ProjectKaart.astro';
+import Review from '../ui/Review.astro';
+import CtaBlok from '../ui/CtaBlok.astro';
+import VideoFacade from '../video/VideoFacade.astro';
+import { inhoud } from '../../lib/content/inhoud';
+import { alternatievenVan, pagina } from '../../lib/content/routes';
+import { dienstKaarten, projectKaarten } from '../../lib/content/weergave';
+import { inTaal } from '../../lib/sanity/taal';
+import { HOME } from '../../lib/i18n/home';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  taal: Taal;
+}
+const { taal } = Astro.props;
+// Iconen rechts en langs de randen, weg van de tekst en de knoppen links.
+const HERO_PLEKKEN: Plek[] = [
+  // Op smalle schermen blijven alleen de 1e, 2e en 4e zichtbaar: die staan in de hoeken.
+  { icoon: 'beitel', x: '88%', y: '80%', grootte: '3rem', diepte: 0.9, duur: 11, draai: 12 },
+  { icoon: 'zwaluwstaart', x: '88%', y: '4%', grootte: '4rem', diepte: 0.5, duur: 17, draai: 6 },
+  { icoon: 'schaaf', x: '60%', y: '8%', grootte: '3.5rem', diepte: 0.8, duur: 13, draai: -8 },
+  { icoon: 'schaafkrul', x: '4%', y: '94%', grootte: '2.5rem', diepte: 0.4, duur: 15, draai: -10 },
+  { icoon: 'potlood', x: '94%', y: '42%', grootte: '2.5rem', diepte: 0.5, duur: 12, draai: -12 },
+  { icoon: 'winkelhaak', x: '68%', y: '86%', grootte: '3.25rem', diepte: 0.7, duur: 19, draai: 8 },
+  { icoon: 'pen-en-gat', x: '56%', y: '60%', grootte: '2.75rem', diepte: 0.6, duur: 14, draai: -6 },
+  { icoon: 'zaag', x: '40%', y: '3%', grootte: '2.5rem', diepte: 0.3, duur: 16, draai: 5 },
+];
+const h = HOME[taal];
+const teksten = t(taal);
+const data = await inhoud();
+
+const diensten = dienstKaarten(data.diensten, taal);
+const uitgelicht = data.projecten.filter((p) => p.uitgelicht);
+const projecten = projectKaarten(uitgelicht.length > 0 ? uitgelicht : data.projecten, taal).slice(
+  0,
+  3,
+);
+const video = data.videos.find((v) => inTaal(v.titel, taal));
+const reviews = data.reviews
+  .map((r) => ({ ...r, tekstInTaal: inTaal(r.tekst, taal) }))
+  .filter((r) => r.tekstInTaal)
+  .slice(0, 3);
+const bronNaam: Record<string, string> = {
+  google: 'Google',
+  facebook: 'Facebook',
+  email: taal === 'nl' ? 'E-mail' : 'Email',
+  direct: taal === 'nl' ? 'Rechtstreeks aan Andy' : 'Directly to Andy',
+  anders: taal === 'nl' ? 'Anders' : 'Other',
+};
+---
+
+<Basis
+  taal={taal}
+  titel={h.titel}
+  beschrijving={h.beschrijving}
+  alternatieven={alternatievenVan('home')}
+>
+  <section class="hero" aria-labelledby="hero-titel">
+    <ZwevendeIconen plekken={HERO_PLEKKEN} />
+    <div class="hero-inhoud">
+      <p class="kicker">{h.kicker}</p>
+      <h1 id="hero-titel">{h.kop}</h1>
+      <p class="intro">{h.intro}</p>
+      <div class="knoppen">
+        <Knop href={pagina('aanvraag', taal)}>{teksten.ctaAanvraag}</Knop>
+        <Knop href={pagina('projecten', taal)} variant="secundair">
+          {h.bekijkProjecten}
+        </Knop>
+      </div>
+    </div>
+    <div class="hero-merk" aria-hidden="true">
+      <MerkAtZwaluwstaart tweekleurig size="100%" />
+    </div>
+  </section>
+
+  {diensten.length > 0 && (
+    <section class="sectie onthul" aria-labelledby="diensten">
+      <Sectiekop id="diensten" kicker={h.dienstenKicker} titel={h.dienstenTitel} />
+      <ul class="raster" role="list">
+        {diensten.map((d) => (
+          <li>
+            <DienstKaart href={d.href} titel={d.titel} kort={d.kort} icoon={d.icoon} />
+          </li>
+        ))}
+      </ul>
+      <Pijllink href={pagina('diensten', taal)}>{h.alleDiensten}</Pijllink>
+    </section>
+  )}
+
+  {projecten.length > 0 && (
+    <section class="sectie onthul" aria-labelledby="projecten">
+      <Sectiekop id="projecten" kicker={h.projectenKicker} titel={h.projectenTitel} />
+      <ul class="raster" role="list">
+        {projecten.map((p) => (
+          <li>
+            <ProjectKaart
+              href={p.href}
+              titel={p.titel}
+              samenvatting={p.samenvatting}
+              meta={p.meta}
+              bronnen={p.bronnen}
+              alt={p.alt}
+            />
+          </li>
+        ))}
+      </ul>
+      <Pijllink href={pagina('projecten', taal)}>{h.alleProjecten}</Pijllink>
+    </section>
+  )}
+
+  {video && (
+    <section class="sectie onthul" aria-labelledby="video">
+      <Sectiekop id="video" kicker={h.videoKicker} titel={h.videoTitel} />
+      <div class="smal">
+        <VideoFacade youtube={video.youtube} titel={inTaal(video.titel, taal)!} taal={taal} />
+      </div>
+      <Pijllink href={pagina('videos', taal)}>{h.alleVideos}</Pijllink>
+    </section>
+  )}
+
+  <section class="sectie werkwijze onthul" aria-labelledby="werkwijze">
+    <Sectiekop id="werkwijze" kicker={h.werkwijzeKicker} titel={h.werkwijzeTitel} />
+    <ol class="stappen" role="list">
+      {h.stappen.map(([titel, tekst], i) => (
+        <li>
+          <span class="nummer" aria-hidden="true">
+            {i + 1}
+          </span>
+          <h3>{titel}</h3>
+          <p>{tekst}</p>
+        </li>
+      ))}
+    </ol>
+    <Pijllink href={pagina('werkwijze', taal)}>{h.meerOverWerkwijze}</Pijllink>
+  </section>
+
+  {reviews.length > 0 && (
+    <section class="sectie onthul" aria-labelledby="reviews">
+      <Sectiekop id="reviews" kicker={h.reviewsKicker} titel={h.reviewsTitel} />
+      <ul class="raster" role="list">
+        {reviews.map((r) => (
+          <li>
+            <Review
+              naam={r.naam}
+              plaats={r.plaats ?? undefined}
+              tekst={r.tekstInTaal!}
+              bron={bronNaam[r.bron] ?? r.bron}
+              bronUrl={r.bronUrl ?? undefined}
+              datum={r.datum}
+              score={r.score ?? undefined}
+              taal={taal}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <div class="sectie onthul">
+    <CtaBlok
+      id="cta"
+      titel={h.ctaTitel}
+      knop={{ href: pagina('aanvraag', taal), label: teksten.ctaAanvraag }}
+    >
+      <p>{h.ctaTekst}</p>
+    </CtaBlok>
+  </div>
+</Basis>
+
+<style>
+  @layer componenten {
+    .hero {
+      position: relative;
+      display: grid;
+      align-items: center;
+      gap: var(--ruimte-xl);
+      min-block-size: min(80dvh, 44rem);
+      padding: var(--ruimte-2xl) var(--kantlijn);
+      background: linear-gradient(180deg, var(--kleur-achtergrond), var(--kleur-vlak-subtiel));
+      overflow: clip;
+    }
+    .hero-inhoud {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: var(--ruimte-s);
+      max-inline-size: var(--inhoud-smal);
+    }
+    .hero .kicker {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      letter-spacing: var(--letterspatie-kapitaal);
+      text-transform: uppercase;
+      color: var(--kleur-tekst-zacht);
+    }
+    .hero .intro {
+      font-size: var(--tekst-l);
+      color: var(--kleur-tekst-zacht);
+    }
+    .knoppen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruimte-s);
+      margin-block-start: var(--ruimte-xs);
+    }
+    .hero-merk {
+      display: none;
+    }
+    @media (min-width: 60rem) {
+      .hero {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        padding-inline: calc(max(0px, (100% - var(--inhoud-breed)) / 2) + var(--kantlijn));
+      }
+      .hero-merk {
+        position: relative;
+        z-index: 1;
+        display: block;
+        justify-self: center;
+        inline-size: min(100%, 20rem);
+      }
+    }
+
+    .sectie {
+      inline-size: 100%;
+      max-inline-size: var(--inhoud-breed);
+      margin-inline: auto;
+      padding: var(--ruimte-2xl) var(--kantlijn) 0;
+    }
+    .sectie:last-child {
+      padding-block-end: var(--ruimte-2xl);
+    }
+    .raster {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+      gap: var(--ruimte-m);
+      margin-block-end: var(--ruimte-m);
+      padding: 0;
+      list-style: none;
+    }
+    .raster > li {
+      display: grid;
+    }
+    .smal {
+      max-inline-size: var(--inhoud-smal);
+      margin-block-end: var(--ruimte-m);
+    }
+    .stappen {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: var(--ruimte-l);
+      margin-block-end: var(--ruimte-m);
+      padding: 0;
+      list-style: none;
+    }
+    .stappen li {
+      display: grid;
+      gap: var(--ruimte-2xs);
+      align-content: start;
+    }
+    .nummer {
+      display: grid;
+      place-items: center;
+      inline-size: var(--doel-min);
+      aspect-ratio: 1;
+      border-radius: var(--radius-rond);
+      background: var(--kleur-vlak-subtiel);
+      color: var(--kleur-merk);
+      font-family: var(--font-display);
+      font-size: var(--tekst-l);
+    }
+    .stappen p {
+      color: var(--kleur-tekst-zacht);
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import { SITE_NAME } from '../../lib/site';
+import { pagina, type Route } from '../../lib/content/routes';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
 
@@ -8,6 +9,13 @@ interface Props {
 }
 const { taal } = Astro.props;
 const teksten = t(taal);
+const LINKS: [Route, string][] = [
+  ['diensten', teksten.navDiensten],
+  ['projecten', teksten.navProjecten],
+  ['werkwijze', teksten.navWerkwijze],
+  ['faq', teksten.navFaq],
+  ['contact', teksten.navContact],
+];
 ---
 
 <footer class="voet donker">
@@ -18,6 +26,15 @@ const teksten = t(taal);
       <span class="visueel-verborgen">{teksten.adresLabel}: </span>
       Kiezelweg 116, 3620 Veldwezelt (Lanaken), {teksten.land}
     </address>
+    <nav class="voetmenu" aria-label={teksten.voetmenu}>
+      <ul role="list">
+        {LINKS.map(([route, label]) => (
+          <li>
+            <a href={pagina(route, taal)}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </footer>
 
@@ -32,6 +49,19 @@ const teksten = t(taal);
       margin-inline: auto;
       display: grid;
       gap: var(--ruimte-2xs);
+    }
+    .voetmenu ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruimte-3xs) var(--ruimte-m);
+      margin-block-start: var(--ruimte-s);
+      padding: 0;
+      list-style: none;
+    }
+    .voetmenu a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--doel-min);
     }
     .naam {
       font-family: var(--font-display);
