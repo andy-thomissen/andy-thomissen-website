@@ -69,6 +69,7 @@ const DIENSTEN: Dienst[] = [
         'This is example text. Andy’s own description of his bespoke furniture will appear here.',
       ],
     ),
+    verzending: true,
     icoon: 'tafel',
     afbeelding: beeld('tafel', 'Voorbeeldbeeld van een tafel', 'Example image of a table'),
     projecten: null,
@@ -84,6 +85,7 @@ const DIENSTEN: Dienst[] = [
       'Built-in wardrobes and cabinets, made to fit the space exactly.',
     ),
     omschrijving: null,
+    verzending: false,
     icoon: 'kast',
     afbeelding: beeld('kast', 'Voorbeeldbeeld van een kast', 'Example image of a cabinet'),
     projecten: null,
@@ -99,6 +101,7 @@ const DIENSTEN: Dienst[] = [
       'Bathroom units, TV units, bookcases and wooden wall panelling that blend in with your interior.',
     ),
     omschrijving: null,
+    verzending: false,
     icoon: 'winkelhaak',
     afbeelding: beeld(
       'dressoir',
@@ -118,6 +121,7 @@ const DIENSTEN: Dienst[] = [
       'Bespoke wooden staircases and cladding or renewing an existing staircase.',
     ),
     omschrijving: null,
+    verzending: false,
     icoon: 'trap',
     afbeelding: beeld('trap', 'Voorbeeldbeeld van een trap', 'Example image of a staircase'),
     projecten: null,
@@ -133,6 +137,7 @@ const DIENSTEN: Dienst[] = [
       'Indoor carpentry, such as wall panelling.',
     ),
     omschrijving: null,
+    verzending: false,
     icoon: 'schaaf',
     afbeelding: beeld(
       'werkplaats',
@@ -268,8 +273,8 @@ const FAQ: FaqItem[] = [
       'Can you deliver if I live further away?',
     ),
     antwoord: langeTekst(
-      'Ja. Meubels op maat kunnen worden verzonden, ook naar het buitenland. De transportkosten zijn voor de klant.',
-      'Yes. Bespoke furniture can be shipped, also abroad. Transport costs are paid by the customer.',
+      'Ja. Meubels op maat kunnen worden verzonden, ook naar klanten verder weg. De transportkosten zijn voor de klant.',
+      'Yes. Bespoke furniture can be shipped, also to customers further away. Transport costs are paid by the customer.',
     ),
   },
   {
@@ -327,6 +332,17 @@ const INSTELLINGEN: Instellingen = {
   youtubeKanaal: null,
   socials: null,
 };
+
+// Meubels op maat: met veelgestelde vragen en een kenmerkend project, zodat ook die
+// onderdelen van de dienstpagina zichtbaar (en getest) zijn.
+DIENSTEN[0]!.faq = [FAQ[0]!, FAQ[2]!];
+DIENSTEN[0]!.projecten = [PROJECTEN[2]!].map((p) => ({
+  _id: p._id,
+  titel: p.titel,
+  slug: p.slug,
+  samenvatting: p.samenvatting,
+  fotos: p.fotos.map((f) => ({ alt: f.alt })),
+}));
 
 export const VOORBEELD = {
   instellingen: INSTELLINGEN,

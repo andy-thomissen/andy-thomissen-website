@@ -47,6 +47,14 @@ export const dienst = defineType({
       title: 'Uitgebreide omschrijving',
       type: 'rijkeTekstNlEn',
     }),
+    defineField({
+      name: 'verzending',
+      title: 'Kan verzonden worden',
+      description:
+        'Aanvinken bij meubels die ook naar klanten verder weg verzonden worden. De pagina vermeldt dan dat de transportkosten voor de klant zijn.',
+      type: 'boolean',
+      initialValue: false,
+    }),
     defineField({ name: 'icoon', title: 'Icoon', type: 'string', options: { list: ICOON_OPTIES } }),
     defineField({ name: 'afbeelding', title: 'Afbeelding', type: 'afbeelding' }),
     defineField({

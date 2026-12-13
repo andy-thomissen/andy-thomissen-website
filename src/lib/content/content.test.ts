@@ -112,6 +112,45 @@ describe('kaarten', () => {
   });
 });
 
+import { faqItems, projectenVoorDienst } from './weergave';
+
+describe('dienstdetail', () => {
+  it('projecten bij een dienst: kenmerkende eerst, dan projecten die naar de dienst verwijzen, zonder dubbels', () => {
+    const dienst = {
+      ...VOORBEELD.diensten[0]!,
+      projecten: [
+        {
+          _id: 'voorbeeld-project-dressoir',
+          titel: null,
+          slug: null,
+          samenvatting: null,
+          fotos: [],
+        },
+      ],
+    };
+    const ids = projectenVoorDienst(dienst, VOORBEELD.projecten).map((p) => p._id);
+    expect(ids).toEqual(['voorbeeld-project-dressoir', 'voorbeeld-project-tafel']);
+  });
+  it('faq-items alleen als vraag en antwoord in de taal bestaan', () => {
+    const items = faqItems(
+      [
+        ...VOORBEELD.faq,
+        {
+          _id: 'x',
+          vraag: { _type: 'tekstNlEn', nl: 'Alleen NL?' },
+          antwoord: { _type: 'langeTekstNlEn', nl: 'Ja.' },
+        },
+      ],
+      'en',
+    );
+    expect(items).toHaveLength(VOORBEELD.faq.length);
+    expect(items[0]).toEqual({
+      vraag: 'How much does a bespoke piece cost?',
+      antwoord: expect.stringContaining('discuss'),
+    });
+  });
+});
+
 import { controleerLancering } from './inhoud';
 
 describe('controleerLancering', () => {

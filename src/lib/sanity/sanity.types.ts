@@ -273,6 +273,7 @@ export type Dienst = {
   slug?: SlugNlEn;
   kort?: LangeTekstNlEn;
   omschrijving?: RijkeTekstNlEn;
+  verzending?: boolean;
   icoon?:
     | 'kast'
     | 'tafel'
@@ -523,7 +524,7 @@ export type SITE_INSTELLINGEN_QUERY_RESULT =
 
 // Source: ../src/lib/sanity/queries.ts
 // Variable: DIENSTEN_QUERY
-// Query: *[_type == "dienst" && defined(slug.nl.current)]  | order(volgorde asc, titel.nl asc, _id asc){  _id,  titel,  slug,  kort,  omschrijving,  icoon,  "afbeelding": afbeelding{  "asset": asset->{_id, url, metadata{lqip, dimensions{width, height}}},  hotspot,  crop,  alt,  bijschrift},  "projecten": projecten[defined(@->slug.nl.current)]->{_id, titel, slug, samenvatting, "fotos": fotos[]{alt}},  "faq": faq[defined(@->_id)]->{_id, vraag, antwoord},  seo}
+// Query: *[_type == "dienst" && defined(slug.nl.current)]  | order(volgorde asc, titel.nl asc, _id asc){  _id,  titel,  slug,  kort,  omschrijving,  verzending,  icoon,  "afbeelding": afbeelding{  "asset": asset->{_id, url, metadata{lqip, dimensions{width, height}}},  hotspot,  crop,  alt,  bijschrift},  "projecten": projecten[defined(@->slug.nl.current)]->{_id, titel, slug, samenvatting, "fotos": fotos[]{alt}},  "faq": faq[defined(@->_id)]->{_id, vraag, antwoord},  seo}
 export type DIENSTEN_QUERY_RESULT = Array<{
   _id: string;
   titel: TekstNlEn | null;
@@ -534,6 +535,7 @@ export type DIENSTEN_QUERY_RESULT = Array<{
   };
   kort: LangeTekstNlEn | null;
   omschrijving: RijkeTekstNlEn | null;
+  verzending: boolean | null;
   icoon:
     | 'beitel'
     | 'houtnerf'
@@ -757,7 +759,7 @@ export type PAGINAS_QUERY_RESULT = Array<{
 declare global {
   interface SanityQueries {
     '*[_id == "siteInstellingen"][0]{\n  bedrijfsnaam,\n  ondertitel,\n  adres,\n  geo,\n  telefoon,\n  email,\n  kbo,\n  werkgebied,\n  openingstijden,\n  youtubeKanaal,\n  socials\n}': SITE_INSTELLINGEN_QUERY_RESULT;
-    '*[_type == "dienst" && defined(slug.nl.current)]\n  | order(volgorde asc, titel.nl asc, _id asc){\n  _id,\n  titel,\n  slug,\n  kort,\n  omschrijving,\n  icoon,\n  "afbeelding": afbeelding{\n  "asset": asset->{_id, url, metadata{lqip, dimensions{width, height}}},\n  hotspot,\n  crop,\n  alt,\n  bijschrift\n},\n  "projecten": projecten[defined(@->slug.nl.current)]->{_id, titel, slug, samenvatting, "fotos": fotos[]{alt}},\n  "faq": faq[defined(@->_id)]->{_id, vraag, antwoord},\n  seo\n}': DIENSTEN_QUERY_RESULT;
+    '*[_type == "dienst" && defined(slug.nl.current)]\n  | order(volgorde asc, titel.nl asc, _id asc){\n  _id,\n  titel,\n  slug,\n  kort,\n  omschrijving,\n  verzending,\n  icoon,\n  "afbeelding": afbeelding{\n  "asset": asset->{_id, url, metadata{lqip, dimensions{width, height}}},\n  hotspot,\n  crop,\n  alt,\n  bijschrift\n},\n  "projecten": projecten[defined(@->slug.nl.current)]->{_id, titel, slug, samenvatting, "fotos": fotos[]{alt}},\n  "faq": faq[defined(@->_id)]->{_id, vraag, antwoord},\n  seo\n}': DIENSTEN_QUERY_RESULT;
     '*[_type == "project" && defined(slug.nl.current)]\n  | order(datum desc, _id asc){\n  _id,\n  titel,\n  slug,\n  samenvatting,\n  verhaal,\n  "fotos": fotos[]{\n  "asset": asset->{_id, url, metadata{lqip, dimensions{width, height}}},\n  hotspot,\n  crop,\n  alt,\n  bijschrift\n},\n  "diensten": diensten[defined(@->slug.nl.current)]->{_id, titel, slug, kort, "afbeelding": afbeelding{alt}},\n  materialen,\n  afmetingen,\n  plaats,\n  datum,\n  opAanvraag,\n  uitgelicht,\n  "video": video->{_id, titel, youtube, uploaddatum},\n  seo\n}': PROJECTEN_QUERY_RESULT;
     '*[_type == "video"] | order(uploaddatum desc, _id asc){\n  _id,\n  titel,\n  youtube,\n  beschrijving,\n  duurSeconden,\n  uploaddatum,\n  "project": *[_type == "project" && video._ref == ^._id && defined(slug.nl.current)] | order(datum desc)[0]{_id, titel, slug, samenvatting, "fotos": fotos[]{alt}}\n}': VIDEOS_QUERY_RESULT;
     '*[_type == "faqItem"] | order(volgorde asc, _id asc){\n  _id,\n  vraag,\n  antwoord\n}': FAQ_QUERY_RESULT;

@@ -1,0 +1,58 @@
+---
+// Kop bovenaan een inhoudspagina: kicker, h1 en intro, optioneel met een icoon.
+import Icoon from '../icoon/Icoon.astro';
+import type { IcoonNaam } from '../icoon/iconen';
+
+interface Props {
+  titel: string;
+  kicker?: string;
+  intro?: string;
+  icoon?: IcoonNaam;
+}
+const { titel, kicker, intro, icoon } = Astro.props;
+---
+
+<header class="paginakop">
+  {icoon && (
+    <span class="icoon" aria-hidden="true">
+      <Icoon naam={icoon} grootte="2.5rem" />
+    </span>
+  )}
+  {kicker && <p class="kicker">{kicker}</p>}
+  <h1>{titel}</h1>
+  {intro && <p class="intro">{intro}</p>}
+  <slot />
+</header>
+
+<style>
+  @layer componenten {
+    .paginakop {
+      display: grid;
+      gap: var(--ruimte-s);
+      padding-block: var(--ruimte-xl) var(--ruimte-l);
+    }
+    .icoon {
+      display: inline-grid;
+      place-items: center;
+      inline-size: calc(var(--doel-min) * 1.6);
+      aspect-ratio: 1;
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak-subtiel);
+      color: var(--kleur-merk);
+    }
+    .kicker {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      letter-spacing: var(--letterspatie-kapitaal);
+      text-transform: uppercase;
+      color: var(--kleur-tekst-zacht);
+    }
+    h1 {
+      font-size: var(--tekst-4xl);
+    }
+    .intro {
+      font-size: var(--tekst-l);
+      color: var(--kleur-tekst-zacht);
+    }
+  }
+</style>

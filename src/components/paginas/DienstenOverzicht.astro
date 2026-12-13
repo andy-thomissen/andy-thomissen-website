@@ -1,0 +1,51 @@
+---
+// Overzicht van alle diensten (NL en EN).
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import DienstKaart from '../ui/DienstKaart.astro';
+import CtaBlok from '../ui/CtaBlok.astro';
+import { inhoud } from '../../lib/content/inhoud';
+import { alternatievenVan, pagina } from '../../lib/content/routes';
+import { dienstKaarten } from '../../lib/content/weergave';
+import { PAGINAS } from '../../lib/i18n/paginas';
+import { HOME } from '../../lib/i18n/home';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  taal: Taal;
+}
+const { taal } = Astro.props;
+const p = PAGINAS[taal].diensten;
+const teksten = t(taal);
+const diensten = dienstKaarten((await inhoud()).diensten, taal);
+---
+
+<Basis
+  taal={taal}
+  titel={p.titel}
+  beschrijving={p.beschrijving}
+  alternatieven={alternatievenVan('diensten')}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: p.titel, pad: pagina('diensten', taal) },
+  ]}
+>
+  <div class="pagina">
+    <Paginakop titel={p.titel} kicker={p.kicker} intro={p.intro} />
+    <ul class="kaartraster" role="list">
+      {diensten.map((d) => (
+        <li>
+          <DienstKaart href={d.href} titel={d.titel} kort={d.kort} icoon={d.icoon} niveau={2} />
+        </li>
+      ))}
+    </ul>
+    <CtaBlok
+      id="cta"
+      titel={HOME[taal].ctaTitel}
+      knop={{ href: pagina('aanvraag', taal), label: teksten.ctaAanvraag }}
+    >
+      <p>{HOME[taal].ctaTekst}</p>
+    </CtaBlok>
+  </div>
+</Basis>

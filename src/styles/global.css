@@ -127,6 +127,46 @@
 }
 
 @layer hulpmiddelen {
+  /* Kolom voor inhoudspagina's: dezelfde breedte en kantlijn als de secties op de home. */
+  .pagina {
+    inline-size: 100%;
+    max-inline-size: var(--inhoud-breed);
+    margin-inline: auto;
+    padding: 0 var(--kantlijn) var(--ruimte-2xl);
+  }
+  .pagina > * + * {
+    margin-block-start: var(--ruimte-xl);
+  }
+  .kaartraster {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--ruimte-m);
+    padding: 0;
+    list-style: none;
+  }
+  .kaartraster > li {
+    display: grid;
+  }
+  /* Lopende tekst uit het CMS (rijke tekst). */
+  .proza {
+    display: grid;
+    gap: var(--ruimte-s);
+    max-inline-size: var(--inhoud-smal);
+  }
+  .proza :is(h2, h3) {
+    margin-block-start: var(--ruimte-m);
+  }
+  .proza :is(ul, ol) {
+    display: grid;
+    gap: var(--ruimte-2xs);
+    padding-inline-start: var(--ruimte-m);
+  }
+  .proza blockquote {
+    padding-inline-start: var(--ruimte-m);
+    border-inline-start: var(--rand-dik) solid var(--kleur-merk);
+    font-family: var(--font-display);
+    font-size: var(--tekst-l);
+  }
   .visueel-verborgen:not(:focus):not(:active) {
     clip-path: inset(50%);
     block-size: 1px;
