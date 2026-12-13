@@ -21,4 +21,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #15   | Data ophalen en beelden            | afgerond         | [15-data-ophalen-en-beelden.md](15-data-ophalen-en-beelden.md)                   |
 | #16   | Publiceren = live                  | afgerond         | [16-publiceren-is-live.md](16-publiceren-is-live.md)                             |
 | #17   | Content-intake met Andy            | wacht op content | [17-content-intake.md](17-content-intake.md)                                     |
-| #18   | Componentenbibliotheek             | in uitvoering    | [18-componentenbibliotheek.md](18-componentenbibliotheek.md)                     |
+| #18   | Componentenbibliotheek             | afgerond         | [18-componentenbibliotheek.md](18-componentenbibliotheek.md)                     |
