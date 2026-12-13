@@ -6,14 +6,15 @@ import Paginakop from './Paginakop.astro';
 import Beeld from '../beeld/Beeld.astro';
 import CtaBlok from '../ui/CtaBlok.astro';
 import { inhoud } from '../../lib/content/inhoud';
-import { alternatievenVan, pagina, type Route } from '../../lib/content/routes';
+import { ROUTES, pagina, type Route } from '../../lib/content/routes';
 import { beeldVan } from '../../lib/content/weergave';
-import { rijkeTekstHtml } from '../../lib/content/rijke-tekst';
+import { vrijePagina } from '../../lib/content/vrije-pagina';
 import { inTaal } from '../../lib/sanity/taal';
 import { HOME } from '../../lib/i18n/home';
 import { OVER } from '../../lib/i18n/over';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
+import type { Alternatieven } from '../../lib/i18n/alternatieven';
 
 interface Props {
   taal: Taal;
@@ -23,24 +24,33 @@ const { taal, soort } = Astro.props;
 const o = OVER[taal];
 const teksten = t(taal);
 const data = await inhoud();
-const SLUG: Record<typeof soort, string> = { overAndy: 'over-andy', werkwijze: 'werkwijze' };
 const route: Route = soort;
-const doc = data.paginas.find((p) => p.slug.nl.current === SLUG[soort]);
+const {
+  doc,
+  html: inhoudHtml,
+  melding,
+  voorlopigeStappen,
+  talenMetInhoud,
+} = vrijePagina(data.paginas, soort, taal);
 
 const vast = soort === 'overAndy' ? o.over : o.werkwijze;
 const titel = inTaal(doc?.titel, taal) ?? vast.titel;
 const kort = inTaal(doc?.kort, taal) ?? ('intro' in vast ? vast.intro : undefined);
-const inhoudHtml = rijkeTekstHtml(doc?.inhoud?.[taal]);
 const beeld = beeldVan(doc?.afbeelding);
-const stappen = soort === 'werkwijze' && !inhoudHtml ? HOME[taal].stappen : [];
-const nietVertaald = soort === 'overAndy' && !inhoudHtml && doc && taal !== 'nl';
+const stappen = voorlopigeStappen ? HOME[taal].stappen : [];
+// Bestaat de tekst in een andere taal wel, dan zeggen we dat deze vertaling ontbreekt.
+const meldingTekst = talenMetInhoud.length > 0 ? o.over.nietVertaald : o.over.volgt;
+// hreflang alleen naar talen met echte inhoud (werkwijze heeft altijd de stappen).
+const talen = soort === 'werkwijze' ? (['nl', 'en'] as const) : talenMetInhoud;
+const alternatieven: Alternatieven = Object.fromEntries(talen.map((t) => [t, ROUTES[route][t]]));
 ---
 
 <Basis
   taal={taal}
   titel={titel}
   beschrijving={inTaal(doc?.seo?.beschrijving, taal) ?? vast.beschrijving}
-  alternatieven={alternatievenVan(route)}
+  alternatieven={alternatieven}
+  noindex={melding || undefined}
   kruimels={[
     { naam: teksten.start, pad: pagina('home', taal) },
     { naam: titel, pad: pagina(route, taal) },
@@ -62,7 +72,9 @@ const nietVertaald = soort === 'overAndy' && !inhoudHtml && doc && taal !== 'nl'
 
     {inhoudHtml && <div class="proza" set:html={inhoudHtml} />}
 
-    {nietVertaald && <p class="melding">{o.over.nietVertaald}</p>}
+    {melding && <p class="melding">{meldingTekst}</p>}
+
+    {voorlopigeStappen && <p class="melding">{o.werkwijze.voorlopig}</p>}
 
     {stappen.length > 0 && (
       <ol class="stappen" role="list">
@@ -80,7 +92,7 @@ const nietVertaald = soort === 'overAndy' && !inhoudHtml && doc && taal !== 'nl'
       </ol>
     )}
 
-    {soort === 'werkwijze' && (
+    {soort === 'werkwijze' && !voorlopigeStappen && (
       <section class="verzending" aria-labelledby="verzending">
         <h2 id="verzending">{o.werkwijze.verzendingTitel}</h2>
         <p>{o.werkwijze.verzending}</p>
