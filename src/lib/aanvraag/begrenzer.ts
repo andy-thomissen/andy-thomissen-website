@@ -20,10 +20,16 @@ export class Snelheidsbegrenzer {
     }
     recent.push(nu);
     this.verzoeken.set(ip, recent);
-    // Geheugen beperken: oude adressen opruimen.
+    // Harde geheugengrens: boven 1000 adressen eerst de verlopen, dan de oudste weg
+    // (een Map houdt de invoegvolgorde bij).
     if (this.verzoeken.size > 1000) {
       for (const [sleutel, tijden] of this.verzoeken) {
         if (tijden.every((t) => nu - t >= this.vensterMs)) this.verzoeken.delete(sleutel);
+      }
+      while (this.verzoeken.size > 1000) {
+        const oudste = this.verzoeken.keys().next().value;
+        if (oudste === undefined) break;
+        this.verzoeken.delete(oudste);
       }
     }
     return true;

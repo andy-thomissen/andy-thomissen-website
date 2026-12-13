@@ -18,6 +18,7 @@ export async function controleerTurnstile(
     const antwoord = await fetcher('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       body: fd,
+      signal: AbortSignal.timeout(5000),
     });
     const data = (await antwoord.json()) as { success?: boolean };
     return data.success === true;

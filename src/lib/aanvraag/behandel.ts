@@ -44,8 +44,14 @@ export async function behandelAanvraag(
 ): Promise<Afhandeling> {
   const config = mailConfig(env);
   const actief = config !== undefined;
+  // De widget alleen tonen als ook het geheim er is: anders zou elke aanvraag stil
+  // "niet geverifieerd" worden ondanks de widget.
   const siteKey = env?.TURNSTILE_SITE_KEY;
-  const turnstileSiteKey = typeof siteKey === 'string' && siteKey ? siteKey : undefined;
+  const geheim = env?.TURNSTILE_SECRET;
+  const turnstileSiteKey =
+    typeof siteKey === 'string' && siteKey && typeof geheim === 'string' && geheim
+      ? siteKey
+      : undefined;
   const basis = { actief, turnstileSiteKey };
   if (request.method !== 'POST') return { status: 200, nietVerzonden: false, ...basis };
   // Te grote body: weigeren vóór het parsen (bijlagen + ruimte voor de tekstvelden).

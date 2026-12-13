@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mailVoorAndy, verstuurViaResend } from './mail';
+import { base64, bestandsnaam, mailVoorAndy, verstuurViaResend } from './mail';
 import { controleerTurnstile } from './turnstile';
 import { Snelheidsbegrenzer } from './begrenzer';
 import type { Aanvraag } from './validatie';
@@ -147,5 +147,40 @@ describe('bijlagenamen', () => {
       },
     );
     expect(body!.attachments[0]!.filename).toBe('sch ets.jpg');
+  });
+});
+
+describe('base64 en bestandsnamen', () => {
+  it('grote bestanden (meerdere stukken) gelijk aan de referentie', () => {
+    const bytes = new Uint8Array(100_000).map((_, i) => (i * 31) % 256);
+    expect(base64(bytes)).toBe(Buffer.from(bytes).toString('base64'));
+  });
+  it('lege of padloze naam: "bijlage"', () => {
+    expect(bestandsnaam('map/')).toBe('bijlage');
+    expect(bestandsnaam('')).toBe('bijlage');
+  });
+});
+
+describe('Resend-fout wordt gelogd, zonder geheimen', () => {
+  it('403: status en foutnaam in de log, geen sleutel of adres', async () => {
+    const logs: string[] = [];
+    const oud = console.error;
+    console.error = (m: string) => logs.push(m);
+    try {
+      const ok = await verstuurViaResend(
+        aanvraag,
+        { apiSleutel: 'geheime-sleutel', ontvanger: 'andy@example.com' },
+        { geverifieerd: true },
+        async () =>
+          new Response(JSON.stringify({ name: 'validation_error', message: 'andy@example.com' }), {
+            status: 403,
+          }),
+      );
+      expect(ok).toBe(false);
+    } finally {
+      console.error = oud;
+    }
+    expect(logs).toEqual(['Resend weigerde de mail: status 403, validation_error']);
+    expect(logs.join(' ')).not.toMatch(/geheime-sleutel|andy@example\.com|dev@example\.com/);
   });
 });

@@ -13,7 +13,7 @@ Als Andy wil ik elke aanvraag betrouwbaar in mijn mailbox krijgen, met bijlagen 
 
 - [x] Worker-endpoint valideert server-side (#30)
 - [x] Turnstile + honeypot + tijdval + rate limiting; zonder token niet weigeren maar markeren als 'niet geverifieerd'
-- [x] Mail aan Andy via transactionele mailprovider (gratis laag), bijlagen als mailbijlage met limieten (code klaar; actief zodra de sleutel is ingesteld)
+- [ ] Mail aan Andy via transactionele mailprovider (gratis laag), bijlagen als mailbijlage met limieten (code klaar en getest; actief en gemeten zodra Resend is ingesteld)
 - [ ] Bevestiging aan aanvrager pas na eigen domein (L1) (bewust nog niet gebouwd, zie keuzes)
 - [x] Geen opslag van persoonsgegevens langer dan nodig
 - [x] Logica met tests (TDD)
@@ -35,4 +35,8 @@ Als Andy wil ik elke aanvraag betrouwbaar in mijn mailbox krijgen, met bijlagen 
 - **Geen opslag:** de aanvraag gaat rechtstreeks in de mail en wordt nergens bewaard. Geen R2, geen database en geen logs met inhoud.
 - **Geen bevestigingsmail aan de aanvrager** tot het eigen domein (#40). Zonder geverifieerd domein kan Resend niet naar derden mailen.
 - **Rate limiting in het geheugen** is per isolate en dus niet waterdicht. De handleiding beschrijft een aanvullende Cloudflare-regel (één gratis regel).
+- **Bijlagen en de Worker-limieten** (uit de review): de bijlagen worden één voor één naar base64 omgezet, native waar de runtime dat kan. Of een upload van 15 MB binnen de CPU-tijd van de gratis laag past, moet na de setup gemeten worden (staat in de handleiding). Lukt dat niet, dan gaat de limiet omlaag.
+- **Diagnose:** een geweigerde mail wordt gelogd met alleen de status en de foutnaam. Externe aanroepen hebben een timeout: 5 s voor Turnstile, 20 s voor Resend.
+- **Rate limiting zonder IP-adres** (geen `cf-connecting-ip`, wat achter Cloudflare niet voorkomt) wordt niet begrensd: liever een spamberichtje dan een gemiste klant. De begrenzer heeft een harde geheugengrens van 1000 adressen.
+- **De Turnstile-widget verschijnt alleen als zowel de site key als het geheim zijn ingesteld.**
 - **Turnstile laadt een script van Cloudflare** op de formulierpagina, alleen als het is ingesteld. Dat komt in de privacyverklaring (#35).

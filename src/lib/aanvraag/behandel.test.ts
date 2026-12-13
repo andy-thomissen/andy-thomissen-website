@@ -134,4 +134,37 @@ describe('behandelAanvraag met mailconfiguratie (#31)', () => {
     const tweede = await behandelAanvraag(metIp(), 'nl', env, NU, { fetcher, begrenzer });
     expect(tweede).toMatchObject({ status: 429, teVeel: true });
   });
+
+  it('ongeldig Turnstile-token: toch versturen, gemarkeerd', async () => {
+    verzonden.length = 0;
+    const r = await behandelAanvraag(
+      post({ 'cf-turnstile-response': 'fout' }),
+      'nl',
+      env,
+      NU,
+      deps(),
+    );
+    expect(r.status).toBe(303);
+    expect((verzonden[0]!.body as { subject: string }).subject).toContain('[niet geverifieerd]');
+  });
+  it('spam: geen mail en de begrenzer telt niet mee', async () => {
+    verzonden.length = 0;
+    const begrenzer = new Snelheidsbegrenzer(1, 600_000);
+    const ip = { 'cf-connecting-ip': '9.9.9.9' };
+    await behandelAanvraag(post({ hp: 'spam' }, ip), 'nl', env, NU, { fetcher, begrenzer });
+    expect(verzonden).toHaveLength(0);
+    expect(
+      (await behandelAanvraag(post({}, ip), 'nl', env, NU, { fetcher, begrenzer })).status,
+    ).toBe(303);
+  });
+  it('widget alleen met site key én geheim', async () => {
+    const get = new Request('https://voorbeeld.test/aanvraag/');
+    expect(
+      (await behandelAanvraag(get, 'nl', { TURNSTILE_SITE_KEY: 'k' }, NU)).turnstileSiteKey,
+    ).toBeUndefined();
+    expect(
+      (await behandelAanvraag(get, 'nl', { TURNSTILE_SITE_KEY: 'k', TURNSTILE_SECRET: 's' }, NU))
+        .turnstileSiteKey,
+    ).toBe('k');
+  });
 });
