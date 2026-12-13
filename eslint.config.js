@@ -29,4 +29,10 @@ export default defineConfig(
     files: ['scripts/**/*.{js,mjs}', 'integraties/**/*.{js,mjs}'],
     languageOptions: { globals: globals.node },
   },
+  {
+    // Configuratie in CommonJS (lighthouserc.cjs): Node-globals en require().
+    files: ['**/*.cjs'],
+    languageOptions: { globals: globals.node, sourceType: 'commonjs' },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
 );
