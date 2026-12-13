@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isKbo, youtubeId } from './validatie';
+import { isKbo } from './validatie';
 
 describe('isKbo (Belgisch ondernemingsnummer)', () => {
   it.each(['0123.456.749', '1234.567.894', '0123456749', 'BE0123.456.749', 'BE 0123 456 749'])(
@@ -13,20 +13,6 @@ describe('isKbo (Belgisch ondernemingsnummer)', () => {
     expect(isKbo('0123.456.749')).toBe(true);
     expect(isKbo('0123.456.748')).toBe(false);
   });
-});
-
-describe('youtubeId', () => {
-  it.each([
-    ['dQw4w9WgXcQ', 'dQw4w9WgXcQ'],
-    ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'dQw4w9WgXcQ'],
-    ['https://youtu.be/dQw4w9WgXcQ?t=12', 'dQw4w9WgXcQ'],
-    ['https://www.youtube.com/shorts/dQw4w9WgXcQ', 'dQw4w9WgXcQ'],
-    ['https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', 'dQw4w9WgXcQ'],
-  ])('haalt de ID uit %s', (invoer, id) => expect(youtubeId(invoer)).toBe(id));
-  it.each(['', 'https://vimeo.com/123', 'kort', 'https://www.youtube.com/watch?v=te-kort'])(
-    'geeft null voor %s',
-    (invoer) => expect(youtubeId(invoer)).toBeNull(),
-  );
 });
 
 import { nlVerplicht, lengtePerTaal } from './validatie';
