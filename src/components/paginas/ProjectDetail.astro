@@ -20,6 +20,7 @@ import { rijkeTekstHtml } from '../../lib/content/rijke-tekst';
 import { inTaal } from '../../lib/sanity/taal';
 import { projectSchema, videoSchema } from '../../lib/seo/structured';
 import { PAGINAS } from '../../lib/i18n/paginas';
+import Kanaallink from '../video/Kanaallink.astro';
 import { t } from '../../lib/i18n/teksten';
 import { HTML_LANG, type Taal } from '../../lib/i18n/talen';
 import type { Alternatieven } from '../../lib/i18n/alternatieven';
@@ -169,6 +170,7 @@ const heeftGegevens = materialen.length > 0 || doc.afmetingen || doc.plaats || d
             poster={galerij[0]?.bronnen}
           />
         </div>
+        <Kanaallink kanaal={data.instellingen.youtubeKanaal} taal={taal} />
       </section>
     )}
 
@@ -257,6 +259,7 @@ const heeftGegevens = materialen.length > 0 || doc.afmetingen || doc.plaats || d
     }
     .video {
       max-inline-size: var(--inhoud-smal);
+      margin-block-end: var(--ruimte-s);
     }
   }
 </style>

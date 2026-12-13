@@ -14,6 +14,7 @@ import VideoFacade from '../video/VideoFacade.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
 import { dienstKaarten, projectKaarten } from '../../lib/content/weergave';
+import Kanaallink from '../video/Kanaallink.astro';
 import { inTaal } from '../../lib/sanity/taal';
 import { bedrijf, persoon, website } from '../../lib/seo/structured';
 import { HOME } from '../../lib/i18n/home';
@@ -133,7 +134,10 @@ const bronNaam: Record<string, string> = {
       <div class="smal">
         <VideoFacade youtube={video.youtube} titel={inTaal(video.titel, taal)!} taal={taal} />
       </div>
-      <Pijllink href={pagina('videos', taal)}>{h.alleVideos}</Pijllink>
+      <div class="links">
+        <Pijllink href={pagina('videos', taal)}>{h.alleVideos}</Pijllink>
+        <Kanaallink kanaal={data.instellingen.youtubeKanaal} taal={taal} />
+      </div>
     </section>
   )}
 
@@ -188,6 +192,11 @@ const bronNaam: Record<string, string> = {
 
 <style>
   @layer componenten {
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruimte-xs) var(--ruimte-l);
+    }
     .hero {
       position: relative;
       display: grid;

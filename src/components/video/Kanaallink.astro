@@ -1,0 +1,22 @@
+---
+// Abonneerlink onder een video (#39). Alleen als het kanaal in de bedrijfsgegevens staat
+// en een youtube.com-adres is (kanaalLink).
+import Pijllink from '../ui/Pijllink.astro';
+import { kanaalLink } from '../../lib/content/weergave';
+import { VIDEOS } from '../../lib/i18n/videos';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  kanaal: string | null | undefined;
+  taal: Taal;
+  class?: string;
+}
+const { kanaal, taal, class: klasse } = Astro.props;
+const href = kanaalLink(kanaal);
+---
+
+{href && (
+  <Pijllink href={href} class={klasse}>
+    {VIDEOS[taal].kanaalLink}
+  </Pijllink>
+)}
