@@ -13,7 +13,7 @@ function post(extra: Record<string, string> = {}) {
     email: 'dev@example.com',
     toestemming: 'ja',
     t: String(NU - 60_000),
-    website: '',
+    hp: '',
     ...extra,
   };
   for (const [k, v] of Object.entries(velden)) fd.set(k, v);
@@ -31,12 +31,39 @@ describe('behandelAanvraag', () => {
     expect(r.resultaat?.fouten.email).toBe('ongeldig');
   });
   it('spam: doorsturen naar de bedankpagina in de juiste taal', async () => {
-    const r = await behandelAanvraag(post({ website: 'spam' }), 'en', {}, NU);
+    const r = await behandelAanvraag(post({ hp: 'spam' }), 'en', {}, NU);
     expect(r).toMatchObject({ status: 303, redirect: '/en/request/thanks/' });
   });
   it('geldig maar niet actief: niet doen alsof het verstuurd is', async () => {
     const r = await behandelAanvraag(post(), 'nl', {}, NU);
     expect(r).toMatchObject({ status: 422, nietVerzonden: true, actief: false });
     expect(r.redirect).toBeUndefined();
+  });
+
+  it('te grote body: 413 zonder te parsen', async () => {
+    const r = await behandelAanvraag(
+      new Request('https://voorbeeld.test/aanvraag/', {
+        method: 'POST',
+        headers: { 'content-length': String(50 * 1024 * 1024) },
+        body: 'x',
+      }),
+      'nl',
+      {},
+      NU,
+    );
+    expect(r.status).toBe(413);
+  });
+  it('kapotte body: 400 in plaats van een crash', async () => {
+    const r = await behandelAanvraag(
+      new Request('https://voorbeeld.test/aanvraag/', {
+        method: 'POST',
+        headers: { 'content-type': 'multipart/form-data; boundary=x' },
+        body: 'geen formulier',
+      }),
+      'nl',
+      {},
+      NU,
+    );
+    expect(r.status).toBe(400);
   });
 });

@@ -13,7 +13,10 @@ const nl = {
   nietActief:
     'Dit formulier wordt nog ingericht en verstuurt op dit moment nog geen aanvragen. Probeer het binnenkort opnieuw.',
   nietVerzonden:
-    'Uw aanvraag kon niet verzonden worden. Probeer het later opnieuw; uw gegevens staan nog in het formulier.',
+    'Uw aanvraag kon niet verzonden worden. Probeer het later opnieuw; uw tekst staat nog in het formulier, maar kies eventuele bijlagen opnieuw.',
+  teGroot: 'De bijlagen zijn samen te groot (hooguit 15 MB). Kies kleinere of minder bestanden.',
+  bijlagenOpnieuw: 'Had u bijlagen gekozen? Kies ze opnieuw: de browser kan ze niet bewaren.',
+  honeypot: 'Laat dit veld leeg',
   foutTitel: 'Controleer deze velden',
   opdracht: 'Uw opdracht',
   soort: 'Wat wilt u laten maken?',
@@ -47,7 +50,8 @@ const nl = {
   plaatsHint:
     'Woont u verder weg? Dan kan het meubel verzonden worden; de transportkosten zijn voor de klant.',
   bijlagen: 'Foto’s of schets',
-  bijlagenHint: 'Hooguit 5 bestanden (jpg, png, webp, heic of pdf), elk tot 5 MB.',
+  bijlagenHint:
+    'Hooguit 5 bestanden (jpg, png, webp, heic of pdf), elk tot 5 MB en samen tot 15 MB.',
   contact: 'Uw gegevens',
   naam: 'Naam',
   email: 'E-mailadres',
@@ -90,7 +94,11 @@ const en: AanvraagTeksten = {
   nietActief:
     'This form is still being set up and does not send requests yet. Please try again soon.',
   nietVerzonden:
-    'Your request could not be sent. Please try again later; your details are still in the form.',
+    'Your request could not be sent. Please try again later; your text is still in the form, but please choose any attachments again.',
+  teGroot: 'The attachments are too large in total (at most 15 MB). Choose smaller or fewer files.',
+  bijlagenOpnieuw:
+    'Had you chosen attachments? Please choose them again: the browser cannot keep them.',
+  honeypot: 'Leave this field empty',
   foutTitel: 'Please check these fields',
   opdracht: 'Your project',
   soort: 'What would you like to have made?',
@@ -124,7 +132,7 @@ const en: AanvraagTeksten = {
   plaatsHint:
     'Live further away? The piece can be shipped; transport costs are paid by the customer.',
   bijlagen: 'Photos or sketch',
-  bijlagenHint: 'Up to 5 files (jpg, png, webp, heic or pdf), each up to 5 MB.',
+  bijlagenHint: 'Up to 5 files (jpg, png, webp, heic or pdf), each up to 5 MB and 15 MB in total.',
   contact: 'Your details',
   naam: 'Name',
   email: 'Email address',

@@ -41,7 +41,7 @@ Als bezoeker wil ik de site in het Nederlands of Engels kunnen bekijken, zodat i
 - **x-default** wijst naar de Nederlandse versie.
 - **UI-teksten** in `src/lib/i18n/teksten.ts` als getypeerd object: de Engelse set moet exact dezelfde sleutels hebben (TypeScript plus een test). Engels door Claude vertaald, met een notitie dat Andy naleest.
 - **404:** `404.astro` (NL) en `en/404.astro` (EN). Cloudflare levert via `assets.notFoundHandling: '404-page'` de dichtstbijzijnde 404 met status 404.
-- **Header:** logo naar de homepagina van de huidige taal plus de taalwisselaar. **Footer:** naam, ondertitel en adres (Kiezelweg 116, 3620 Veldwezelt). Het KBO-nummer volgt zodra het bekend is (#35); het wordt niet verzonnen.
+- **Header:** logo naar de homepagina van de huidige taal plus de taalwisselaar. **Footer:** naam, ondertitel en adres (Kiezelweg 216, 3620 Veldwezelt). Het KBO-nummer volgt zodra het bekend is (#35); het wordt niet verzonnen.
 - **Skip-link** "Naar de inhoud" / "Skip to content" als eerste focusbaar element.
 - **hreflang ook op noindex-pagina's.** Zoekmachines negeren het daar, en bij de lancering hoeft er niets te veranderen.
 - **EN-404:** Astro bouwt `en/404/index.html`. De integratie `integraties/taal-404.mjs` verplaatst die na de build naar `en/404.html`, zodat Cloudflare hem vindt.

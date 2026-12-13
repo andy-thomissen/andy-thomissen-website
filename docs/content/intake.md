@@ -18,7 +18,7 @@ Teksten op de site staan in de **u-vorm**. Toon: vakkundig, eerlijk en zonder gr
 | Ondernemingsnummer (KBO)        | Colofon, structured data. Verplicht vóór lancering.   | open                                    |
 | Telefoonnummer                  | Contact, structured data                              | open                                    |
 | Zakelijk e-mailadres            | Contact. Liefst op het eigen domein (na #40).         | open                                    |
-| Adres                           | Contact, Google, structured data                      | bekend: Kiezelweg 116, 3620 Veldwezelt  |
+| Adres                           | Contact, Google, structured data                      | bekend: Kiezelweg 216, 3620 Veldwezelt  |
 | Werkgebied voor werk op locatie | Regiopagina's, structured data                        | open: welke gemeenten of hoeveel km?    |
 | Bereikbaarheid / openingstijden | Contact (optioneel)                                   | open: bv. "op afspraak"                 |
 | YouTube-kanaal                  | Video's, `sameAs` in structured data                  | open: link                              |

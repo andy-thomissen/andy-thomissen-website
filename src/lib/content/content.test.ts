@@ -44,7 +44,7 @@ describe('laadInhoud', () => {
   });
   it('bedrijfsgegevens: uit Sanity, anders het bekende adres', async () => {
     const leeg = await laadInhoud(async () => []);
-    expect(leeg.instellingen.adres?.straat).toBe('Kiezelweg 116');
+    expect(leeg.instellingen.adres?.straat).toBe('Kiezelweg 216');
     const echt = await laadInhoud(async (q) =>
       q.includes('siteInstellingen') ? { bedrijfsnaam: 'X', adres: null } : [],
     );

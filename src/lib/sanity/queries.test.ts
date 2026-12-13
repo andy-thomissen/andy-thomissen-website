@@ -35,7 +35,7 @@ const DATA = [
     _id: 'siteInstellingen',
     _type: 'siteInstellingen',
     bedrijfsnaam: 'Atelier Thomissen',
-    adres: { straat: 'Kiezelweg 116', postcode: '3620', gemeente: 'Lanaken', land: 'België' },
+    adres: { straat: 'Kiezelweg 216', postcode: '3620', gemeente: 'Lanaken', land: 'België' },
   },
   {
     _id: 'd1',

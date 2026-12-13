@@ -50,7 +50,7 @@ export const siteInstellingen = defineType({
         }),
       ],
       initialValue: {
-        straat: 'Kiezelweg 116',
+        straat: 'Kiezelweg 216',
         postcode: '3620',
         deelgemeente: 'Veldwezelt',
         gemeente: 'Lanaken',

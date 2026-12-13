@@ -7,7 +7,7 @@ for (const pad of ['/contact/', '/en/contact/']) {
       if (/openstreetmap|tile/.test(r.url())) extern.push(r.url());
     });
     await page.goto(pad);
-    await expect(page.locator('main address')).toContainText('Kiezelweg 116');
+    await expect(page.locator('main address')).toContainText('Kiezelweg 216');
     await expect(page.locator('main address')).toContainText('3620');
     await expect(page.locator('.aanvraag a.knop')).toHaveAttribute(
       'href',

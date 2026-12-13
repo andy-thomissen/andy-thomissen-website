@@ -45,7 +45,10 @@ const eigenPad = alternatieven[taal] ?? Astro.url.pathname;
 const teksten = t(taal);
 const andereTalen = TALEN.filter((andere) => andere !== taal && alternatieven[andere]);
 // Zolang er voorbeeldinhoud op de site staat, zeggen we dat eerlijk (zie #17).
-const toonInOpbouw = VOOR_LANCERING && (await inhoud()).voorbeeld.length > 0;
+// On-demand pagina's (het formulier) halen geen content op: ze moeten ook werken als
+// Sanity onbereikbaar is. Daar tonen we de melding zolang de site niet gelanceerd is.
+const toonInOpbouw =
+  VOOR_LANCERING && (!Astro.isPrerendered || (await inhoud()).voorbeeld.length > 0);
 ---
 
 <html lang={HTML_LANG[taal]}>
