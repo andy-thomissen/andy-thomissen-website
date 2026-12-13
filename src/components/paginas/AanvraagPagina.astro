@@ -21,7 +21,7 @@ interface Props {
 const { taal, afhandeling } = Astro.props;
 const a = AANVRAAG[taal];
 const teksten = t(taal);
-const { resultaat, nietVerzonden, actief, teGroot } = afhandeling;
+const { resultaat, nietVerzonden, actief, teGroot, teVeel, turnstileSiteKey } = afhandeling;
 const VOLGORDE: VeldNaam[] = [
   'soort',
   'omschrijving',
@@ -79,6 +79,8 @@ const gestart = Date.now();
     {!actief && <p class="melding">{a.nietActief}</p>}
 
     {teGroot && <p class="melding fout">{a.teGroot}</p>}
+
+    {teVeel && <p class="melding fout">{a.teVeel}</p>}
 
     {nietVerzonden && actief && (
       <p class="melding fout" role="alert">
@@ -243,6 +245,9 @@ const gestart = Date.now();
           data-lpignore="true"
         />
       </div>
+      {turnstileSiteKey && (
+        <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language={taal} />
+      )}
       <input type="hidden" name="t" value={String(gestart)} />
 
       <div>
@@ -250,6 +255,9 @@ const gestart = Date.now();
       </div>
     </form>
   </div>
+  {turnstileSiteKey && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+  )}
 </Basis>
 
 <script>
