@@ -8,7 +8,10 @@ test.describe('scrollervaring', () => {
       return { gedrag: cs.scrollBehavior, kleur: cs.scrollbarColor };
     });
     expect(stijl.gedrag).toBe('smooth');
-    expect(stijl.kleur).not.toBe('auto');
+    const ondersteund = await page.evaluate(() => CSS.supports('scrollbar-color: red blue'));
+    test.skip(!ondersteund, 'browser kent scrollbar-color niet');
+    // Twee kleuren (duim en baan), niet de standaardwaarde.
+    expect(stijl.kleur).toMatch(/^(rgb|oklch|color)\(.+\) (rgb|oklch|color)\(.+\)$/);
   });
 
   test('scrollvoortgang is decoratief en groeit mee met scrollen', async ({
