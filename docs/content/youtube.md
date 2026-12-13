@@ -1,0 +1,40 @@
+# YouTube en de website laten samenwerken (checklist voor Andy)
+
+Het kanaal en de website versterken elkaar: kijkers worden klant via de site, en bezoekers van de site worden abonnee. Dat lukt het best als ze consequent naar elkaar verwijzen.
+
+## Eenmalig
+
+- [ ] **Kanaal in de Studio:** vul bij **Bedrijfsgegevens** het veld voor het YouTube-kanaal in (de link naar het kanaal, bijvoorbeeld `https://www.youtube.com/@...`). Dan:
+  - verschijnt op de pagina Video's een blok "Volg Atelier Thomissen op YouTube";
+  - staat onder elke video op de home en op projectpagina's de link "Abonneer u op het YouTube-kanaal";
+  - weten Google en AI-assistenten dat het kanaal en de website bij hetzelfde bedrijf horen (`sameAs` in de structured data).
+- [ ] **Kanaal-info op YouTube** (Kanaal aanpassen → Basisinfo):
+  - naam: Atelier Thomissen;
+  - beschrijving: wie u bent, wat u maakt en waar (Veldwezelt, Lanaken), met dezelfde schrijfwijze als op de site (zie [entiteit.md](entiteit.md));
+  - links: de website, en de aanvraagpagina als "Iets op maat laten maken".
+
+## Bij elke nieuwe video
+
+- [ ] **Eerste regels van de beschrijving:** één zin over wat u maakt, en dan de link naar de projectpagina. Die regels ziet men zonder op "meer" te klikken.
+- [ ] **Link naar het project:** `https://atelierthomissen.be/projecten/<webadres>/` (tot de lancering: het workers.dev-adres).
+- [ ] **Link naar de aanvraag:** "Zelf iets op maat laten maken? https://atelierthomissen.be/aanvraag/".
+- [ ] **Plaats en hout noemen:** "eiken", "notenhout", "Lanaken". Dat helpt mensen die zo zoeken.
+- [ ] **In de Studio:** maak de video aan en koppel hem aan het project (zie [de handleiding](../handleiding-cms.md#een-video-koppelen)). Dan staat de video op de projectpagina, met de link naar het kanaal eronder.
+- [ ] **Vastgezette reactie** (optioneel): dezelfde link naar het project.
+
+## Voorbeeld van een beschrijving
+
+```text
+Een eiken eettafel met vlinderverbindingen, gemaakt in mijn atelier in Veldwezelt.
+
+Foto's en het verhaal van dit project: https://atelierthomissen.be/projecten/<webadres>/
+Zelf iets op maat laten maken? https://atelierthomissen.be/aanvraag/
+
+[de rest van de beschrijving]
+```
+
+Dit is een sjabloon: vervang de tekst tussen haken en het voorbeeld door het echte project.
+
+## Meten
+
+Kijkers die via YouTube op de site komen, ziet u in de statistieken van Cloudflare (#36) bij de verwijzende websites ("youtube.com").

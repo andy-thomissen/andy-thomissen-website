@@ -11,6 +11,7 @@ const nl = {
   abonneerTitel: 'Volg Atelier Thomissen op YouTube',
   abonneerTekst: 'Abonneer u op het kanaal om nieuwe video’s niet te missen.',
   abonneerKnop: 'Naar het YouTube-kanaal',
+  kanaalLink: 'Abonneer u op het YouTube-kanaal',
 };
 
 export type VideoTeksten = typeof nl;
@@ -25,6 +26,7 @@ const en: VideoTeksten = {
   abonneerTitel: 'Follow Atelier Thomissen on YouTube',
   abonneerTekst: 'Subscribe to the channel so you don’t miss new videos.',
   abonneerKnop: 'Go to the YouTube channel',
+  kanaalLink: 'Subscribe to the YouTube channel',
 };
 
 export const VIDEOS: Record<Taal, VideoTeksten> = { nl, en };

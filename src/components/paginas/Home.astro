@@ -13,7 +13,8 @@ import CtaBlok from '../ui/CtaBlok.astro';
 import VideoFacade from '../video/VideoFacade.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
-import { dienstKaarten, projectKaarten } from '../../lib/content/weergave';
+import { dienstKaarten, kanaalLink, projectKaarten } from '../../lib/content/weergave';
+import { VIDEOS } from '../../lib/i18n/videos';
 import { inTaal } from '../../lib/sanity/taal';
 import { bedrijf, persoon, website } from '../../lib/seo/structured';
 import { HOME } from '../../lib/i18n/home';
@@ -39,6 +40,7 @@ const HERO_PLEKKEN: Plek[] = [
 const h = HOME[taal];
 const teksten = t(taal);
 const data = await inhoud();
+const kanaal = kanaalLink(data.instellingen.youtubeKanaal);
 
 const diensten = dienstKaarten(data.diensten, taal);
 const uitgelicht = data.projecten.filter((p) => p.uitgelicht);
@@ -133,7 +135,10 @@ const bronNaam: Record<string, string> = {
       <div class="smal">
         <VideoFacade youtube={video.youtube} titel={inTaal(video.titel, taal)!} taal={taal} />
       </div>
-      <Pijllink href={pagina('videos', taal)}>{h.alleVideos}</Pijllink>
+      <p class="links">
+        <Pijllink href={pagina('videos', taal)}>{h.alleVideos}</Pijllink>
+        {kanaal && <Pijllink href={kanaal}>{VIDEOS[taal].kanaalLink}</Pijllink>}
+      </p>
     </section>
   )}
 
@@ -188,6 +193,11 @@ const bronNaam: Record<string, string> = {
 
 <style>
   @layer componenten {
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruimte-xs) var(--ruimte-l);
+    }
     .hero {
       position: relative;
       display: grid;
