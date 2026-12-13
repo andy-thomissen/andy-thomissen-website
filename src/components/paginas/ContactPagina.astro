@@ -8,6 +8,7 @@ import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
 import { kaartEmbed, kaartLink, telefoonLink } from '../../lib/content/contact';
 import { inTaal } from '../../lib/sanity/taal';
+import { bedrijf } from '../../lib/seo/structured';
 import { CONTACT } from '../../lib/i18n/contact';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
@@ -18,7 +19,7 @@ interface Props {
 const { taal } = Astro.props;
 const c = CONTACT[taal].contact;
 const teksten = t(taal);
-const { instellingen } = await inhoud();
+const { instellingen, regios } = await inhoud();
 const adres = instellingen.adres;
 const embed = kaartEmbed(instellingen.geo);
 const link = adres ? kaartLink(adres, instellingen.geo) : undefined;
@@ -39,6 +40,12 @@ const plaats = adres?.deelgemeente
   titel={c.titel}
   beschrijving={c.beschrijving}
   alternatieven={alternatievenVan('contact')}
+  jsonld={[
+    bedrijf(
+      instellingen,
+      regios.flatMap((r) => r.gemeenten ?? []),
+    ),
+  ]}
   kruimels={[
     { naam: teksten.start, pad: pagina('home', taal) },
     { naam: c.titel, pad: pagina('contact', taal) },

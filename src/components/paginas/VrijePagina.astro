@@ -10,6 +10,7 @@ import { ROUTES, pagina, type Route } from '../../lib/content/routes';
 import { beeldVan } from '../../lib/content/weergave';
 import { vrijePagina } from '../../lib/content/vrije-pagina';
 import { inTaal } from '../../lib/sanity/taal';
+import { persoon } from '../../lib/seo/structured';
 import { HOME } from '../../lib/i18n/home';
 import { OVER } from '../../lib/i18n/over';
 import { t } from '../../lib/i18n/teksten';
@@ -51,6 +52,7 @@ const alternatieven: Alternatieven = Object.fromEntries(talen.map((t) => [t, ROU
   beschrijving={inTaal(doc?.seo?.beschrijving, taal) ?? vast.beschrijving}
   alternatieven={alternatieven}
   noindex={melding || undefined}
+  jsonld={soort === 'overAndy' ? [persoon()] : []}
   kruimels={[
     { naam: teksten.start, pad: pagina('home', taal) },
     { naam: titel, pad: pagina(route, taal) },

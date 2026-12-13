@@ -8,6 +8,7 @@ import Kruimelpad, { type Kruimel } from '../components/basis/Kruimelpad.astro';
 import { ogPad } from '../lib/seo/og';
 import { pageTitle, SITE_NAME, VOOR_LANCERING } from '../lib/site';
 import { inhoud } from '../lib/content/inhoud';
+import { jsonLd } from '../lib/seo/jsonld';
 import { HTML_LANG, OG_LOCALE, TALEN, type Taal } from '../lib/i18n/talen';
 import { t } from '../lib/i18n/teksten';
 import { absoluteUrl, hreflangLinks, type Alternatieven } from '../lib/i18n/alternatieven';
@@ -29,6 +30,8 @@ interface Props {
    * pagina's: hun OG-afbeelding kan bij de build niet gemaakt worden.
    */
   ogVan?: string;
+  /** Structured data (JSON-LD) van deze pagina; lege waarden worden overgeslagen. */
+  jsonld?: (Record<string, unknown> | undefined)[];
 }
 
 const {
@@ -88,6 +91,11 @@ const toonInOpbouw =
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {(Astro.props.jsonld ?? [])
+      .filter((d) => d !== undefined)
+      .map((d) => (
+        <script type="application/ld+json" set:html={jsonLd(d)} />
+      ))}
   </head>
   <body>
     <a class="skip-link" href="#inhoud">
