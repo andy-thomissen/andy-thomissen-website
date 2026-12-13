@@ -41,7 +41,7 @@ const vul = (a: string) => a.replaceAll('{adres}', adres);
 >
   <article class="pagina">
     <Paginakop titel={tekst.titel} />
-    {soort === 'privacy' && (
+    {soort === 'privacy' && j.privacy.concept && (
       <p class="concept" role="note">
         {j.privacy.concept}
       </p>

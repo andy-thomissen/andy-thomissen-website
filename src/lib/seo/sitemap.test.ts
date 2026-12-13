@@ -31,3 +31,30 @@ describe('sitemapIndexXml', () => {
     expect(xml).toContain('<sitemap><loc>https://x.be/sitemap-en.xml</loc></sitemap>');
   });
 });
+
+describe('on-demand pagina’s in de sitemap (#42)', () => {
+  it('het aanvraagformulier in NL en EN, met hreflang naar elkaar', async () => {
+    const { onDemandUrls } = await import('./sitemap');
+    const urls = onDemandUrls('https://x.be');
+    const alt = [
+      { hreflang: 'nl-BE', href: 'https://x.be/aanvraag/' },
+      { hreflang: 'en', href: 'https://x.be/en/request/' },
+    ];
+    expect(urls.nl).toEqual([{ loc: 'https://x.be/aanvraag/', alternatieven: alt }]);
+    expect(urls.en).toEqual([{ loc: 'https://x.be/en/request/', alternatieven: alt }]);
+  });
+});
+
+describe('voegOnDemandToe', () => {
+  it('vóór de lancering: niets erbij', async () => {
+    const { voegOnDemandToe } = await import('./sitemap');
+    expect(voegOnDemandToe({ nl: [], en: [] }, 'https://x.be', true)).toEqual({ nl: [], en: [] });
+  });
+  it('na de lancering: het formulier erbij, zonder dubbels', async () => {
+    const { voegOnDemandToe } = await import('./sitemap');
+    const al = { loc: 'https://x.be/aanvraag/', alternatieven: [] };
+    const r = voegOnDemandToe({ nl: [al], en: [] }, 'https://x.be', false);
+    expect(r.nl.map((u) => u.loc)).toEqual(['https://x.be/aanvraag/']);
+    expect(r.en.map((u) => u.loc)).toEqual(['https://x.be/en/request/']);
+  });
+});
