@@ -10,6 +10,8 @@ export const PAGINAS = [
   '/en/services/',
   '/projecten/',
   '/en/projects/',
+  '/videos/',
+  '/en/videos/',
 ];
 
 /** Foutpagina's (status 404): krijgen dezelfde toegankelijkheids- en breedtetests. */

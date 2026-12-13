@@ -1,14 +1,13 @@
 // Van content naar wat componenten nodig hebben.
 import { beeldBronnen, type BeeldBronnen, type BeeldInvoer } from '../sanity/beeld';
 import { voorbeeldBeeld, type Voorbeeld } from '../voorbeeld';
-import { inTaal } from '../sanity/taal';
-import type { Taal } from '../i18n/talen';
+import { inTaal, slugIn } from '../sanity/taal';
+import { youtubeId } from '../youtube';
+import { TALEN, type Taal } from '../i18n/talen';
 import type { IcoonNaam } from '../../components/icoon/iconen';
 import { ROUTES, detailPad } from './routes';
-import { slugIn } from '../sanity/taal';
-import { TALEN } from '../i18n/talen';
 import type { Alternatieven } from '../i18n/alternatieven';
-import type { Dienst, FaqItem, Project } from './inhoud';
+import type { Dienst, FaqItem, Project, Video } from './inhoud';
 
 type MetVoorbeeld = BeeldInvoer & { voorbeeld?: Voorbeeld };
 
@@ -150,6 +149,42 @@ export function projectGalerij(project: Project, taal: Taal) {
         bronnen,
         alt: inTaal(foto.alt, taal) ?? '',
         bijschrift: inTaal(foto.bijschrift, taal),
+      },
+    ];
+  });
+}
+
+/** Link naar het YouTube-kanaal, alleen als het echt een YouTube-adres is. */
+export function kanaalLink(url: string | null | undefined): string | undefined {
+  if (!url) return undefined;
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return host === 'youtube.com' || host === 'm.youtube.com' ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Video's in deze taal, met link naar het bijbehorende project en de projectfoto als poster. */
+export function videoItems(videos: Video[], projecten: Project[], taal: Taal) {
+  const perId = new Map(projecten.map((p) => [p._id, p]));
+  return videos.flatMap((v) => {
+    const titel = inTaal(v.titel, taal);
+    // Zonder titel in deze taal of zonder geldige YouTube-link: geen (lege) kaart.
+    if (!titel || !youtubeId(v.youtube)) return [];
+    const project = v.project ? perId.get(v.project._id) : undefined;
+    const projectHref = project ? detailPad('projecten', project, taal) : undefined;
+    const projectTitel = project && projectHref ? inTaal(project.titel, taal) : undefined;
+    return [
+      {
+        id: v._id,
+        youtube: v.youtube,
+        titel,
+        beschrijving: inTaal(v.beschrijving, taal),
+        uploaddatum: v.uploaddatum,
+        projectHref,
+        projectTitel,
+        poster: project ? beeldVan(project.fotos[0] as MetVoorbeeld | undefined) : null,
       },
     ];
   });
