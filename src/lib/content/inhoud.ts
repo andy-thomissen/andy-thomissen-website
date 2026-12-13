@@ -95,12 +95,29 @@ export async function laadInhoud(haal: Haal): Promise<Inhoud> {
   };
 }
 
+/** Na de lancering mag er geen voorbeeldinhoud meer op de site staan: de build faalt. */
+export function controleerLancering(inhoud: Pick<Inhoud, 'voorbeeld'>, voorLancering: boolean) {
+  if (!voorLancering && inhoud.voorbeeld.length > 0) {
+    throw new Error(
+      `Na de lancering staat er nog voorbeeldinhoud op de site: ${inhoud.voorbeeld.join(', ')}. Publiceer echte content in Sanity.`,
+    );
+  }
+}
+
 let cache: Promise<Inhoud> | undefined;
 
 /** De content van deze build (één keer opgehaald, gedeeld door alle pagina's). */
 export function inhoud(): Promise<Inhoud> {
-  cache ??= import('../sanity/client').then(({ sanity }) =>
-    laadInhoud((query) => sanity.fetch(query)),
-  );
+  cache ??= Promise.all([import('../sanity/client'), import('../site')])
+    .then(async ([{ sanity }, { VOOR_LANCERING }]) => {
+      const geladen = await laadInhoud((query) => sanity.fetch(query));
+      controleerLancering(geladen, VOOR_LANCERING);
+      return geladen;
+    })
+    .catch((fout: unknown) => {
+      // Een mislukte poging niet bewaren (bijvoorbeeld een netwerkfout in astro dev).
+      cache = undefined;
+      throw fout;
+    });
   return cache;
 }

@@ -74,4 +74,42 @@ test.describe('hoofdmenu', () => {
     // Geen menu-item voor de styleguide, dus niets gemarkeerd in het hoofdmenu.
     await expect(page.locator('.hoofdmenu [aria-current="page"]')).toHaveCount(0);
   });
+
+  test('open menu sluit vanzelf als het scherm breed wordt (tablet kantelen)', async ({
+    browser,
+  }) => {
+    const page = await browser.newPage({ viewport: { width: 768, height: 1024 } });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    expect(await page.locator('#hoofdmenu').evaluate((el) => el.matches(':popover-open'))).toBe(
+      true,
+    );
+    await page.setViewportSize({ width: 1180, height: 820 });
+    await expect
+      .poll(() => page.locator('#hoofdmenu').evaluate((el) => el.matches(':popover-open')))
+      .toBe(false);
+    await expect(
+      page.getByRole('navigation', { name: 'Hoofdmenu' }).getByRole('link', { name: 'Projecten' }),
+    ).toBeVisible();
+    await page.close();
+  });
+
+  for (const [pad, breedte] of [
+    ['/', 1180],
+    ['/en/', 1280],
+    ['/en/', 1180],
+  ] as const) {
+    test(`kop op ${breedte} px (${pad}) blijft op één regel`, async ({ browser }) => {
+      const page = await browser.newPage({ viewport: { width: breedte, height: 800 } });
+      await page.goto(pad);
+      const hoogten = await page
+        .locator('.hoofdmenu a, .kop .aanvraag')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+      const regel = Math.min(...hoogten);
+      expect(Math.max(...hoogten)).toBeLessThan(regel * 1.5);
+      const kop = (await page.locator('header.kop').boundingBox())!;
+      expect(kop.height).toBeLessThan(110);
+      await page.close();
+    });
+  }
 });

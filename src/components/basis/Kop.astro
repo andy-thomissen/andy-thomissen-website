@@ -28,7 +28,7 @@ const ITEMS: [Route, string][] = [
 ];
 const items = ITEMS.map(([route, label]) => {
   const href = pagina(route, taal);
-  return { href, label, actief: huidig.startsWith(href) };
+  return { href, label, huidig: huidig === href, inSectie: huidig.startsWith(href) };
 });
 const aanvraag = pagina('aanvraag', taal);
 ---
@@ -62,7 +62,11 @@ const aanvraag = pagina('aanvraag', taal);
       <ul role="list">
         {items.map((item) => (
           <li>
-            <a href={item.href} aria-current={item.actief ? 'page' : undefined}>
+            <a
+              href={item.href}
+              class:list={{ 'in-sectie': item.inSectie }}
+              aria-current={item.huidig ? 'page' : undefined}
+            >
               {item.label}
             </a>
           </li>
@@ -71,16 +75,28 @@ const aanvraag = pagina('aanvraag', taal);
     </nav>
     <div class="extra">
       <Taalwisselaar taal={taal} alternatieven={alternatieven} />
-      <a
-        class="aanvraag"
-        href={aanvraag}
-        aria-current={huidig.startsWith(aanvraag) ? 'page' : undefined}
-      >
+      <a class="aanvraag" href={aanvraag} aria-current={huidig === aanvraag ? 'page' : undefined}>
         {teksten.ctaAanvraag}
       </a>
     </div>
   </div>
 </header>
+
+<script>
+  // Een open menu sluiten zodra de kop breed genoeg wordt (bijvoorbeeld een tablet die
+  // kantelt): op brede schermen staat het menu in de kop en hoort het niet in de top layer.
+  const kop = document.querySelector<HTMLElement>('.kop');
+  const knop = document.querySelector<HTMLElement>('.menuknop');
+  const menu = document.getElementById('hoofdmenu');
+  if (kop && knop && menu && 'hidePopover' in menu) {
+    // Breed = de menuknop is verborgen (dezelfde grens als de container query in de CSS).
+    new ResizeObserver(() => {
+      if (getComputedStyle(knop).display === 'none' && menu.matches(':popover-open')) {
+        menu.hidePopover();
+      }
+    }).observe(kop);
+  }
+</script>
 
 <style>
   @layer componenten {
@@ -195,7 +211,7 @@ const aanvraag = pagina('aanvraag', taal);
       font-size: var(--tekst-xl);
       text-decoration: none;
     }
-    .hoofdmenu a[aria-current='page'] {
+    .hoofdmenu a.in-sectie {
       color: var(--kleur-link);
       text-decoration: underline;
       text-decoration-thickness: 2px;

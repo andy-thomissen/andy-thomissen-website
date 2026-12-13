@@ -111,3 +111,17 @@ describe('kaarten', () => {
     expect(k!.alt).toBe('Voorbeeldbeeld van een eettafel');
   });
 });
+
+import { controleerLancering } from './inhoud';
+
+describe('controleerLancering', () => {
+  it('voor de lancering mag voorbeeldinhoud', () => {
+    expect(() => controleerLancering({ voorbeeld: ['projecten'] }, true)).not.toThrow();
+  });
+  it('na de lancering faalt de build bij voorbeeldinhoud', () => {
+    expect(() => controleerLancering({ voorbeeld: ['projecten'] }, false)).toThrow(
+      /voorbeeldinhoud/,
+    );
+    expect(() => controleerLancering({ voorbeeld: [] }, false)).not.toThrow();
+  });
+});
