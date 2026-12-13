@@ -8,6 +8,8 @@ export const PAGINAS = [
   '/styleguide/',
   '/diensten/',
   '/en/services/',
+  '/projecten/',
+  '/en/projects/',
   '/videos/',
   '/en/videos/',
 ];

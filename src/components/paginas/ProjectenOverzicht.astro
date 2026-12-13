@@ -1,0 +1,132 @@
+---
+// Projectenoverzicht met filter per dienst (NL en EN). Het filter werkt zonder
+// JavaScript: elke dienst heeft een eigen pagina (/projecten/dienst/<dienst>/).
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import ProjectKaart from '../ui/ProjectKaart.astro';
+import CtaBlok from '../ui/CtaBlok.astro';
+import { inhoud } from '../../lib/content/inhoud';
+import { alternatievenVan, pagina } from '../../lib/content/routes';
+import { filterPaden, projectKaarten } from '../../lib/content/weergave';
+import { PAGINAS } from '../../lib/i18n/paginas';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+import type { Alternatieven } from '../../lib/i18n/alternatieven';
+
+interface Props {
+  taal: Taal;
+  /** Gefilterd op één dienst (filterpagina). */
+  filter?: { dienstId: string; titel: string; projectIds: string[]; alternatieven: Alternatieven };
+}
+const { taal, filter } = Astro.props;
+const p = PAGINAS[taal].projecten;
+const pr = PAGINAS[taal].project;
+const teksten = t(taal);
+const data = await inhoud();
+
+const filters = filterPaden(data.diensten, data.projecten, taal).map((f) => ({
+  titel: f.props.titel,
+  href: f.props.alternatieven[taal]!,
+  actief: f.props.dienstId === filter?.dienstId,
+}));
+const getoond = filter
+  ? data.projecten.filter((x) => filter.projectIds.includes(x._id))
+  : data.projecten;
+const kaarten = projectKaarten(getoond, taal);
+const overzicht = pagina('projecten', taal);
+const titel = filter ? p.gefilterdTitel(filter.titel) : p.titel;
+const kruimels = [
+  { naam: teksten.start, pad: pagina('home', taal) },
+  { naam: p.titel, pad: overzicht },
+  ...(filter ? [{ naam: filter.titel, pad: filter.alternatieven[taal]! }] : []),
+];
+---
+
+<Basis
+  taal={taal}
+  titel={titel}
+  beschrijving={filter ? p.gefilterdBeschrijving(filter.titel) : p.beschrijving}
+  alternatieven={filter ? filter.alternatieven : alternatievenVan('projecten')}
+  kruimels={kruimels}
+>
+  <div class="pagina">
+    <Paginakop titel={titel} kicker={p.kicker} intro={filter ? undefined : p.intro} />
+
+    {filters.length > 1 && (
+      <nav class="filter" aria-label={p.filterLabel}>
+        <ul role="list">
+          <li>
+            <a href={overzicht} aria-current={filter ? undefined : 'page'}>
+              {p.alle}
+            </a>
+          </li>
+          {filters.map((f) => (
+            <li>
+              <a href={f.href} aria-current={f.actief ? 'page' : undefined}>
+                {f.titel}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    {kaarten.length > 0 ? (
+      <ul class="kaartraster" role="list">
+        {kaarten.map((k) => (
+          <li>
+            <ProjectKaart
+              href={k.href}
+              titel={k.titel}
+              samenvatting={k.samenvatting}
+              meta={k.meta}
+              bronnen={k.bronnen}
+              alt={k.alt}
+              niveau={2}
+            />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>{p.geen}</p>
+    )}
+
+    <CtaBlok
+      id="cta"
+      titel={pr.ctaTitel}
+      knop={{ href: pagina('aanvraag', taal), label: teksten.ctaAanvraag }}
+    >
+      <p>{pr.ctaTekst}</p>
+    </CtaBlok>
+  </div>
+</Basis>
+
+<style>
+  @layer componenten {
+    .filter ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruimte-2xs);
+      padding: 0;
+      list-style: none;
+    }
+    .filter a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--doel-min);
+      padding: var(--ruimte-3xs) var(--ruimte-s);
+      border: var(--rand-dun) solid var(--kleur-rand-sterk);
+      border-radius: var(--radius-rond);
+      color: var(--kleur-tekst);
+      text-decoration: none;
+    }
+    .filter a:hover {
+      background: var(--kleur-vlak-subtiel);
+    }
+    .filter a[aria-current='page'] {
+      background: var(--kleur-knop);
+      border-color: var(--kleur-knop);
+      color: var(--kleur-knop-tekst);
+    }
+  }
+</style>

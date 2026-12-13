@@ -1,10 +1,11 @@
 // Van content naar wat componenten nodig hebben.
 import { beeldBronnen, type BeeldBronnen, type BeeldInvoer } from '../sanity/beeld';
 import { voorbeeldBeeld, type Voorbeeld } from '../voorbeeld';
-import { inTaal } from '../sanity/taal';
-import type { Taal } from '../i18n/talen';
+import { inTaal, slugIn } from '../sanity/taal';
+import { TALEN, type Taal } from '../i18n/talen';
 import type { IcoonNaam } from '../../components/icoon/iconen';
-import { detailPad } from './routes';
+import { ROUTES, detailPad } from './routes';
+import type { Alternatieven } from '../i18n/alternatieven';
 import type { Dienst, FaqItem, Project, Video } from './inhoud';
 
 type MetVoorbeeld = BeeldInvoer & { voorbeeld?: Voorbeeld };
@@ -90,6 +91,63 @@ export function faqItems(items: Pick<FaqItem, 'vraag' | 'antwoord'>[], taal: Taa
   });
 }
 
+/** Voorbeeldinhoud (zie voorbeeld-inhoud.ts) herkennen, bijvoorbeeld om geen data te tonen. */
+export const isVoorbeeld = (doc: { _id: string }) => doc._id.startsWith('voorbeeld-');
+
+/** Filterpagina's per dienst: alleen diensten met minstens één project in deze taal. */
+export function filterPaden(diensten: Dienst[], projecten: Project[], taal: Taal) {
+  return diensten.flatMap((d) => {
+    const slug = slugIn(d.slug, taal);
+    const titel = inTaal(d.titel, taal);
+    if (!slug || !titel || !detailPad('diensten', d, taal)) return [];
+    const projectIds = projecten
+      .filter((p) => p.diensten.some((x) => x._id === d._id) && detailPad('projecten', p, taal))
+      .map((p) => p._id);
+    if (projectIds.length === 0) return [];
+    const alternatieven: Alternatieven = {};
+    for (const t of TALEN) {
+      const s = slugIn(d.slug, t);
+      const heeft = projecten.some(
+        (p) => p.diensten.some((x) => x._id === d._id) && detailPad('projecten', p, t),
+      );
+      if (s && heeft && detailPad('diensten', d, t)) {
+        alternatieven[t] = `${ROUTES.projectenPerDienst[t]}${s}/`;
+      }
+    }
+    return [
+      { params: { dienst: slug }, props: { dienstId: d._id, titel, projectIds, alternatieven } },
+    ];
+  });
+}
+
+/**
+ * Andere projecten die in deze taal bestaan: eerst met een gedeelde dienst, dan de
+ * nieuwste; hooguit drie. (Eerst op taal filteren, dan pas inkorten.)
+ */
+export function gerelateerdeProjecten(
+  project: Project,
+  projecten: Project[],
+  taal: Taal,
+): Project[] {
+  const eigen = new Set(project.diensten.map((d) => d._id));
+  const anderen = projecten.filter(
+    (p) => p._id !== project._id && detailPad('projecten', p, taal) !== undefined,
+  );
+  const verwant = anderen.filter((p) => p.diensten.some((d) => eigen.has(d._id)));
+  const rest = anderen.filter((p) => !verwant.includes(p));
+  return [...verwant, ...rest].slice(0, 3);
+}
+
+/** Galerij-items van een project (beelden zonder bron vallen weg). */
+export function projectGalerij(project: Project, taal: Taal) {
+  return project.fotos.flatMap((foto) => {
+    const bronnen = beeldVan(foto as MetVoorbeeld);
+    if (!bronnen) return [];
+    return [
+      {
+        bronnen,
+        alt: inTaal(foto.alt, taal) ?? '',
+        bijschrift: inTaal(foto.bijschrift, taal),
 /** Video's in deze taal, met link naar het bijbehorende project en de projectfoto als poster. */
 export function videoItems(videos: Video[], projecten: Project[], taal: Taal) {
   const perId = new Map(projecten.map((p) => [p._id, p]));
