@@ -13,8 +13,15 @@
 | `pnpm --filter studio build`              | Studio bouwen (controleert ook de schema's) |
 | `pnpm --filter studio run deploy`         | Gehoste Studio bijwerken                    |
 | `pnpm --filter studio lint` / `typecheck` | Kwaliteitscontroles                         |
+| `pnpm --filter studio typegen`            | Types van de site-queries opnieuw maken     |
 
 Voor deployen moet de Sanity CLI ingelogd zijn op het account van Andy: `pnpm --filter studio exec sanity login --provider github --no-open`, en de link daarna in de browser openen.
+
+## Data in de site
+
+- **Queries** staan in `src/lib/sanity/queries.ts` (met `defineQuery`). Na een wijziging aan een query of een schema draait u `pnpm --filter studio typegen`. Dat werkt `src/lib/sanity/sanity.types.ts` bij. CI faalt als dat bestand niet actueel is.
+- **Vertaalde velden** leest u altijd via `inTaal`/`slugIn` uit `src/lib/sanity/taal.ts`, nooit met een eigen fallback. Detailpagina's gebruiken `taalPaden(docs, taal, opties)` in `getStaticPaths`: een document zonder volledige Engelse vertaling krijgt geen EN-pagina en geen hreflang naar het Engels.
+- **Beelden** toont u met `src/components/beeld/Beeld.astro` (`beeld`, `alt`, `sizes`, optioneel `verhouding` en `prioriteit` voor het hoofdbeeld).
 
 ## Gratis plan (gecontroleerd op 2026-12-12 via sanity.io/pricing)
 
