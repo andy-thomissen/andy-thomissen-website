@@ -5,7 +5,7 @@ import { inTaal } from '../sanity/taal';
 import type { Taal } from '../i18n/talen';
 import type { IcoonNaam } from '../../components/icoon/iconen';
 import { detailPad } from './routes';
-import type { Dienst, Project } from './inhoud';
+import type { Dienst, FaqItem, Project } from './inhoud';
 
 type MetVoorbeeld = BeeldInvoer & { voorbeeld?: Voorbeeld };
 
@@ -68,5 +68,24 @@ export function projectKaarten(projecten: Project[], taal: Taal): ProjectKaartDa
         alt: inTaal(p.fotos[0]?.alt, taal) ?? '',
       },
     ];
+  });
+}
+
+/** Projecten bij een dienst: eerst de kenmerkende (uit Sanity), dan de rest die naar de dienst verwijst. */
+export function projectenVoorDienst(dienst: Dienst, projecten: Project[]): Project[] {
+  const perId = new Map(projecten.map((p) => [p._id, p]));
+  const kenmerkend = (dienst.projecten ?? []).flatMap((link) => perId.get(link._id) ?? []);
+  const overige = projecten.filter(
+    (p) => p.diensten.some((d) => d._id === dienst._id) && !kenmerkend.includes(p),
+  );
+  return [...kenmerkend, ...overige];
+}
+
+/** Vragen en antwoorden die in deze taal volledig zijn. */
+export function faqItems(items: Pick<FaqItem, 'vraag' | 'antwoord'>[], taal: Taal) {
+  return items.flatMap((f) => {
+    const vraag = inTaal(f.vraag, taal);
+    const antwoord = inTaal(f.antwoord, taal);
+    return vraag && antwoord ? [{ vraag, antwoord }] : [];
   });
 }

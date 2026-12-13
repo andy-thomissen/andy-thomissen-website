@@ -127,6 +127,26 @@
 }
 
 @layer hulpmiddelen {
+  /* Lopende tekst uit het CMS (rijke tekst). */
+  .proza {
+    display: grid;
+    gap: var(--ruimte-s);
+    max-inline-size: var(--inhoud-smal);
+  }
+  .proza :is(h2, h3) {
+    margin-block-start: var(--ruimte-m);
+  }
+  .proza :is(ul, ol) {
+    display: grid;
+    gap: var(--ruimte-2xs);
+    padding-inline-start: var(--ruimte-m);
+  }
+  .proza blockquote {
+    padding-inline-start: var(--ruimte-m);
+    border-inline-start: var(--rand-dik) solid var(--kleur-merk);
+    font-family: var(--font-display);
+    font-size: var(--tekst-l);
+  }
   .visueel-verborgen:not(:focus):not(:active) {
     clip-path: inset(50%);
     block-size: 1px;

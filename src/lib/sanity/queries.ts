@@ -39,6 +39,7 @@ export const DIENSTEN_QUERY = defineQuery(`*[_type == "dienst" && defined(slug.n
   slug,
   kort,
   omschrijving,
+  verzending,
   icoon,
   "afbeelding": afbeelding${AFBEELDING},
   "projecten": projecten[defined(@->slug.nl.current)]->${PROJECT_LINK},
