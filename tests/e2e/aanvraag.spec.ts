@@ -88,6 +88,8 @@ test.describe('aanvraagformulier: toegankelijkheid', () => {
   test.use({ javaScriptEnabled: true });
 
   test('leeg formulier en formulier met fouten zijn toegankelijk', async ({ page }) => {
+    // Twee volledige axe-scans plus invullen: op WebKit onder volle belasting soms > 30 s.
+    test.slow();
     await page.goto('/aanvraag/');
     await geenAxeFouten(page);
     await vulIn(page, { email: 'geen-adres', toestemming: 'nee' });
