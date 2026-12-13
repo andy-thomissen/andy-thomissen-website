@@ -5,25 +5,24 @@ import { test, expect } from '@playwright/test';
 test.describe('NAP overal gelijk', () => {
   test.skip(({ isMobile }) => isMobile, 'apparaatonafhankelijk');
 
-  test('voet, contact en JSON-LD noemen hetzelfde adres', async ({ page }) => {
-    await page.goto('/contact/');
-    const voet = (await page.locator('footer address').innerText())
-      .replace(/^Adres:\s*/, '')
-      .trim();
-    const contact = (await page.locator('main address').innerText()).replace(/\s+/g, ' ');
-    const ld = (await page.locator('script[type="application/ld+json"]').allTextContents())
-      .map((t) => JSON.parse(t))
-      .find((s) => Array.isArray(s['@type']) && s['@type'].includes('LocalBusiness'));
-    const straat = ld.address.streetAddress as string;
-    expect(voet.startsWith(`${straat}, ${ld.address.postalCode} `)).toBe(true);
-    expect(contact).toContain(straat);
-    expect(contact).toContain(ld.address.postalCode);
-    expect(ld.name).toBe('Atelier Thomissen');
-  });
-
-  test('voet in het Engels: zelfde adres, land in het Engels', async ({ page }) => {
-    await page.goto('/en/');
-    await expect(page.locator('footer address')).toContainText('3620');
-    await expect(page.locator('footer address')).toContainText('Belgium');
-  });
+  for (const pad of ['/contact/', '/en/contact/']) {
+    test(`${pad}: voet, contactpagina en JSON-LD noemen exact hetzelfde adres`, async ({
+      page,
+    }) => {
+      await page.goto(pad);
+      const voet = (await page.locator('footer address').innerText())
+        .replace(/^(Adres|Address):\s*/, '')
+        .trim();
+      const contact = (await page.locator('main address .regel').allInnerTexts())
+        .slice(1)
+        .join(', ');
+      expect(contact).toBe(voet);
+      const ld = (await page.locator('script[type="application/ld+json"]').allTextContents())
+        .map((t) => JSON.parse(t))
+        .find((s) => Array.isArray(s['@type']) && s['@type'].includes('LocalBusiness'));
+      expect(voet.startsWith(`${ld.address.streetAddress}, ${ld.address.postalCode} `)).toBe(true);
+      expect(voet).toContain(ld.address.addressLocality);
+      expect(ld.name).toBe('Atelier Thomissen');
+    });
+  }
 });

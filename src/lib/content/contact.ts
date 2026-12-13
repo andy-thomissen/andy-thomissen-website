@@ -53,12 +53,18 @@ export function telefoonLink(nummer: string): string | undefined {
 
 const LANDEN: Record<string, Record<Taal, string>> = {
   België: { nl: 'België', en: 'Belgium' },
+  Belgie: { nl: 'België', en: 'Belgium' },
   Nederland: { nl: 'Nederland', en: 'the Netherlands' },
 };
 
-/** Het adres op één regel, overal hetzelfde (voet, contact, llms.txt). */
+/** Land in de taal van de pagina (onbekende landen ongewijzigd). */
+export const landIn = (land: string, taal: Taal) => LANDEN[land]?.[taal] ?? land;
+
+/** "3620 Veldwezelt (Lanaken)" of "3620 Lanaken". */
+export const plaatsRegel = (adres: Adres) =>
+  `${adres.postcode} ${adres.deelgemeente ? `${adres.deelgemeente} (${adres.gemeente})` : adres.gemeente}`;
+
+/** Het adres op één regel, overal hetzelfde (voet, contact, colofon, llms.txt). */
 export function adresRegel(adres: Adres, taal: Taal): string {
-  const plaats = adres.deelgemeente ? `${adres.deelgemeente} (${adres.gemeente})` : adres.gemeente;
-  const land = LANDEN[adres.land]?.[taal] ?? adres.land;
-  return `${adres.straat}, ${adres.postcode} ${plaats}, ${land}`;
+  return `${adres.straat}, ${plaatsRegel(adres)}, ${landIn(adres.land, taal)}`;
 }

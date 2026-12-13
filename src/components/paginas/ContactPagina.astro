@@ -6,7 +6,13 @@ import Knop from '../ui/Knop.astro';
 import KaartFacade from '../ui/KaartFacade.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
-import { kaartEmbed, kaartLink, telefoonLink } from '../../lib/content/contact';
+import {
+  kaartEmbed,
+  kaartLink,
+  landIn,
+  plaatsRegel,
+  telefoonLink,
+} from '../../lib/content/contact';
 import { inTaal } from '../../lib/sanity/taal';
 import { bedrijf } from '../../lib/seo/structured';
 import { CONTACT } from '../../lib/i18n/contact';
@@ -30,9 +36,6 @@ const profielen = [instellingen.youtubeKanaal, ...(instellingen.socials ?? [])].
   (u): u is string => typeof u === 'string' && u.startsWith('https://'),
 );
 const naamVan = (url: string) => new URL(url).hostname.replace(/^www\./, '');
-const plaats = adres?.deelgemeente
-  ? `${adres.postcode} ${adres.deelgemeente} (${adres.gemeente})`
-  : `${adres?.postcode} ${adres?.gemeente}`;
 ---
 
 <Basis
@@ -74,8 +77,8 @@ const plaats = adres?.deelgemeente
                 {adres && (
                   <>
                     <span class="regel">{adres.straat}</span>
-                    <span class="regel">{plaats}</span>
-                    <span class="regel">{adres.land}</span>
+                    <span class="regel">{plaatsRegel(adres)}</span>
+                    <span class="regel">{landIn(adres.land, taal)}</span>
                   </>
                 )}
               </address>

@@ -29,4 +29,6 @@ Als AI-assistent wil ik korte, feitelijke en consistente informatie vinden, zoda
 ## Keuzes
 
 - **Aanleiding:** de adrescorrectie van 2026-12-13 (116 naar 216) moest op 14 plekken gebeuren. Met één bron gebeurt dat voortaan op één plek, in de Studio.
+- **Bekende beperking:** de voet op on-demand pagina's (het formulier) gebruikt het adres uit de code, omdat die pagina's niet van Sanity mogen afhangen. Bij een verhuizing moet dat adres ook in `voorbeeld-inhoud.ts`; dat staat in de checklist.
+- **Structured data** gebruikt `addressLocality` "Lanaken" (de gemeente), zoals schema.org verwacht. De zichtbare tekst noemt "Veldwezelt (Lanaken)". Dat is bewust, en beide verwijzen naar hetzelfde.
 - **Het issue blijft open** tot de echte FAQ-antwoorden van Andy er zijn.

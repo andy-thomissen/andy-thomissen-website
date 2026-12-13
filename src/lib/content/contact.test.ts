@@ -62,3 +62,11 @@ describe('adresRegel (NAP overal gelijk)', () => {
     );
   });
 });
+
+describe('landIn', () => {
+  it('België ook zonder trema; onbekend land ongewijzigd', async () => {
+    const { landIn } = await import('./contact');
+    expect(landIn('Belgie', 'en')).toBe('Belgium');
+    expect(landIn('Duitsland', 'en')).toBe('Duitsland');
+  });
+});
