@@ -15,7 +15,7 @@ Als Andy wil ik diensten, projecten, video's, FAQ, reviews, regio's, pagina's en
 - [x] Verplichte alt-teksten bij afbeeldingen
 - [x] Validatie (verplichte velden, lengte meta-teksten)
 - [x] Reviews alleen met bron en datum
-- [x] Site-instellingen met adres Kiezelweg 116, 3620 Veldwezelt, KBO-nummer, socials en YouTube
+- [x] Site-instellingen met adres Kiezelweg 216, 3620 Veldwezelt, KBO-nummer, socials en YouTube
 - [x] Previews/thumbnails in de Studio
 
 ## Scope

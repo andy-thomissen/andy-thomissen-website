@@ -67,7 +67,7 @@ test.describe('tweetaligheid en basislayout', () => {
     await page.goto('/');
     const voet = page.locator('footer');
     await expect(voet).toContainText('Atelier Thomissen');
-    await expect(voet).toContainText('Kiezelweg 116');
+    await expect(voet).toContainText('Kiezelweg 216');
   });
 });
 
