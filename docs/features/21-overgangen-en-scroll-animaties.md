@@ -29,4 +29,6 @@ Als bezoeker wil ik vloeiende overgangen tussen pagina's en secties, zodat de si
 
 - **Cross-document en geen `ClientRouter`:** echte paginanavigatie blijft bestaan. Er is geen JavaScript-router, dus volledige HTML per pagina, geen gedoe met scripts die opnieuw moeten initialiseren en goede SEO. Browsers zonder ondersteuning navigeren gewoon zonder overgang.
 - **Fallback van de reveal:** de beginstaat (onzichtbaar) zit alleen ín de animatie. Zonder `animation-timeline`, zonder CSS-ondersteuning of bij reduced motion is alles direct zichtbaar. Er hoeft geen inhoud op JavaScript te wachten.
-- **Bereik `entry 0%` tot `cover 30%`:** een sectie is volledig zichtbaar zodra ze een stukje in beeld is. Niets blijft halfdoorzichtig midden in het scherm hangen.
+- **Bereik `entry 0%` tot `entry 100%`:** een sectie is volledig zichtbaar zodra ze helemaal binnen is geschoven. Niets blijft halfdoorzichtig hangen, ook geen lage sectie onderaan de pagina.
+- **Niet boven de vouw:** de hero en de eerste sectie krijgen geen `.onthul`. Wat bij laden half in beeld staat, zou halfdoorzichtig beginnen en LCP vertragen. Een test bewaakt dat wat volledig in beeld staat, meteen volledig zichtbaar is.
+- **Print:** bij afdrukken staat de reveal uit.

@@ -147,14 +147,22 @@
 
 @layer hulpmiddelen {
   /* Scroll-reveal (#21): voeg .onthul toe aan een sectie. Puur CSS; zonder
-     ondersteuning of bij reduced motion is alles gewoon meteen zichtbaar. */
+     ondersteuning of bij reduced motion is alles gewoon meteen zichtbaar.
+     Niet gebruiken boven de vouw (hero, eerste sectie): de voortgang volgt de
+     positie, dus wat bij laden half in beeld staat, begint halfdoorzichtig (LCP).
+     Niet combineren met een element dat zelf al een animatie heeft. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .onthul {
         animation: onthul linear both;
         animation-timeline: view();
-        animation-range: entry 0% cover 30%;
+        animation-range: entry 0% entry 100%;
       }
+    }
+  }
+  @media print {
+    .onthul {
+      animation: none;
     }
   }
   @keyframes onthul {

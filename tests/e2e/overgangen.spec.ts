@@ -30,7 +30,6 @@ test.describe('overgangen en scroll-animaties', () => {
     const sectie = page.locator('.onthul').last();
     const dekking = () => sectie.evaluate((el) => Number(getComputedStyle(el).opacity));
     expect(await dekking()).toBeLessThan(0.5);
-    await sectie.scrollIntoViewIfNeeded();
     await sectie.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect.poll(dekking).toBe(1);
   });
@@ -47,11 +46,38 @@ test.describe('overgangen en scroll-animaties', () => {
     await context.close();
   });
 
-  test('zonder JavaScript is alles zichtbaar (reveal is puur CSS)', async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
-    const page = await context.newPage();
+  test('wat bij laden volledig in beeld staat, is meteen volledig zichtbaar', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 4000 });
     await page.goto('/styleguide/');
-    await expect(page.locator('.onthul').first()).toBeVisible();
-    await context.close();
+    const zichtbaar = await page.locator('.onthul').evaluateAll((els) =>
+      els
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top >= 0 && r.bottom <= window.innerHeight;
+        })
+        .map((el) => Number(getComputedStyle(el).opacity)),
+    );
+    expect(zichtbaar.length).toBeGreaterThan(0);
+    expect(zichtbaar.every((d) => d > 0.99)).toBe(true);
+  });
+
+  test('View Transitions alleen zonder verzoek om minder beweging', async ({ page }) => {
+    await page.goto('/styleguide/');
+    const voorwaarden = await page.evaluate(() =>
+      [...document.styleSheets].flatMap((blad) => {
+        try {
+          return [...blad.cssRules]
+            .filter((r) => r instanceof CSSMediaRule && r.cssText.includes('@view-transition'))
+            .map((r) => (r as CSSMediaRule).conditionText);
+        } catch {
+          return [];
+        }
+      }),
+    );
+    test.skip(
+      voorwaarden.length === 0 && !(await page.evaluate(() => 'CSSViewTransitionRule' in window)),
+      'niet ondersteund',
+    );
+    expect(voorwaarden).toEqual([expect.stringContaining('prefers-reduced-motion: no-preference')]);
   });
 });
