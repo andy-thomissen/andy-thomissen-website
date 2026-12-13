@@ -32,4 +32,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #26   | Video's en projecten koppelen         | afgerond         | [26-videos-en-projecten.md](26-videos-en-projecten.md)                           |
 | #27   | Over Andy en Werkwijze                | wacht op Andy    | [27-over-andy-en-werkwijze.md](27-over-andy-en-werkwijze.md)                     |
 | #28   | FAQ en Contact                        | in uitvoering    | [28-faq-en-contact.md](28-faq-en-contact.md)                                     |
-| #29   | Regiopagina's                         | in uitvoering    | [29-regiopaginas.md](29-regiopaginas.md)                                         |
+| #29   | Regiopagina's                         | afgerond         | [29-regiopaginas.md](29-regiopaginas.md)                                         |
