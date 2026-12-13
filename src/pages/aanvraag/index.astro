@@ -1,0 +1,14 @@
+---
+// On-demand: het formulier verwerkt een POST op de Worker.
+import { env } from 'cloudflare:workers';
+import AanvraagPagina from '../../components/paginas/AanvraagPagina.astro';
+import { behandelAanvraag } from '../../lib/aanvraag/behandel';
+
+export const prerender = false;
+
+const afhandeling = await behandelAanvraag(Astro.request, 'nl', env);
+if (afhandeling.redirect) return Astro.redirect(afhandeling.redirect, 303);
+Astro.response.status = afhandeling.status;
+---
+
+<AanvraagPagina taal="nl" afhandeling={afhandeling} />
