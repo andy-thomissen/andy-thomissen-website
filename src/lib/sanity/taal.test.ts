@@ -13,21 +13,23 @@ type Doc = {
   tekst?: { nl?: unknown[]; en?: unknown[] };
 };
 
+const BLOK = { _type: 'block', children: [{ _type: 'span', text: 'Tekst' }] };
+
 const vertaald: Doc = {
   _id: 'a',
   titel: { nl: 'Eiken tafel', en: 'Oak table' },
   slug: slug('eiken-tafel', 'oak-table'),
-  tekst: { nl: [{ _type: 'block' }], en: [{ _type: 'block' }] },
+  tekst: { nl: [BLOK], en: [BLOK] },
 };
-const nlTekst = { nl: [{ _type: 'block' }] };
+const nlTekst = { nl: [BLOK] };
 const alleenNl: Doc = { _id: 'b', titel: { nl: 'Kast' }, slug: slug('kast'), tekst: nlTekst };
 const legeEn: Doc = {
   _id: 'c',
   titel: { nl: 'Trap', en: '   ' },
   slug: slug('trap', 'stairs'),
-  tekst: { nl: [{ _type: 'block' }], en: [{ _type: 'block' }] },
+  tekst: { nl: [BLOK], en: [BLOK] },
 };
-const legeTekst: Doc = { ...vertaald, _id: 'd', tekst: { nl: [{ _type: 'block' }], en: [] } };
+const legeTekst: Doc = { ...vertaald, _id: 'd', tekst: { nl: [BLOK], en: [] } };
 const zonderSlug: Doc = { _id: 'e', titel: { nl: 'Zonder' }, slug: slug() };
 
 const OPTIES = {
@@ -104,5 +106,25 @@ describe('taalPaden zonder Nederlandse inhoud', () => {
   it('slaat een document zonder verplichte NL-tekst ook in het Nederlands over', () => {
     const zonderTekst: Doc = { _id: 'f', titel: { nl: 'Bank' }, slug: slug('bank') };
     expect(taalPaden([zonderTekst], 'nl', OPTIES)).toEqual([]);
+  });
+});
+
+describe('review: EN zonder Nederlands en lege Portable Text', () => {
+  it('geen EN-pagina als de Nederlandse versie onvolledig is', () => {
+    const alleenEn: Doc = {
+      _id: 'g',
+      titel: { en: 'Bench' },
+      slug: slug('bank', 'bench'),
+      tekst: { en: [BLOK] },
+    };
+    expect(taalPaden([alleenEn], 'en', OPTIES)).toEqual([]);
+  });
+
+  it('Portable Text met alleen lege blokken telt als ontbrekend', () => {
+    const leegBlok = [{ _type: 'block', children: [{ _type: 'span', text: '  ' }] }];
+    const vol = [{ _type: 'block', children: [{ _type: 'span', text: 'Tekst' }] }];
+    const doc: Doc = { ...vertaald, tekst: { nl: vol, en: leegBlok } };
+    expect(isVertaald(doc, 'en', OPTIES)).toBe(false);
+    expect(isVertaald({ ...doc, tekst: { nl: vol, en: vol } }, 'en', OPTIES)).toBe(true);
   });
 });

@@ -97,3 +97,41 @@ describe('aansluiting op de queries', () => {
     expectTypeOf<Foto>().toExtend<BeeldInvoer>();
   });
 });
+
+describe('review: randgevallen', () => {
+  it('rondt nooit naar boven af (geen halve pixel opschalen)', () => {
+    expect(breedtesVoor(1000.7).at(-1)).toBe(1000);
+  });
+  it('geen bijna-dubbele breedtes vlak onder het origineel', () => {
+    expect(breedtesVoor(1601)).toEqual([320, 480, 640, 800, 1024, 1280, 1601]);
+  });
+  it('een LQIP die geen base64-data-URL is, wordt genegeerd', () => {
+    const b = beeldBronnen({
+      ...beeld(),
+      asset: {
+        _id: 'image-abc123-1600x1200-jpg',
+        metadata: { lqip: 'x"); background: red', dimensions: { width: 1600, height: 1200 } },
+      },
+    })!;
+    expect(b.lqip).toBeUndefined();
+  });
+  it('een verhouding van 0 of negatief geldt als geen verhouding', () => {
+    expect(beeldBronnen(beeld(), { verhouding: 0 })).toMatchObject({ breedte: 1600, hoogte: 1200 });
+    expect(beeldBronnen(beeld(), { verhouding: -1 })).toMatchObject({
+      breedte: 1600,
+      hoogte: 1200,
+    });
+  });
+  it('srcset-URL’s met rect= (komma’s) blijven één kandidaat per breedte', () => {
+    const b = beeldBronnen(beeld({ hotspot: { x: 0.2, y: 0.5, width: 0.3, height: 0.3 } }), {
+      verhouding: 16 / 9,
+    })!;
+    const kandidaten = b.srcset.split(/\s+\d+w(?:,\s*|$)/).filter(Boolean);
+    expect(kandidaten).toHaveLength(breedtesVoor(1600).length);
+    for (const url of kandidaten) expect(url).toMatch(/rect=\d+,\d+,\d+,\d+/);
+  });
+  it('beeld.ts heeft geen Sanity-client nodig', async () => {
+    const bron = await import('./beeld.ts?raw');
+    expect(bron.default).not.toContain("from './client'");
+  });
+});

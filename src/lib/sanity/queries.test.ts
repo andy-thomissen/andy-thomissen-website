@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { evaluate, parse } from 'groq-js';
+import * as QUERIES from './queries';
 import {
   DIENSTEN_QUERY,
   FAQ_QUERY,
@@ -106,7 +107,7 @@ describe('queries', () => {
 
   it('diensten: verwijzingen naar ontbrekende projecten vallen weg', async () => {
     const [, d1] = await voerUit<Rij[]>(DIENSTEN_QUERY);
-    expect(d1!.projecten).toEqual([
+    expect(d1!.projecten).toMatchObject([
       { _id: 'p1', titel: { nl: 'Eiken tafel' }, slug: slug('eiken-tafel') },
     ]);
     expect((d1!.faq as Rij[])[0]!.vraag).toEqual({ nl: 'Verzendt u?' });
@@ -116,7 +117,7 @@ describe('queries', () => {
     const r = await voerUit<Rij[]>(PROJECTEN_QUERY);
     expect(r.map((p) => p._id)).toEqual(['p2', 'p1']);
     const p1 = r[1]!;
-    expect(p1.diensten).toEqual([
+    expect(p1.diensten).toMatchObject([
       { _id: 'd1', titel: { nl: 'Maatmeubelen' }, slug: slug('maatmeubelen') },
     ]);
     expect((p1.video as Rij).youtube).toBe('https://youtu.be/dQw4w9WgXcQ');
@@ -139,7 +140,7 @@ describe('queries', () => {
 
   it('video’s: met het project dat ernaar verwijst', async () => {
     const [v] = await voerUit<Rij[]>(VIDEOS_QUERY);
-    expect(v!.project).toEqual({
+    expect(v!.project).toMatchObject({
       _id: 'p1',
       titel: { nl: 'Eiken tafel' },
       slug: slug('eiken-tafel'),
@@ -158,5 +159,29 @@ describe('queries', () => {
     expect((await voerUit<Rij[]>(REGIOS_QUERY)).map((r) => r._id)).toEqual(['g1']);
     const [pg] = await voerUit<Rij[]>(PAGINAS_QUERY);
     expect((pg!.afbeelding as Rij).alt).toEqual(foto.alt);
+  });
+
+  it('geen enkele query valt terug op een andere taal (geen coalesce)', () => {
+    for (const query of Object.values(QUERIES)) expect(query).not.toContain('coalesce(');
+  });
+
+  it('een gevulde Engelse vertaling komt ongewijzigd terug naast het Nederlands', async () => {
+    const [p2] = await voerUit<Rij[]>(PROJECTEN_QUERY);
+    expect(p2!.titel).toEqual({ nl: 'Kast', en: 'Cabinet' });
+  });
+
+  it('links naar projecten bevatten de velden om de vertaling te beoordelen', async () => {
+    const [, d1] = await voerUit<Rij[]>(DIENSTEN_QUERY);
+    const [link] = d1!.projecten as Rij[];
+    expect(link).toMatchObject({ samenvatting: null, fotos: [{ alt: foto.alt }] });
+  });
+
+  it('diensten zonder volgorde komen achteraan', async () => {
+    const extra = [
+      ...DATA,
+      { _id: 'd0', _type: 'dienst', titel: { nl: 'Zonder volgorde' }, slug: slug('x') },
+    ];
+    const r = (await (await evaluate(parse(DIENSTEN_QUERY), { dataset: extra })).get()) as Rij[];
+    expect(r.at(-1)!._id).toBe('d0');
   });
 });

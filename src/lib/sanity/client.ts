@@ -2,12 +2,9 @@
 // ziet de client alleen gepubliceerde content (perspective 'published' staat er expliciet).
 // Zonder CDN, zodat een build na publiceren altijd de laatste versie ophaalt.
 import { createClient } from '@sanity/client';
+import { SANITY } from './config';
 
-export const SANITY = {
-  projectId: 'vrq46s8m',
-  dataset: 'production',
-  apiVersion: '2026-12-01',
-} as const;
+export { SANITY };
 
 export const sanity = createClient({
   ...SANITY,

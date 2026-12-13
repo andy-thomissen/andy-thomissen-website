@@ -2,12 +2,15 @@
 // Formaat via auto=format: de CDN levert AVIF of WebP als de browser dat aankan
 // (een expliciete AVIF-parameter bestaat in de Sanity-beeld-API niet).
 import { createImageUrlBuilder } from '@sanity/image-url';
-import { SANITY } from './client';
+import { SANITY } from './config';
 
 const bouwer = createImageUrlBuilder({ projectId: SANITY.projectId, dataset: SANITY.dataset });
 
 export const BREEDTES = [320, 480, 640, 800, 1024, 1280, 1600, 2048];
 const MAX = BREEDTES.at(-1)!;
+/** Een standaardbreedte vlak onder het origineel (binnen 10%) voegt niets toe. */
+const MARGE = 0.9;
+const LQIP = /^data:image\/[a-z.+-]+;base64,[A-Za-z0-9+/=]+$/;
 /** Breedte van de `src` voor browsers zonder srcset. */
 const STANDAARD_BREEDTE = 800;
 
@@ -36,14 +39,18 @@ export interface BeeldBronnen {
 
 /** Srcset-breedtes: nooit breder dan het origineel en hooguit 2048. */
 export function breedtesVoor(origineel: number): number[] {
-  const max = Math.min(Math.round(origineel), MAX);
-  return [...BREEDTES.filter((b) => b < max), max];
+  const max = Math.max(1, Math.min(Math.floor(origineel), MAX));
+  return [...BREEDTES.filter((b) => b < max * MARGE), max];
 }
 
 const beperk = (waarde: number) => Math.min(1, Math.max(0, waarde));
 const procent = (waarde: number) => `${Math.round(beperk(waarde) * 100)}%`;
 
-/** CSS object-position op het focuspunt, relatief aan de crop. */
+/**
+ * CSS object-position op het focuspunt, relatief aan de crop. Een benadering: een
+ * percentage legt het punt op dezelfde relatieve plek in het kader, niet in het midden.
+ * Met een vaste verhouding snijdt de CDN zelf al bij rond het focuspunt.
+ */
 export function objectPositie(hotspot: Of<Hotspot>, crop: Of<Crop>): string {
   if (hotspot?.x === undefined || hotspot.y === undefined) return '50% 50%';
   const l = crop?.left ?? 0;
@@ -71,7 +78,7 @@ export function beeldBronnen(
   const crop = beeld.crop;
   const zichtbaarB = afmetingen.width * (1 - (crop?.left ?? 0) - (crop?.right ?? 0));
   const zichtbaarH = afmetingen.height * (1 - (crop?.top ?? 0) - (crop?.bottom ?? 0));
-  const { verhouding } = opties;
+  const verhouding = opties.verhouding && opties.verhouding > 0 ? opties.verhouding : undefined;
 
   const maxBreedte = verhouding ? Math.min(zichtbaarB, zichtbaarH * verhouding) : zichtbaarB;
   const breedtes = breedtesVoor(maxBreedte);
@@ -96,6 +103,8 @@ export function beeldBronnen(
     breedte,
     hoogte,
     positie: objectPositie(beeld.hotspot, crop),
-    ...(asset.metadata?.lqip ? { lqip: asset.metadata.lqip } : {}),
+    ...(asset.metadata?.lqip && LQIP.test(asset.metadata.lqip)
+      ? { lqip: asset.metadata.lqip }
+      : {}),
   };
 }
