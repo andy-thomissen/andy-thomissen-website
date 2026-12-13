@@ -9,10 +9,12 @@ describe('Cloudflare Web Analytics', () => {
     expect(beaconToken('')).toBeUndefined();
     expect(beaconToken('   ')).toBeUndefined();
   });
-  it('alleen een geldig token (32 hex) wordt gebruikt', () => {
+  it('een token van 16 tot 64 letters, cijfers, - of _ wordt gebruikt', () => {
     expect(beaconToken(` ${TOKEN} `)).toBe(TOKEN);
+    expect(beaconToken('Ab_cd-0123456789xyz')).toBe('Ab_cd-0123456789xyz');
     expect(beaconToken('abc')).toBeUndefined();
     expect(beaconToken(`${TOKEN}"}<script>`)).toBeUndefined();
+    expect(beaconToken('x'.repeat(65))).toBeUndefined();
   });
   it('de beaconconfiguratie is geldige JSON met alleen het token', () => {
     expect(JSON.parse(beaconConfig(TOKEN))).toEqual({ token: TOKEN });

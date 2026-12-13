@@ -189,16 +189,20 @@ const en: Juridisch = {
 export const JURIDISCH: Record<Taal, Juridisch> = { nl, en };
 
 /** Tekst over Cloudflare Web Analytics (#36), alleen als die aanstaat. */
-const STATISTIEKEN: Record<Taal, { verwerker: string; cookies: string }> = {
+const STATISTIEKEN: Record<Taal, { gegevens: string; verwerker: string; cookies: string }> = {
   nl: {
+    gegevens:
+      'Om de website te verbeteren, houden wij anonieme bezoekersstatistieken bij met Cloudflare (zie hieronder). Daarbij ontvangt Cloudflare technische gegevens zoals uw IP-adres, maar wij krijgen alleen samengevatte cijfers te zien. Dat gebeurt op grond van ons gerechtvaardigd belang om de website te verbeteren (artikel 6, lid 1, f AVG).',
     verwerker:
-      'Cloudflare Web Analytics: anonieme bezoekersstatistieken (welke pagina’s bekeken worden, hoe snel ze laden, van welke website bezoekers komen). Dat gebeurt zonder cookies en zonder u als persoon te volgen, op grond van ons gerechtvaardigd belang om de website te verbeteren (artikel 6, lid 1, f AVG).',
+      'Cloudflare Web Analytics: anonieme bezoekersstatistieken (welke pagina’s bekeken worden, hoe snel ze laden, van welke website bezoekers komen). Volgens Cloudflare gebeurt dat zonder cookies en zonder u als persoon te volgen.',
     cookies:
       'De bezoekersstatistieken van Cloudflare werken zonder cookies en zonder gegevens op uw toestel op te slaan.',
   },
   en: {
+    gegevens:
+      'To improve the website, we keep anonymous visitor statistics with Cloudflare (see below). Cloudflare receives technical data such as your IP address, but we only see aggregated figures. This is based on our legitimate interest in improving the website (Article 6(1)(f) GDPR).',
     verwerker:
-      'Cloudflare Web Analytics: anonymous visitor statistics (which pages are viewed, how fast they load, which website visitors come from). This is done without cookies and without following you as a person, on the basis of our legitimate interest in improving the website (Article 6(1)(f) GDPR).',
+      'Cloudflare Web Analytics: anonymous visitor statistics (which pages are viewed, how fast they load, which website visitors come from). According to Cloudflare, this is done without cookies and without following you as a person.',
     cookies:
       'Cloudflare’s visitor statistics work without cookies and without storing anything on your device.',
   },
@@ -209,7 +213,9 @@ export function privacySecties(taal: Taal, metStatistieken: boolean): Sectie[] {
   const secties = JURIDISCH[taal].privacy.secties;
   if (!metStatistieken) return secties;
   const s = STATISTIEKEN[taal];
-  return secties.map((sectie) => {
+  return secties.map((sectie, i) => {
+    // Sectie 1: welke gegevens en waarom.
+    if (i === 1) return { ...sectie, alineas: [...sectie.alineas, s.gegevens] };
     if (sectie.lijst) return { ...sectie, lijst: [...sectie.lijst, s.verwerker] };
     if (sectie.kop === 'Cookies') return { ...sectie, alineas: [...sectie.alineas, s.cookies] };
     return sectie;

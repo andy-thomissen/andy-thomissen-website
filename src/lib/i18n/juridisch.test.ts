@@ -47,7 +47,8 @@ describe('juridische teksten', () => {
       const zonder = privacySecties(taal, false);
       const met = privacySecties(taal, true);
       expect(met).toHaveLength(zonder.length);
-      expect(JSON.stringify(met)).toContain('Cloudflare Web Analytics');
+      expect(JSON.stringify(met).match(/Cloudflare Web Analytics/g)).toHaveLength(1);
+      expect(met[1]!.alineas.join(' ')).toMatch(/statistieken|statistics/);
       const cookies = met.find((s) => s.kop === 'Cookies')!;
       expect(cookies.alineas.join(' ')).toMatch(/zonder cookies|without cookies/);
     }
