@@ -9,3 +9,6 @@ test-results
 lighthouse-rapport
 studio/dist
 studio/.sanity
+studio/schema.json
+# gegenereerd door Sanity TypeGen
+src/lib/sanity/sanity.types.ts

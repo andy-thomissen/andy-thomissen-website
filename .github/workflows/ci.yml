@@ -33,6 +33,10 @@ jobs:
       - run: pnpm --filter studio typecheck
       - run: pnpm --filter studio test
       - run: pnpm --filter studio build
+      - name: Types van de queries zijn actueel
+        run: |
+          pnpm --filter studio typegen
+          git diff --exit-code src/lib/sanity/sanity.types.ts
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium webkit
       - run: pnpm test:e2e

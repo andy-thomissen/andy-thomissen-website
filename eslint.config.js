@@ -15,6 +15,8 @@ export default defineConfig(
       'test-results/',
       '.superpowers/',
       '.cloudflare/',
+      // Gegenereerd door Sanity TypeGen (pnpm --filter studio typegen).
+      'src/lib/sanity/sanity.types.ts',
       // De Studio heeft een eigen ESLint-configuratie (pnpm --filter studio lint).
       'studio/',
     ],
