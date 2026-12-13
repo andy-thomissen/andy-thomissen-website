@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/16
 - Epic: cms
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, sectie 5.1
-- Status: in uitvoering
+- Status: wacht op de Sanity-webhook (stap 3 en 4 van publiceren.md)
 
 ## User story
 
