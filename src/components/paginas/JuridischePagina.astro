@@ -1,0 +1,136 @@
+---
+// Privacyverklaring en colofon (NL en EN). Concepttekst, zie lib/i18n/juridisch.ts.
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import { inhoud } from '../../lib/content/inhoud';
+import { alternatievenVan, pagina } from '../../lib/content/routes';
+import { adresRegel, telefoonLink } from '../../lib/content/contact';
+import { JURIDISCH } from '../../lib/i18n/juridisch';
+import { CONTACT } from '../../lib/i18n/contact';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  taal: Taal;
+  soort: 'privacy' | 'colofon';
+}
+const { taal, soort } = Astro.props;
+const j = JURIDISCH[taal];
+const c = CONTACT[taal].contact;
+const teksten = t(taal);
+const { instellingen } = await inhoud();
+const tekst = soort === 'privacy' ? j.privacy : j.colofon;
+const telLink = instellingen.telefoon ? telefoonLink(instellingen.telefoon) : undefined;
+const adres = instellingen.adres
+  ? adresRegel(instellingen.adres, taal)
+  : (instellingen.bedrijfsnaam ?? 'Atelier Thomissen');
+const vul = (a: string) => a.replaceAll('{adres}', adres);
+---
+
+<Basis
+  taal={taal}
+  titel={tekst.titel}
+  beschrijving={tekst.beschrijving}
+  alternatieven={alternatievenVan(soort)}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: tekst.titel, pad: pagina(soort, taal) },
+  ]}
+>
+  <article class="pagina">
+    <Paginakop titel={tekst.titel} />
+    {soort === 'privacy' && (
+      <p class="concept" role="note">
+        {j.privacy.concept}
+      </p>
+    )}
+    <div class="proza">
+      {tekst.secties.map((s, i) => (
+        <>
+          <h2>{s.kop}</h2>
+          {soort === 'colofon' && i === 0 && (
+            <>
+              <dl>
+                <dt>{teksten.bedrijfsnaamLabel}</dt>
+                <dd>{instellingen.bedrijfsnaam}</dd>
+                {instellingen.adres && (
+                  <>
+                    <dt>{teksten.adresLabel}</dt>
+                    <dd>{adresRegel(instellingen.adres, taal)}</dd>
+                  </>
+                )}
+                {instellingen.kbo && (
+                  <>
+                    <dt>{c.kbo}</dt>
+                    <dd>{instellingen.kbo}</dd>
+                  </>
+                )}
+                {instellingen.telefoon && (
+                  <>
+                    <dt>{c.telefoon}</dt>
+                    <dd>
+                      {telLink ? (
+                        <a href={telLink}>{instellingen.telefoon}</a>
+                      ) : (
+                        instellingen.telefoon
+                      )}
+                    </dd>
+                  </>
+                )}
+                {instellingen.email && (
+                  <>
+                    <dt>{c.email}</dt>
+                    <dd>
+                      <a href={`mailto:${instellingen.email}`}>{instellingen.email}</a>
+                    </dd>
+                  </>
+                )}
+              </dl>
+              <p>
+                <a href={pagina('contact', taal)}>{teksten.navContact}</a>
+              </p>
+            </>
+          )}
+          {s.alineas.map((a) => (
+            <p>{vul(a)}</p>
+          ))}
+          {s.link && (
+            <p>
+              <a href={s.link.href}>{s.link.tekst}</a>
+            </p>
+          )}
+          {s.lijst && (
+            <ul>
+              {s.lijst.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </>
+      ))}
+    </div>
+  </article>
+</Basis>
+
+<style>
+  @layer componenten {
+    .concept {
+      max-inline-size: var(--inhoud-smal);
+      padding: var(--ruimte-s) var(--ruimte-m);
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak-subtiel);
+    }
+    dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: var(--ruimte-3xs) var(--ruimte-m);
+    }
+    dt {
+      font-weight: var(--gewicht-medium);
+    }
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

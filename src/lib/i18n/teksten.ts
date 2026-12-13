@@ -7,6 +7,7 @@ const nl = {
   naarHome: 'Atelier Thomissen, naar de startpagina',
   taalKiezen: 'Taal',
   adresLabel: 'Adres',
+  bedrijfsnaamLabel: 'Naam',
   nietGevondenTitel: 'Pagina niet gevonden',
   nietGevondenTekst: 'Deze pagina bestaat niet (meer). Misschien is ze verhuisd.',
   naarStart: 'Naar de startpagina',
@@ -33,6 +34,8 @@ const nl = {
   navWerkwijze: 'Werkwijze',
   navFaq: 'Vragen',
   navContact: 'Contact',
+  navPrivacy: 'Privacy',
+  navColofon: 'Colofon',
   ctaAanvraag: 'Laat iets op maat maken',
   inOpbouwMelding:
     'Deze website is in opbouw. Teksten, beelden en projecten zijn voorlopig voorbeelden en worden binnenkort vervangen door het echte werk en de eigen woorden van Andy.',
@@ -46,6 +49,7 @@ const en: UiTeksten = {
   naarHome: 'Atelier Thomissen, to the home page',
   taalKiezen: 'Language',
   adresLabel: 'Address',
+  bedrijfsnaamLabel: 'Name',
   nietGevondenTitel: 'Page not found',
   nietGevondenTekst: 'This page does not exist (anymore). It may have moved.',
   naarStart: 'Go to the home page',
@@ -72,6 +76,8 @@ const en: UiTeksten = {
   navWerkwijze: 'How Andy works',
   navFaq: 'FAQ',
   navContact: 'Contact',
+  navPrivacy: 'Privacy',
+  navColofon: 'Legal notice',
   ctaAanvraag: 'Request a bespoke piece',
   inOpbouwMelding:
     'This website is under construction. Texts, images and projects are examples for now and will soon be replaced by Andy’s real work and his own words.',

@@ -49,6 +49,9 @@ const { titel, kicker, intro, icoon } = Astro.props;
     }
     h1 {
       font-size: var(--tekst-4xl);
+      /* Lange samenstellingen (Privacyverklaring) passen niet op 320 px. */
+      overflow-wrap: break-word;
+      hyphens: auto;
     }
     .intro {
       font-size: var(--tekst-l);

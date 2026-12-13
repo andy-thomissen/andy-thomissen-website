@@ -24,6 +24,10 @@ export const PAGINAS = [
   '/en/request/',
   '/aanvraag/bedankt/',
   '/en/request/thanks/',
+  '/privacy/',
+  '/en/privacy/',
+  '/colofon/',
+  '/en/legal/',
 ];
 
 /** Foutpagina's (status 404): krijgen dezelfde toegankelijkheids- en breedtetests. */
