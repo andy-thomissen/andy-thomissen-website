@@ -60,9 +60,10 @@ const lijst = items.flatMap((item) => {
       </button>
       <figure class="lb-figuur">
         <img data-groot alt="" sizes="100vw" decoding="async" />
+        <p class="visueel-verborgen" data-lb-aankondiging aria-live="polite" />
         <figcaption>
           <span data-lb-bijschrift />
-          <span class="teller" data-lb-teller aria-live="polite" />
+          <span class="teller" data-lb-teller aria-hidden="true" />
         </figcaption>
       </figure>
       {lijst.length > 1 && (
@@ -91,6 +92,7 @@ const lijst = items.flatMap((item) => {
     const img = dialog.querySelector<HTMLImageElement>('[data-groot]')!;
     const bijschrift = dialog.querySelector<HTMLElement>('[data-lb-bijschrift]')!;
     const teller = dialog.querySelector<HTMLElement>('[data-lb-teller]')!;
+    const aankondiging = dialog.querySelector<HTMLElement>('[data-lb-aankondiging]')!;
     let huidig = 0;
 
     const toon = (index: number) => {
@@ -107,6 +109,7 @@ const lijst = items.flatMap((item) => {
       img.alt = alt;
       bijschrift.textContent = tekst;
       teller.textContent = telTekst;
+      aankondiging.textContent = alt ? `${telTekst}: ${alt}` : telTekst;
     };
 
     links.forEach((link, index) =>
@@ -126,9 +129,10 @@ const lijst = items.flatMap((item) => {
       if (e.key === 'ArrowLeft') toon(huidig - 1);
       if (e.key === 'ArrowRight') toon(huidig + 1);
     });
-    // Klik op de achtergrond (buiten de inhoud) sluit.
+    // Een klik naast de foto (achtergrond, marge of lege ruimte) sluit; een klik op
+    // de foto, het bijschrift of een knop niet.
     dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) dialog.close();
+      if (!(e.target as Element).closest('img, figcaption, button')) dialog.close();
     });
     // Focus terug op de miniatuur van de laatst getoonde foto.
     dialog.addEventListener('close', () => links[huidig]!.focus());

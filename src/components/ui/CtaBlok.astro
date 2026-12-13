@@ -5,9 +5,10 @@ import Knop from './Knop.astro';
 interface Props {
   titel: string;
   knop: { href: string; label: string };
-  id?: string;
+  /** Uniek op de pagina (voor de koppeling tussen sectie en kop). */
+  id: string;
 }
-const { titel, knop, id = 'cta' } = Astro.props;
+const { titel, knop, id } = Astro.props;
 const kopId = `${id}-titel`;
 ---
 

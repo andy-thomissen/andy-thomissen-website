@@ -14,7 +14,7 @@ interface Props {
 const { href, titel, kort, icoon, niveau } = Astro.props;
 ---
 
-<Kaart href={href} titel={titel} niveau={niveau} class="dienstkaart">
+<Kaart href={href} titel={titel} niveau={niveau}>
   {icoon && (
     <span class="icoonvlak" slot="boven">
       <Icoon naam={icoon} grootte="2rem" />

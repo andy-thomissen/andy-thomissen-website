@@ -199,7 +199,7 @@ describe('CtaBlok', () => {
   it('donkere sectie met kop en knop', async () => {
     const r = await render(
       CtaBlok,
-      { titel: 'Iets op maat?', knop: { href: '/aanvraag/', label: 'Vraag het aan' } },
+      { id: 'cta', titel: 'Iets op maat?', knop: { href: '/aanvraag/', label: 'Vraag het aan' } },
       { default: 'Vertel wat u zoekt.' },
     );
     const sectie = r.querySelector('section')!;
@@ -327,5 +327,55 @@ describe('Kaart zonder beeld', () => {
     const r = await render(ProjectKaart, { href: '/x/', titel: 'Zonder beeld' });
     expect(r.querySelector('.media')).toBeNull();
     expect(r.querySelector('.met-beeld')).toBeNull();
+  });
+});
+
+describe('review: vervolg', () => {
+  it('Keuzegroep: één verplicht vinkje (toestemming) is required', async () => {
+    const r = await render(Keuzegroep, {
+      naam: 'ok',
+      legend: 'Privacy',
+      type: 'checkbox',
+      verplicht: true,
+      taal: 'nl',
+      opties: [{ waarde: 'ja', label: 'Akkoord' }],
+    });
+    expect(r.querySelector('input')!.hasAttribute('required')).toBe(true);
+  });
+  it('Keuzegroep: hint en fout gekoppeld aan de fieldset', async () => {
+    const r = await render(Keuzegroep, {
+      naam: 'soort',
+      legend: 'Soort',
+      taal: 'nl',
+      hint: 'Kies er één.',
+      fout: 'Maak een keuze.',
+      opties: [{ waarde: 'a', label: 'A' }],
+    });
+    const fs = r.querySelector('fieldset')!;
+    const ids = fs.getAttribute('aria-describedby')!.split(' ');
+    expect(ids.map((id) => r.querySelector(`#${id}`)!.text)).toEqual([
+      'Kies er één.',
+      'Maak een keuze.',
+    ]);
+  });
+  it('Galerij: een live region kondigt teller en beschrijving samen aan', async () => {
+    const r = await render(Galerij, {
+      items: [{ bronnen: beeld, alt: 'Tafel' }],
+      taal: 'nl',
+      sizes: '50vw',
+    });
+    const live = r.querySelectorAll('dialog [aria-live]');
+    expect(live).toHaveLength(1);
+    expect(live[0]!.hasAttribute('data-lb-aankondiging')).toBe(true);
+  });
+  it('Review: een ongeldige datum breekt de build niet', async () => {
+    const r = await render(Review, {
+      naam: 'An',
+      tekst: 'x',
+      bron: 'Google',
+      datum: 'geen-datum',
+      taal: 'nl',
+    });
+    expect(r.querySelector('time')).toBeNull();
   });
 });

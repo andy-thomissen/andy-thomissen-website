@@ -46,6 +46,40 @@ test.describe('componenten (styleguide)', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('lightbox: kondigt foto en beschrijving aan bij bladeren', async ({ page }) => {
+    const galerij = page.locator('[data-galerij]');
+    await galerij.locator('a.miniatuur').first().click();
+    const dialog = galerij.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Volgende foto' }).click();
+    await expect(dialog.locator('[data-lb-aankondiging]')).toHaveText(
+      'Foto 2 van 6: Voorbeeldbeeld: kast',
+    );
+  });
+
+  test('lightbox: klik naast de foto sluit, klik op de foto niet', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'op smalle schermen vult de foto de hele breedte');
+    const galerij = page.locator('[data-galerij]');
+    await galerij.locator('a.miniatuur').first().click();
+    const dialog = galerij.getByRole('dialog');
+    await dialog.locator('img[data-groot]').click();
+    await expect(dialog).toBeVisible();
+    const figuur = (await dialog.locator('.lb-figuur').boundingBox())!;
+    const foto = (await dialog.locator('img[data-groot]').boundingBox())!;
+    // Een punt in de figuur, links van de foto.
+    await page.mouse.click((figuur.x + foto.x) / 2, foto.y + foto.height / 2);
+    await expect(dialog).toBeHidden();
+  });
+
+  test('primaire knop: zichtbare hoverstaat', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'geen hover op aanraakschermen');
+    const knop = page.locator('.knop--primair').first();
+    const voor = await knop.evaluate((el) => getComputedStyle(el).backgroundColor);
+    await knop.hover();
+    await expect
+      .poll(() => knop.evaluate((el) => getComputedStyle(el).backgroundColor))
+      .not.toBe(voor);
+  });
+
   test('FAQ: één vraag tegelijk open', async ({ page }) => {
     const vragen = page.locator('.faq details');
     await vragen.nth(0).locator('summary').click();

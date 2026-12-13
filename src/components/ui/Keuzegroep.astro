@@ -1,5 +1,7 @@
 ---
-// Groep keuzerondjes of vinkjes in een fieldset met legend.
+// Groep keuzerondjes of vinkjes in een fieldset met legend, hint en foutmelding.
+// `verplicht` wordt door de browser afgedwongen bij keuzerondjes en bij één vinkje
+// (bijvoorbeeld toestemming). Bij meerdere vinkjes controleert de server het.
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
 
@@ -11,15 +13,36 @@ interface Props {
   opties: { waarde: string; label: string }[];
   verplicht?: boolean;
   gekozen?: string[];
+  hint?: string;
+  fout?: string;
 }
-const { naam, legend, taal, type = 'radio', opties, verplicht = false, gekozen = [] } = Astro.props;
+const {
+  naam,
+  legend,
+  taal,
+  type = 'radio',
+  opties,
+  verplicht = false,
+  gekozen = [],
+  hint,
+  fout,
+} = Astro.props;
+const hintId = `keuzes-${naam}-hint`;
+const foutId = `keuzes-${naam}-fout`;
+const beschrijving = [hint && hintId, fout && foutId].filter(Boolean).join(' ') || undefined;
+const afdwingen = verplicht && (type === 'radio' || opties.length === 1);
 ---
 
-<fieldset class="keuzegroep">
+<fieldset class:list={['keuzegroep', { 'met-fout': fout }]} aria-describedby={beschrijving}>
   <legend>
     {legend}
     {!verplicht && <span class="optioneel">{t(taal).optioneel}</span>}
   </legend>
+  {hint && (
+    <p class="hint" id={hintId}>
+      {hint}
+    </p>
+  )}
   <div class="keuzes">
     {opties.map((o) => {
       const id = `keuze-${naam}-${o.waarde}`;
@@ -30,7 +53,8 @@ const { naam, legend, taal, type = 'radio', opties, verplicht = false, gekozen =
             id={id}
             name={naam}
             value={o.waarde}
-            required={verplicht && type === 'radio'}
+            required={afdwingen}
+            aria-invalid={fout ? 'true' : undefined}
             checked={gekozen.includes(o.waarde)}
           />
           <label for={id}>{o.label}</label>
@@ -38,6 +62,11 @@ const { naam, legend, taal, type = 'radio', opties, verplicht = false, gekozen =
       );
     })}
   </div>
+  {fout && (
+    <p class="fout" id={foutId}>
+      {fout}
+    </p>
+  )}
 </fieldset>
 
 <style>
@@ -58,6 +87,18 @@ const { naam, legend, taal, type = 'radio', opties, verplicht = false, gekozen =
       margin-inline-start: var(--ruimte-3xs);
       font-weight: var(--gewicht-normaal);
       color: var(--kleur-tekst-zacht);
+    }
+    .hint {
+      font-size: var(--tekst-s);
+      color: var(--kleur-tekst-zacht);
+    }
+    .fout {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      color: var(--kleur-fout);
+    }
+    .fout::before {
+      content: '! ' / '';
     }
     .keuzes {
       display: grid;
