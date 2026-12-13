@@ -1,4 +1,6 @@
 // XML voor sitemaps (per taal, met hreflang-alternatieven) en de sitemap-index.
+import { ROUTES } from '../content/routes';
+import { HTML_LANG, type Taal } from '../i18n/talen';
 
 export interface SitemapUrl {
   loc: string;
@@ -42,4 +44,20 @@ export function sitemapIndexXml(sitemaps: string[]): string {
     sitemaps.map((s) => `  <sitemap><loc>${xml(s)}</loc></sitemap>`).join('\n') +
     '\n</sitemapindex>\n'
   );
+}
+
+/**
+ * On-demand pagina's hebben geen HTML-bestand in de build en vallen dus buiten de
+ * automatische sitemap. Het aanvraagformulier hoort er wel in (#42).
+ */
+export function onDemandUrls(site: string): Record<Taal, SitemapUrl[]> {
+  const url = (taal: Taal) => new URL(ROUTES.aanvraag[taal], site).href;
+  const alternatieven = (['nl', 'en'] as const).map((taal) => ({
+    hreflang: HTML_LANG[taal],
+    href: url(taal),
+  }));
+  return {
+    nl: [{ loc: url('nl'), alternatieven }],
+    en: [{ loc: url('en'), alternatieven }],
+  };
 }

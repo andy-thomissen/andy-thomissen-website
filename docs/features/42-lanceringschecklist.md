@@ -1,0 +1,41 @@
+# #42 Lanceringschecklist
+
+- Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/42
+- Epic: lancering
+- Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`
+- Status: wacht op Andy
+
+## User story
+
+Als Andy wil ik een gecontroleerde lancering, zodat de site vanaf dag één klopt.
+
+## Acceptatiecriteria
+
+- [ ] Alle CI-poorten groen
+- [ ] Content compleet in NL en EN, placeholders weg
+- [ ] Formulier end-to-end getest
+- [ ] 404/redirects, OG-afbeeldingen, structured data gevalideerd
+- [ ] Privacy en colofon compleet
+- [ ] Gratis-laagvoorwaarden opnieuw gecontroleerd
+
+Deze criteria worden afgevinkt op de dag van de lancering. Deze story legt de checklist en de automatische poorten klaar.
+
+## Scope
+
+**Wel:**
+
+- `docs/lancering.md`: de checklist, in volgorde. Per punt staat erbij wie het doet en wat de code zelf bewaakt.
+- **Lanceringspoort** (`src/lib/lancering.ts`, getest): zodra `VOOR_LANCERING` op `false` staat, faalt een test zolang een van deze blokkades er nog is:
+  - `SITE_URL` is nog het workers.dev-adres;
+  - de juridische teksten bevatten een placeholder tussen haken;
+  - de privacyverklaring is nog als concept gemarkeerd.
+
+  Met de hand gecontroleerd door de vlag tijdelijk om te zetten: de test noemt precies de vier huidige blokkades. Samen met de bestaande controle op voorbeeldinhoud (de build faalt) kan de site niet half af live gaan.
+
+- **Het formulier in de sitemap:** on-demand pagina's hebben geen HTML-bestand en vielen erbuiten. Na de lancering voegt de build `/aanvraag/` en `/en/request/` toe, met hreflang (`onDemandUrls`, getest).
+- De conceptmelding op de privacypagina verdwijnt als de tekst leeg is.
+
+## Keuzes
+
+- **Poort als test, niet als buildfout:** de site kan zo nog altijd gebouwd en bekeken worden, maar CI (en dus de merge naar main) blokkeert.
+- **Een end-to-end test van het formulier met echte mail** blijft handwerk: daarvoor zijn de echte Resend- en Turnstile-instellingen nodig. Dat staat op de checklist.

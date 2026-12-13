@@ -12,7 +12,13 @@ export interface Sectie {
 }
 
 interface Juridisch {
-  privacy: { titel: string; beschrijving: string; concept: string; secties: Sectie[] };
+  privacy: {
+    titel: string;
+    beschrijving: string;
+    /** Conceptmelding bovenaan; leeg maken als de tekst definitief is (lanceringspoort, #42). */
+    concept: string;
+    secties: Sectie[];
+  };
   colofon: { titel: string; beschrijving: string; secties: Sectie[] };
 }
 

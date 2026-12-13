@@ -45,3 +45,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #39   | Kanaal-kruisbestuiving                     | afgerond              | [39-kanaal-kruisbestuiving.md](39-kanaal-kruisbestuiving.md)                     |
 | #40   | Naam en domein                             | wacht op Andy         | [40-naam-en-domein.md](40-naam-en-domein.md)                                     |
 | #41   | Zoekmachines en profielen aanmelden        | wacht op Andy         | [41-zoekmachines-en-profielen.md](41-zoekmachines-en-profielen.md)               |
+| #42   | Lanceringschecklist                        | wacht op Andy         | [42-lanceringschecklist.md](42-lanceringschecklist.md)                           |

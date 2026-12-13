@@ -31,3 +31,16 @@ describe('sitemapIndexXml', () => {
     expect(xml).toContain('<sitemap><loc>https://x.be/sitemap-en.xml</loc></sitemap>');
   });
 });
+
+describe('on-demand pagina’s in de sitemap (#42)', () => {
+  it('het aanvraagformulier in NL en EN, met hreflang naar elkaar', async () => {
+    const { onDemandUrls } = await import('./sitemap');
+    const urls = onDemandUrls('https://x.be');
+    const alt = [
+      { hreflang: 'nl-BE', href: 'https://x.be/aanvraag/' },
+      { hreflang: 'en', href: 'https://x.be/en/request/' },
+    ];
+    expect(urls.nl).toEqual([{ loc: 'https://x.be/aanvraag/', alternatieven: alt }]);
+    expect(urls.en).toEqual([{ loc: 'https://x.be/en/request/', alternatieven: alt }]);
+  });
+});

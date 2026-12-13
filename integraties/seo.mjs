@@ -7,7 +7,8 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { leesPagina } from '../src/lib/seo/html.ts';
-import { sitemapXml, sitemapIndexXml } from '../src/lib/seo/sitemap.ts';
+import { onDemandUrls, sitemapXml, sitemapIndexXml } from '../src/lib/seo/sitemap.ts';
+import { VOOR_LANCERING } from '../src/lib/site.ts';
 import { ogPad, titelRegels } from '../src/lib/seo/og.ts';
 import {
   KLEUREN,
@@ -89,6 +90,12 @@ export default function seo({ site }) {
             .png({ compressionLevel: 9 })
             .toFile(doel);
           ogAantal++;
+        }
+        // On-demand pagina's (het formulier) hebben geen HTML-bestand. Vóór de lancering
+        // staan ze, net als de rest, op noindex en dus niet in de sitemap.
+        if (!VOOR_LANCERING) {
+          const extra = onDemandUrls(site);
+          for (const taal of Object.keys(perTaal)) perTaal[taal].push(...extra[taal]);
         }
         for (const taal of Object.keys(perTaal)) {
           writeFileSync(join(root, `sitemap-${taal}.xml`), sitemapXml(perTaal[taal]));
