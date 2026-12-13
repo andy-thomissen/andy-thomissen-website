@@ -30,4 +30,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #24   | Diensten (overzicht en detail)        | afgerond         | [24-diensten.md](24-diensten.md)                                                 |
 | #25   | Projecten (overzicht en detail)       | afgerond         | [25-projecten.md](25-projecten.md)                                               |
 | #26   | Video's en projecten koppelen         | afgerond         | [26-videos-en-projecten.md](26-videos-en-projecten.md)                           |
-| #27   | Over Andy en Werkwijze                | in uitvoering    | [27-over-andy-en-werkwijze.md](27-over-andy-en-werkwijze.md)                     |
+| #27   | Over Andy en Werkwijze                | wacht op Andy    | [27-over-andy-en-werkwijze.md](27-over-andy-en-werkwijze.md)                     |
