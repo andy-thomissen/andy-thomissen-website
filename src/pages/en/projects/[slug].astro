@@ -1,0 +1,13 @@
+---
+import ProjectDetail from '../../../components/paginas/ProjectDetail.astro';
+import { inhoud } from '../../../lib/content/inhoud';
+import { detailPaden } from '../../../lib/content/routes';
+
+export async function getStaticPaths() {
+  return detailPaden('projecten', (await inhoud()).projecten, 'en');
+}
+
+const { doc, taal, alternatieven } = Astro.props;
+---
+
+<ProjectDetail doc={doc} taal={taal} alternatieven={alternatieven} />

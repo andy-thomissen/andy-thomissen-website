@@ -8,6 +8,8 @@ export const PAGINAS = [
   '/styleguide/',
   '/diensten/',
   '/en/services/',
+  '/projecten/',
+  '/en/projects/',
 ];
 
 /** Foutpagina's (status 404): krijgen dezelfde toegankelijkheids- en breedtetests. */

@@ -20,6 +20,35 @@ const nl = {
     ctaTekst: 'Beschrijf wat u zoekt; Andy denkt graag met u mee.',
     alleDiensten: 'Alle diensten',
   },
+  projecten: {
+    titel: 'Projecten',
+    beschrijving:
+      'Projecten van Atelier Thomissen: meubels en interieurs op maat, met foto’s en het verhaal erachter.',
+    kicker: 'Uit de werkplaats',
+    intro: 'Een greep uit het werk van Andy, met foto’s en het verhaal erachter.',
+    filterLabel: 'Toon projecten per dienst',
+    alle: 'Alle projecten',
+    gefilterdTitel: (dienst: string) => `Projecten: ${dienst}`,
+    gefilterdBeschrijving: (dienst: string) =>
+      `Projecten van Atelier Thomissen in de categorie ${dienst.toLowerCase()}.`,
+    geen: 'Er zijn nog geen projecten in deze categorie.',
+  },
+  project: {
+    inHetKort: 'In het kort',
+    fotos: 'Foto’s',
+    verhaal: 'Het verhaal',
+    gegevens: 'Gegevens',
+    materialen: 'Materialen',
+    afmetingen: 'Afmetingen',
+    plaats: 'Plaats',
+    opgeleverd: 'Opgeleverd',
+    diensten: 'Dienst',
+    video: 'Video',
+    gerelateerd: 'Andere projecten',
+    ctaTitel: 'Zoiets ook laten maken?',
+    ctaTekst: 'Vertel wat u voor ogen hebt; Andy denkt graag met u mee.',
+    alleProjecten: 'Alle projecten',
+  },
 };
 
 export type PaginaTeksten = typeof nl;
@@ -42,6 +71,35 @@ const en: PaginaTeksten = {
     ctaTitel: 'Want something along these lines?',
     ctaTekst: 'Describe what you are looking for; Andy is happy to think along with you.',
     alleDiensten: 'All services',
+  },
+  projecten: {
+    titel: 'Projects',
+    beschrijving:
+      'Projects by Atelier Thomissen: bespoke furniture and interiors, with photos and the story behind them.',
+    kicker: 'From the workshop',
+    intro: 'A selection of Andy’s work, with photos and the story behind it.',
+    filterLabel: 'Show projects by service',
+    alle: 'All projects',
+    gefilterdTitel: (dienst: string) => `Projects: ${dienst}`,
+    gefilterdBeschrijving: (dienst: string) =>
+      `Projects by Atelier Thomissen in the category ${dienst.toLowerCase()}.`,
+    geen: 'There are no projects in this category yet.',
+  },
+  project: {
+    inHetKort: 'In short',
+    fotos: 'Photos',
+    verhaal: 'The story',
+    gegevens: 'Details',
+    materialen: 'Materials',
+    afmetingen: 'Dimensions',
+    plaats: 'Location',
+    opgeleverd: 'Completed',
+    diensten: 'Service',
+    video: 'Video',
+    gerelateerd: 'Other projects',
+    ctaTitel: 'Want something like this?',
+    ctaTekst: 'Tell Andy what you have in mind; he is happy to think along with you.',
+    alleProjecten: 'All projects',
   },
 };
 
