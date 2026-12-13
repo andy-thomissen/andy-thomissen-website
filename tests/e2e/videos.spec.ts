@@ -21,10 +21,14 @@ for (const pad of ['/videos/', '/en/videos/']) {
   });
 }
 
-test('abonneerknop alleen als het kanaal bekend is (geen dode link)', async ({ page }) => {
-  await page.goto('/videos/');
-  const knop = page.locator('#cta-titel');
-  if (await knop.count()) {
-    await expect(page.locator('section.cta a.knop')).toHaveAttribute('href', /youtube\.com/);
-  }
-});
+for (const pad of ['/videos/', '/en/videos/']) {
+  test(`abonneerknop ${pad}: alleen met een echt kanaal, anders geen CTA`, async ({ page }) => {
+    await page.goto(pad);
+    const cta = page.locator('section.cta a.knop');
+    if ((await cta.count()) > 0) {
+      await expect(cta).toHaveAttribute('href', /^https:\/\/(www\.|m\.)?youtube\.com\//);
+    } else {
+      await expect(page.locator('#cta-titel')).toHaveCount(0);
+    }
+  });
+}

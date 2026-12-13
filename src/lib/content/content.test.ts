@@ -231,7 +231,7 @@ describe('gerelateerde projecten per taal', () => {
   });
 });
 
-import { videoItems } from './weergave';
+import { kanaalLink, videoItems } from './weergave';
 
 describe('video’s', () => {
   const video = {
@@ -259,5 +259,44 @@ describe('video’s', () => {
     const [v] = videoItems([{ ...video, project: null }], [], 'nl');
     expect(v!.projectHref).toBeUndefined();
     expect(v!.poster).toBeNull();
+  });
+});
+
+describe('video’s: randgevallen', () => {
+  const basis = {
+    _id: 'v2',
+    titel: { _type: 'tekstNlEn' as const, nl: 'Video', en: 'Video' },
+    youtube: 'dQw4w9WgXcQ',
+    beschrijving: null,
+    duurSeconden: null,
+    uploaddatum: '2026-10-02',
+    project: null,
+  };
+  it('ongeldige YouTube-link: geen kaart', () => {
+    expect(videoItems([{ ...basis, youtube: 'geen-video' }], [], 'nl')).toEqual([]);
+  });
+  it('project dat niet (meer) bestaat: geen link en geen poster', () => {
+    const link = { ...VOORBEELD.projecten[0]!, _id: 'weg', fotos: [{ alt: null }] };
+    const [v] = videoItems([{ ...basis, project: link }], VOORBEELD.projecten, 'nl');
+    expect(v!.projectHref).toBeUndefined();
+    expect(v!.poster).toBeNull();
+  });
+  it('project alleen in het Nederlands: in het Engels geen link en geen projecttitel', () => {
+    const nl = {
+      ...VOORBEELD.projecten[0]!,
+      titel: { _type: 'tekstNlEn' as const, nl: 'Alleen NL' },
+    };
+    const [v] = videoItems([{ ...basis, project: { ...nl, fotos: [{ alt: null }] } }], [nl], 'en');
+    expect(v!.projectHref).toBeUndefined();
+    expect(v!.projectTitel).toBeUndefined();
+  });
+});
+
+describe('kanaalLink', () => {
+  it('alleen YouTube-adressen', () => {
+    expect(kanaalLink('https://www.youtube.com/@kanaal')).toBe('https://www.youtube.com/@kanaal');
+    expect(kanaalLink('https://example.com/kanaal')).toBeUndefined();
+    expect(kanaalLink('geen url')).toBeUndefined();
+    expect(kanaalLink(null)).toBeUndefined();
   });
 });
