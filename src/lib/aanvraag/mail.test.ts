@@ -128,3 +128,24 @@ describe('Snelheidsbegrenzer', () => {
     expect(b.toegestaan(undefined, 2)).toBe(true);
   });
 });
+
+describe('bijlagenamen', () => {
+  it('alleen de bestandsnaam, zonder pad of regeleinden', async () => {
+    let body: { attachments: { filename: string }[] } | undefined;
+    const naam = ['C:', 'map', '..', 'sch\nets.jpg'].join(String.fromCharCode(92));
+    const met = {
+      ...aanvraag,
+      bijlagen: [new File([new Uint8Array(1)], naam, { type: 'image/jpeg' })],
+    };
+    await verstuurViaResend(
+      met,
+      { apiSleutel: 'x', ontvanger: 'a@example.com' },
+      { geverifieerd: true },
+      async (_u, init) => {
+        body = JSON.parse(String(init.body));
+        return new Response('{}');
+      },
+    );
+    expect(body!.attachments[0]!.filename).toBe('sch ets.jpg');
+  });
+});

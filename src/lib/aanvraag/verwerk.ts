@@ -1,6 +1,7 @@
 // Verwerking van een geldige aanvraag. Zonder mailconfiguratie (secrets in Cloudflare)
 // is het formulier "niet actief": dan wordt eerlijk gemeld dat er niets verstuurd is.
 import type { Aanvraag } from './validatie';
+import { verstuurViaResend, type Fetcher } from './mail';
 
 export interface MailConfig {
   apiSleutel: string;
@@ -19,10 +20,12 @@ export function mailConfig(env: Record<string, unknown> | undefined): MailConfig
 }
 
 export async function verwerkAanvraag(
-  _aanvraag: Aanvraag,
+  aanvraag: Aanvraag,
   config: MailConfig | undefined,
+  opties: { geverifieerd: boolean },
+  fetcher: Fetcher = fetch,
 ): Promise<Verwerking> {
   if (!config) return { verzonden: false, reden: 'niet-actief' };
-  // Het versturen zelf volgt in #31.
-  return { verzonden: false, reden: 'niet-actief' };
+  const ok = await verstuurViaResend(aanvraag, config, opties, fetcher);
+  return ok ? { verzonden: true } : { verzonden: false, reden: 'fout' };
 }

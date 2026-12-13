@@ -15,6 +15,8 @@ const nl = {
   nietVerzonden:
     'Uw aanvraag kon niet verzonden worden. Probeer het later opnieuw; uw tekst staat nog in het formulier, maar kies eventuele bijlagen opnieuw.',
   teGroot: 'De bijlagen zijn samen te groot (hooguit 15 MB). Kies kleinere of minder bestanden.',
+  teVeel:
+    'Er zijn net te veel aanvragen verstuurd vanaf dit adres. Probeer het over een tiental minuten opnieuw.',
   bijlagenOpnieuw: 'Had u bijlagen gekozen? Kies ze opnieuw: de browser kan ze niet bewaren.',
   honeypot: 'Laat dit veld leeg',
   foutTitel: 'Controleer deze velden',
@@ -96,6 +98,8 @@ const en: AanvraagTeksten = {
   nietVerzonden:
     'Your request could not be sent. Please try again later; your text is still in the form, but please choose any attachments again.',
   teGroot: 'The attachments are too large in total (at most 15 MB). Choose smaller or fewer files.',
+  teVeel:
+    'Too many requests were just sent from this address. Please try again in about ten minutes.',
   bijlagenOpnieuw:
     'Had you chosen attachments? Please choose them again: the browser cannot keep them.',
   honeypot: 'Leave this field empty',

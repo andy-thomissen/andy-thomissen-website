@@ -3,7 +3,7 @@ import { behandelAanvraag } from './behandel';
 
 const NU = 1_800_000_000_000;
 
-function post(extra: Record<string, string> = {}) {
+function post(extra: Record<string, string> = {}, headers: Record<string, string> = {}) {
   const fd = new FormData();
   const velden = {
     soort: 'meubel',
@@ -17,7 +17,7 @@ function post(extra: Record<string, string> = {}) {
     ...extra,
   };
   for (const [k, v] of Object.entries(velden)) fd.set(k, v);
-  return new Request('https://voorbeeld.test/aanvraag/', { method: 'POST', body: fd });
+  return new Request('https://voorbeeld.test/aanvraag/', { method: 'POST', body: fd, headers });
 }
 
 describe('behandelAanvraag', () => {
@@ -65,5 +65,73 @@ describe('behandelAanvraag', () => {
       NU,
     );
     expect(r.status).toBe(400);
+  });
+});
+
+import { Snelheidsbegrenzer } from './begrenzer';
+
+describe('behandelAanvraag met mailconfiguratie (#31)', () => {
+  const env = {
+    RESEND_API_KEY: 'sleutel',
+    AANVRAAG_ONTVANGER: 'andy@example.com',
+    TURNSTILE_SECRET: 'geheim',
+  };
+  const verzonden: { url: string; body: unknown }[] = [];
+  const fetcher = async (url: string, init: RequestInit) => {
+    if (url.includes('turnstile')) {
+      const fd = init.body as FormData;
+      return new Response(JSON.stringify({ success: fd.get('response') === 'goed' }));
+    }
+    verzonden.push({ url, body: JSON.parse(String(init.body)) });
+    return new Response('{"id":"1"}');
+  };
+  const deps = () => ({ fetcher, begrenzer: new Snelheidsbegrenzer(5, 600_000) });
+
+  it('geldig en verstuurd: doorsturen naar de bedankpagina', async () => {
+    verzonden.length = 0;
+    const r = await behandelAanvraag(
+      post({ 'cf-turnstile-response': 'goed' }),
+      'nl',
+      env,
+      NU,
+      deps(),
+    );
+    expect(r).toMatchObject({ status: 303, redirect: '/aanvraag/bedankt/', actief: true });
+    expect(verzonden).toHaveLength(1);
+    expect((verzonden[0]!.body as { subject: string }).subject).not.toContain('niet geverifieerd');
+  });
+  it('zonder Turnstile-token: toch versturen, gemarkeerd als niet geverifieerd', async () => {
+    verzonden.length = 0;
+    const r = await behandelAanvraag(post(), 'nl', env, NU, deps());
+    expect(r.status).toBe(303);
+    expect((verzonden[0]!.body as { subject: string }).subject).toContain('[niet geverifieerd]');
+  });
+  it('verdacht (te oude starttijd): versturen, gemarkeerd als niet geverifieerd', async () => {
+    verzonden.length = 0;
+    const r = await behandelAanvraag(
+      post({ t: String(NU - 3 * 86_400_000), 'cf-turnstile-response': 'goed' }),
+      'nl',
+      env,
+      NU,
+      deps(),
+    );
+    expect(r.status).toBe(303);
+    expect((verzonden[0]!.body as { subject: string }).subject).toContain('[niet geverifieerd]');
+  });
+  it('provider faalt: 422, niet doen alsof het gelukt is', async () => {
+    const r = await behandelAanvraag(post(), 'nl', env, NU, {
+      fetcher: async () => new Response('fout', { status: 500 }),
+      begrenzer: new Snelheidsbegrenzer(5, 600_000),
+    });
+    expect(r).toMatchObject({ status: 422, nietVerzonden: true });
+  });
+  it('te veel aanvragen van hetzelfde adres: 429', async () => {
+    const begrenzer = new Snelheidsbegrenzer(1, 600_000);
+    const metIp = () => post({}, { 'cf-connecting-ip': '1.2.3.4' });
+    expect((await behandelAanvraag(metIp(), 'nl', env, NU, { fetcher, begrenzer })).status).toBe(
+      303,
+    );
+    const tweede = await behandelAanvraag(metIp(), 'nl', env, NU, { fetcher, begrenzer });
+    expect(tweede).toMatchObject({ status: 429, teVeel: true });
   });
 });

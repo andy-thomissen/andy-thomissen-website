@@ -55,7 +55,8 @@ export async function verstuurViaResend(
   const { onderwerp, tekst } = mailVoorAndy(aanvraag, opties);
   const attachments = await Promise.all(
     aanvraag.bijlagen.map(async (b) => ({
-      filename: regel(b.name),
+      // Alleen de bestandsnaam, zonder pad of regeleinden.
+      filename: regel(b.name.split(/[\\/]/).pop() ?? 'bijlage'),
       content: base64(new Uint8Array(await b.arrayBuffer())),
     })),
   );
