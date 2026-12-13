@@ -27,6 +27,9 @@ describe('kaart', () => {
   });
   it('onvolledige locatie telt als geen locatie', () => {
     expect(kaartEmbed({ _type: 'geopoint', lat: 50.9 })).toBeUndefined();
+    expect(kaartEmbed({ _type: 'geopoint', lng: 5.6 })).toBeUndefined();
+    expect(kaartEmbed({ _type: 'geopoint', lat: Number.NaN, lng: 5.6 })).toBeUndefined();
+    expect(kaartEmbed({ _type: 'geopoint', lat: 120, lng: 5.6 })).toBeUndefined();
   });
 });
 
@@ -35,5 +38,13 @@ describe('telefoonLink', () => {
     expect(telefoonLink('0470 12 34 56')).toBe('tel:+32470123456');
     expect(telefoonLink('+32 470 12 34 56')).toBe('tel:+32470123456');
     expect(telefoonLink('0032 470 12 34 56')).toBe('tel:+32470123456');
+  });
+  it('Belgische schrijfwijze met (0) na de landcode', () => {
+    expect(telefoonLink('+32 (0)470 12 34 56')).toBe('tel:+32470123456');
+  });
+  it('te kort of ongeldig: geen link', () => {
+    expect(telefoonLink('0')).toBeUndefined();
+    expect(telefoonLink('')).toBeUndefined();
+    expect(telefoonLink('+32 470 +12')).toBeUndefined();
   });
 });

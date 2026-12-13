@@ -1,0 +1,81 @@
+---
+// Kaart die pas na een klik laadt (OpenStreetMap). Zonder JavaScript blijft de knop
+// verborgen (hij zou niets doen); de link naar de kaart eronder werkt altijd.
+interface Props {
+  /** OpenStreetMap-embed-URL (zie lib/content/contact.ts). */
+  embed: string;
+  titel: string;
+  laden: string;
+  privacy: string;
+}
+const { embed, titel, laden, privacy } = Astro.props;
+---
+
+<div class="kaart" data-kaart data-src={embed} data-titel={titel} hidden>
+  <button type="button" class="kaartknop">
+    {laden}
+  </button>
+  <p class="kaartprivacy">{privacy}</p>
+</div>
+
+<script>
+  const TOEGESTAAN = 'https://www.openstreetmap.org/export/embed.html?';
+  for (const kaart of document.querySelectorAll<HTMLElement>('[data-kaart]')) {
+    kaart.hidden = false;
+    kaart.querySelector('button')?.addEventListener('click', () => {
+      const src = kaart.dataset.src ?? '';
+      if (!src.startsWith(TOEGESTAAN)) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = kaart.dataset.titel ?? '';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
+      kaart.replaceChildren(iframe);
+      iframe.focus();
+    });
+  }
+</script>
+
+<style>
+  @layer componenten {
+    .kaart {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: var(--ruimte-xs);
+      aspect-ratio: 4 / 3;
+      padding: var(--ruimte-m);
+      border-radius: var(--radius-l);
+      background: var(--kleur-vlak-subtiel);
+      text-align: center;
+      overflow: hidden;
+    }
+    .kaart[hidden] {
+      display: none;
+    }
+    .kaart:has(iframe) {
+      padding: 0;
+      place-content: stretch;
+    }
+    .kaart :global(iframe) {
+      inline-size: 100%;
+      block-size: 100%;
+      border: 0;
+    }
+    .kaartknop {
+      min-block-size: var(--doel-min);
+      padding: var(--ruimte-2xs) var(--ruimte-m);
+      border: var(--rand-dun) solid var(--kleur-rand-sterk);
+      border-radius: var(--radius-rond);
+      background: var(--kleur-vlak);
+      color: var(--kleur-tekst);
+      font-weight: var(--gewicht-medium);
+      cursor: pointer;
+    }
+    .kaartprivacy {
+      font-size: var(--tekst-s);
+      color: var(--kleur-tekst-zacht);
+    }
+  }
+</style>

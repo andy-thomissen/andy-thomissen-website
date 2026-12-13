@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/28
 - Epic: paginas
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, sectie 5.4
-- Status: in uitvoering
+- Status: wacht op telefoon, e-mail en KBO van Andy
 
 ## User story
 
@@ -33,4 +33,5 @@ Als bezoeker wil ik snel antwoord op mijn vragen en weten hoe ik Andy bereik, zo
 
 - **Kaart: klik-om-te-laden met OpenStreetMap,** alleen als de locatie in Sanity is ingevuld. We verzinnen geen coördinaten. Zonder locatie staat er alleen een link "Bekijk het adres op OpenStreetMap" (zoeken op adres). Vooraf gaat er geen enkel verzoek naar een kaartdienst (getest).
 - **Ontbrekende gegevens worden weggelaten.** Bij telefoon en e-mail staat dan een eerlijke melding: "volgen binnenkort, gebruik voorlopig het aanvraagformulier". Het issue blijft open tot telefoon, e-mail en KBO zijn ingevuld.
-- **Telefoonlinks** in internationaal formaat (`tel:+32…`), zodat ze ook werken voor bellers uit Nederland.
+- **Telefoonlinks** in internationaal formaat (`tel:+32…`), zodat ze ook werken voor bellers uit Nederland. "+32 (0)…" wordt correct omgezet. Een ongeldig nummer wordt als gewone tekst getoond, zonder link.
+- **De kaart is een eigen component** (`KaartFacade.astro`), met een demo op de styleguide. Zo is het klikpad getest: vooraf geen verzoek, na de klik een iframe met sandbox. Zonder JavaScript blijft de knop verborgen.
