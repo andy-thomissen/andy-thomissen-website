@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { kaartEmbed, kaartLink, telefoonLink } from './contact';
 
 const adres = {
-  straat: 'Kiezelweg 116',
+  straat: 'Kiezelweg 216',
   postcode: '3620',
   deelgemeente: 'Veldwezelt',
   gemeente: 'Lanaken',
@@ -13,7 +13,7 @@ describe('kaart', () => {
   it('zonder locatie geen embed, wel een zoeklink op het adres', () => {
     expect(kaartEmbed(null)).toBeUndefined();
     expect(kaartLink(adres, null)).toBe(
-      'https://www.openstreetmap.org/search?query=Kiezelweg%20116%2C%203620%20Lanaken%2C%20Belgi%C3%AB',
+      'https://www.openstreetmap.org/search?query=Kiezelweg%20216%2C%203620%20Lanaken%2C%20Belgi%C3%AB',
     );
   });
   it('met locatie een embed rond het punt, met marker', () => {

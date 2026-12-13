@@ -12,7 +12,7 @@ Als bezoeker wil ik snel antwoord op mijn vragen en weten hoe ik Andy bereik, zo
 ## Acceptatiecriteria
 
 - [x] FAQ-pagina uit het CMS
-- [ ] Contact met adres (Kiezelweg 116, 3620 Veldwezelt), telefoon, e-mail, werkgebied, KBO-nummer (adres en werkgebied staan er; telefoon, e-mail en KBO verschijnen zodra Andy ze invult)
+- [ ] Contact met adres (Kiezelweg 216, 3620 Veldwezelt), telefoon, e-mail, werkgebied, KBO-nummer (adres en werkgebied staan er; telefoon, e-mail en KBO verschijnen zodra Andy ze invult)
 - [x] Kaart als statische afbeelding of klik-om-te-laden (geen tracking vooraf)
 
 ## Scope

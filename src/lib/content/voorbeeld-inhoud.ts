@@ -317,7 +317,7 @@ const INSTELLINGEN: Instellingen = {
   bedrijfsnaam: 'Atelier Thomissen',
   ondertitel: null,
   adres: {
-    straat: 'Kiezelweg 116',
+    straat: 'Kiezelweg 216',
     postcode: '3620',
     deelgemeente: 'Veldwezelt',
     gemeente: 'Lanaken',
