@@ -18,6 +18,7 @@ import {
 } from '../../lib/content/weergave';
 import { rijkeTekstHtml } from '../../lib/content/rijke-tekst';
 import { inTaal } from '../../lib/sanity/taal';
+import { projectSchema, videoSchema } from '../../lib/seo/structured';
 import { PAGINAS } from '../../lib/i18n/paginas';
 import { t } from '../../lib/i18n/teksten';
 import { HTML_LANG, type Taal } from '../../lib/i18n/talen';
@@ -69,6 +70,17 @@ const heeftGegevens = materialen.length > 0 || doc.afmetingen || doc.plaats || d
   titel={seoTitel}
   beschrijving={seoBeschrijving}
   alternatieven={alternatieven}
+  jsonld={[
+    projectSchema(
+      doc,
+      taal,
+      alternatieven[taal]!,
+      galerij.map((g) => g.bronnen.src),
+    ),
+    doc.video && !isVoorbeeld(doc)
+      ? videoSchema({ ...doc.video, beschrijving: null, duurSeconden: null, project: null }, taal)
+      : undefined,
+  ]}
   kruimels={[
     { naam: teksten.start, pad: pagina('home', taal) },
     { naam: overzicht.titel, pad: pagina('projecten', taal) },

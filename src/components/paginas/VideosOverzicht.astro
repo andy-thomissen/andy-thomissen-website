@@ -8,6 +8,7 @@ import Pijllink from '../ui/Pijllink.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
 import { kanaalLink, videoItems } from '../../lib/content/weergave';
+import { videoSchema } from '../../lib/seo/structured';
 import { VIDEOS } from '../../lib/i18n/videos';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
@@ -28,6 +29,7 @@ const kanaal = kanaalLink(data.instellingen.youtubeKanaal);
   titel={v.titel}
   beschrijving={v.beschrijving}
   alternatieven={alternatievenVan('videos')}
+  jsonld={data.videos.map((v) => videoSchema(v, taal))}
   kruimels={[
     { naam: teksten.start, pad: pagina('home', taal) },
     { naam: v.titel, pad: pagina('videos', taal) },
