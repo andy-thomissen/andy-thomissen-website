@@ -24,4 +24,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #18   | Componentenbibliotheek                | afgerond         | [18-componentenbibliotheek.md](18-componentenbibliotheek.md)                     |
 | #19   | Vloeiende scroll en scrollbar         | afgerond         | [19-vloeiende-scroll-en-scrollbar.md](19-vloeiende-scroll-en-scrollbar.md)       |
 | #20   | Zwevende iconen                       | afgerond         | [20-zwevende-iconen.md](20-zwevende-iconen.md)                                   |
-| #21   | Pagina-overgangen en scroll-animaties | in uitvoering    | [21-overgangen-en-scroll-animaties.md](21-overgangen-en-scroll-animaties.md)     |
+| #21   | Pagina-overgangen en scroll-animaties | afgerond         | [21-overgangen-en-scroll-animaties.md](21-overgangen-en-scroll-animaties.md)     |
