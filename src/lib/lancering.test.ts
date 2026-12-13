@@ -23,6 +23,18 @@ describe('lanceringspoort (#42)', () => {
       lanceringsBlokkades({ ...klaar, teksten: ['Na [termijn nog te bepalen].'] }).join(),
     ).toMatch(/termijn nog te bepalen/);
   });
+  it('geen definitief adres: localhost, pages.dev of zonder https', () => {
+    for (const siteUrl of [
+      'http://localhost:4321',
+      'https://x.pages.dev',
+      'http://atelierthomissen.be',
+    ]) {
+      expect(lanceringsBlokkades({ ...klaar, siteUrl })).not.toEqual([]);
+    }
+  });
+  it('een conceptmelding van alleen spaties telt niet', () => {
+    expect(lanceringsBlokkades({ ...klaar, concept: '   ' })).toEqual([]);
+  });
   it('conceptmelding op de privacyverklaring', () => {
     expect(lanceringsBlokkades({ ...klaar, concept: 'Concept van ...' }).join()).toMatch(
       /concept/i,

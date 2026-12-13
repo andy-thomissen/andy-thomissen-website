@@ -12,11 +12,15 @@ export interface LanceringsInvoer {
 
 export function lanceringsBlokkades({ siteUrl, teksten, concept }: LanceringsInvoer): string[] {
   const blokkades: string[] = [];
-  if (new URL(siteUrl).hostname.endsWith('workers.dev')) {
+  const { protocol, hostname } = new URL(siteUrl);
+  const tijdelijk = /(^|\.)(workers\.dev|pages\.dev)$|^localhost$|^127\./.test(hostname);
+  if (protocol !== 'https:' || tijdelijk) {
     blokkades.push(
-      `SITE_URL is nog het tijdelijke adres (${siteUrl}); zie docs/handleidingen/domein.md`,
+      `SITE_URL is geen definitief https-adres (${siteUrl}); zie docs/handleidingen/domein.md`,
     );
   }
+  // Alles tussen vierkante haken telt als placeholder. Een echte tekst met [sic] of [...]
+  // zou ook blokkeren; schrijf die dan anders.
   for (const t of teksten) {
     for (const placeholder of t.match(/\[[^\]]*\]/g) ?? []) {
       blokkades.push(`placeholder in een tekst: ${placeholder}`);

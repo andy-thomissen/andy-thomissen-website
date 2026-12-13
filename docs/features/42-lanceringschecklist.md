@@ -26,16 +26,17 @@ Deze criteria worden afgevinkt op de dag van de lancering. Deze story legt de ch
 
 - `docs/lancering.md`: de checklist, in volgorde. Per punt staat erbij wie het doet en wat de code zelf bewaakt.
 - **Lanceringspoort** (`src/lib/lancering.ts`, getest): zodra `VOOR_LANCERING` op `false` staat, faalt een test zolang een van deze blokkades er nog is:
-  - `SITE_URL` is nog het workers.dev-adres;
+  - `SITE_URL` is geen definitief https-adres (workers.dev, pages.dev, localhost);
   - de juridische teksten bevatten een placeholder tussen haken;
   - de privacyverklaring is nog als concept gemarkeerd.
 
-  Met de hand gecontroleerd door de vlag tijdelijk om te zetten: de test noemt precies de vier huidige blokkades. Samen met de bestaande controle op voorbeeldinhoud (de build faalt) kan de site niet half af live gaan.
+  Met de hand gecontroleerd door de vlag tijdelijk om te zetten: de test noemt precies de vier huidige blokkades. Samen met de bestaande controle op voorbeeldinhoud (de build faalt) vangt dat de belangrijkste onaffe punten. De bedrijfsgegevens in Sanity (KBO, telefoon, e-mail, werkgebied) bewaakt de poort niet: die staan als handwerk op de checklist.
 
 - **Het formulier in de sitemap:** on-demand pagina's hebben geen HTML-bestand en vielen erbuiten. Na de lancering voegt de build `/aanvraag/` en `/en/request/` toe, met hreflang (`onDemandUrls`, getest).
 - De conceptmelding op de privacypagina verdwijnt als de tekst leeg is.
 
 ## Keuzes
 
+- **Geen `x-default` in de sitemap** voor het formulier, net als bij alle andere pagina's in de sitemap; op de pagina zelf staat hij wel.
 - **Poort als test, niet als buildfout:** de site kan zo nog altijd gebouwd en bekeken worden, maar CI (en dus de merge naar main) blokkeert.
 - **Een end-to-end test van het formulier met echte mail** blijft handwerk: daarvoor zijn de echte Resend- en Turnstile-instellingen nodig. Dat staat op de checklist.

@@ -61,3 +61,18 @@ export function onDemandUrls(site: string): Record<Taal, SitemapUrl[]> {
     en: [{ loc: url('en'), alternatieven }],
   };
 }
+
+/** Na de lancering de on-demand pagina's toevoegen aan de sitemaps, zonder dubbels. */
+export function voegOnDemandToe(
+  perTaal: Record<Taal, SitemapUrl[]>,
+  site: string,
+  voorLancering: boolean,
+): Record<Taal, SitemapUrl[]> {
+  if (voorLancering) return perTaal;
+  const extra = onDemandUrls(site);
+  const voeg = (taal: Taal) => {
+    const bekend = new Set(perTaal[taal].map((u) => u.loc));
+    return [...perTaal[taal], ...extra[taal].filter((u) => !bekend.has(u.loc))];
+  };
+  return { nl: voeg('nl'), en: voeg('en') };
+}
