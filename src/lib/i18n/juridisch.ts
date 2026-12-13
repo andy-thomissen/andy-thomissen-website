@@ -1,11 +1,14 @@
 // Privacyverklaring en colofon (#35). CONCEPT: Andy is eindverantwoordelijk; juridisch
-// laten nalezen is aangeraden. Alleen verwerkingen die de site echt doet.
+// laten nalezen is aangeraden. Alleen verwerkingen die de site echt doet: komt er iets
+// bij (zoals statistieken in #36), dan moet deze tekst mee.
+// `{adres}` in een alinea wordt vervangen door het adres uit de bedrijfsgegevens.
 import type { Taal } from './talen';
 
 export interface Sectie {
   kop: string;
   alineas: string[];
   lijst?: string[];
+  link?: { tekst: string; href: string };
 }
 
 interface Juridisch {
@@ -22,44 +25,55 @@ const nl: Juridisch = {
       {
         kop: 'Wie is verantwoordelijk?',
         alineas: [
-          'Atelier Thomissen (Andy Thomissen) is verantwoordelijk voor de verwerking van uw persoonsgegevens via deze website. De contactgegevens staan op de contactpagina en in het colofon.',
+          'Atelier Thomissen (Andy Thomissen), {adres}, is verantwoordelijk voor de verwerking van uw persoonsgegevens via deze website. In deze verklaring betekent "wij" Atelier Thomissen. Onze contactgegevens staan op de contactpagina en in het colofon.',
         ],
       },
       {
-        kop: 'Welke gegevens en waarom?',
+        kop: 'Welke gegevens, waarom en op welke grond?',
         alineas: [
-          'Als u het aanvraagformulier gebruikt, verwerken we de gegevens die u invult: uw naam, e-mailadres, eventueel uw telefoonnummer, uw plaats en land, de omschrijving van uw opdracht en de foto’s of schetsen die u meestuurt. We gebruiken ze uitsluitend om uw aanvraag te beantwoorden en, als u dat wenst, een offerte te maken.',
-          'De rechtsgrond is uw toestemming en de stappen die u vóór een eventuele overeenkomst zelf vraagt.',
+          'Als u het aanvraagformulier gebruikt, verwerken wij wat u invult: uw naam, e-mailadres, eventueel uw telefoonnummer, uw plaats en land, de soort opdracht, de omschrijving, eventuele afmetingen, uw budget en gewenste termijn, en de foto’s of schetsen die u meestuurt. Wij gebruiken die gegevens alleen om uw aanvraag te beantwoorden en, als u dat wenst, een offerte te maken. De grond daarvoor is dat u ons zelf vraagt om stappen te zetten vóór een eventuele overeenkomst (artikel 6, lid 1, b AVG).',
+          'Om het formulier tegen spam te beschermen, verwerken wij bij het versturen ook technische gegevens, zoals uw IP-adres. Dat gebeurt op grond van ons gerechtvaardigd belang om misbruik te voorkomen (artikel 6, lid 1, f AVG). Het IP-adres wordt alleen kort in het geheugen gehouden en niet opgeslagen.',
+          'Het invullen van het formulier is vrijwillig. Zonder naam, e-mailadres en omschrijving kunnen wij uw aanvraag niet beantwoorden. Wij nemen geen beslissingen op basis van geautomatiseerde verwerking of profilering.',
         ],
       },
       {
-        kop: 'Hoe lang bewaren we ze?',
+        kop: 'Hoe lang bewaren wij ze?',
         alineas: [
-          'De website zelf bewaart uw aanvraag niet: ze wordt rechtstreeks per e-mail naar Andy gestuurd. Andy bewaart die e-mail zolang dat nodig is om uw aanvraag en een eventuele opdracht af te handelen, en daarna alleen zolang de wet dat vraagt (bijvoorbeeld voor de boekhouding).',
+          'De website zelf slaat uw aanvraag niet op: die wordt rechtstreeks per e-mail naar ons gestuurd. Wij bewaren die e-mail zolang dat nodig is om uw aanvraag en een eventuele opdracht af te handelen, en daarna alleen zolang de wet dat vraagt (bijvoorbeeld de boekhoudplicht). Aanvragen die niet tot een opdracht leiden, verwijderen wij uiterlijk na [termijn nog te bepalen].',
         ],
       },
       {
         kop: 'Wie verwerkt gegevens voor ons?',
-        alineas: ['Voor deze website werken we met de volgende dienstverleners:'],
+        alineas: ['Voor deze website werken wij met de volgende dienstverleners:'],
         lijst: [
-          'Cloudflare: hosting van de website, spambescherming van het formulier (Turnstile) en anonieme bezoekersstatistieken zonder cookies.',
-          'Resend: het versturen van uw aanvraag per e-mail naar Andy. Resend is gevestigd in de Verenigde Staten.',
-          'YouTube (Google): alleen als u zelf op een video klikt, laadt de speler van youtube-nocookie.com. Vóór die klik wordt er niets van YouTube geladen.',
-          'OpenStreetMap: alleen als u zelf op “kaart laden” klikt, laadt de kaart.',
+          'Cloudflare: hosting van de website. Op de pagina van het aanvraagformulier laadt de spambescherming Turnstile van Cloudflare; daarbij ontvangt Cloudflare technische gegevens zoals uw IP-adres.',
+          'Resend: het versturen van uw aanvraag per e-mail naar ons. Resend bewaart verzonden e-mails een beperkte tijd in zijn eigen logboek.',
+          'YouTube (Google): pas als u zelf op een video klikt, laadt de speler van youtube-nocookie.com en ontvangt Google gegevens zoals uw IP-adres. Vóór die klik wordt er niets van YouTube geladen.',
+          'OpenStreetMap: pas als u zelf op “kaart laden” klikt, laadt de kaart van de OpenStreetMap Foundation en ontvangt die uw IP-adres.',
         ],
       },
       {
-        kop: 'Cookies en statistieken',
+        kop: 'Gegevens buiten de Europese Unie',
         alineas: [
-          'Deze website plaatst geen cookies en gebruikt geen tracking. De bezoekersstatistieken van Cloudflare werken zonder cookies en zonder u als persoon te volgen. Daarom is er geen cookiemelding.',
+          'Cloudflare, Resend en Google zijn Amerikaanse bedrijven. Waar uw gegevens buiten de Europese Economische Ruimte worden verwerkt, gebeurt dat met de waarborgen die de AVG daarvoor voorziet, zoals het EU-VS Data Privacy Framework of de standaardcontractbepalingen van de Europese Commissie.',
+        ],
+      },
+      {
+        kop: 'Cookies',
+        alineas: [
+          'Deze website plaatst zelf geen cookies en gebruikt geen tracking of advertentienetwerken. Daarom is er geen cookiemelding.',
         ],
       },
       {
         kop: 'Uw rechten',
         alineas: [
-          'U kunt vragen welke gegevens we van u hebben, ze laten verbeteren of verwijderen, of de verwerking laten beperken. U kunt ook uw toestemming intrekken. Neem daarvoor contact op via de gegevens op de contactpagina.',
-          'Bent u het niet eens met hoe we met uw gegevens omgaan, dan kunt u een klacht indienen bij de Gegevensbeschermingsautoriteit (www.gegevensbeschermingsautoriteit.be).',
+          'U hebt het recht om uw gegevens in te zien, te laten verbeteren of te laten verwijderen, de verwerking te laten beperken, bezwaar te maken tegen de verwerking en uw gegevens over te laten dragen. Neem daarvoor contact op via de gegevens op de contactpagina. Wij antwoorden binnen een maand.',
+          'Bent u het niet eens met hoe wij met uw gegevens omgaan, dan kunt u een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel.',
         ],
+        link: {
+          tekst: 'Website van de Gegevensbeschermingsautoriteit',
+          href: 'https://www.gegevensbeschermingsautoriteit.be',
+        },
       },
     ],
   },
@@ -74,7 +88,7 @@ const nl: Juridisch = {
       {
         kop: 'Beelden en lettertypen',
         alineas: [
-          'Het logo, de iconen en de huisstijl zijn eigen ontwerpen van Atelier Thomissen. De foto’s zijn van eigen werk; beelden met het label “Voorbeeldbeeld” zijn tijdelijke voorbeelden.',
+          'Het logo, de iconen en de huisstijl zijn eigen ontwerpen van Atelier Thomissen. Beelden die als voorbeeld gemarkeerd zijn, zijn tijdelijke illustraties en tonen geen echt werk.',
           'De lettertypen zijn Fraunces en Inter, beide vrij te gebruiken onder de SIL Open Font License.',
         ],
       },
@@ -97,44 +111,55 @@ const en: Juridisch = {
       {
         kop: 'Who is responsible?',
         alineas: [
-          'Atelier Thomissen (Andy Thomissen) is responsible for processing your personal data through this website. The contact details are on the contact page and in the legal notice.',
+          'Atelier Thomissen (Andy Thomissen), {adres}, is responsible for processing your personal data through this website. In this statement, "we" means Atelier Thomissen. Our contact details are on the contact page and in the legal notice.',
         ],
       },
       {
-        kop: 'Which data and why?',
+        kop: 'Which data, why and on what basis?',
         alineas: [
-          'If you use the request form, we process the data you enter: your name, email address, optionally your phone number, your town and country, the description of your project and any photos or sketches you send. We use them only to respond to your request and, if you wish, to prepare a quote.',
-          'The legal basis is your consent and the steps you request yourself before a possible agreement.',
+          'If you use the request form, we process what you enter: your name, email address, optionally your phone number, your town and country, the type of project, the description, any dimensions, your budget and preferred timeframe, and any photos or sketches you send. We use this data only to respond to your request and, if you wish, to prepare a quote. The legal basis is that you ask us to take steps before a possible agreement (Article 6(1)(b) GDPR).',
+          'To protect the form against spam, we also process technical data when you send it, such as your IP address. We do this on the basis of our legitimate interest in preventing abuse (Article 6(1)(f) GDPR). The IP address is only held briefly in memory and is not stored.',
+          'Filling in the form is voluntary. Without a name, email address and description we cannot answer your request. We do not take decisions based on automated processing or profiling.',
         ],
       },
       {
         kop: 'How long do we keep it?',
         alineas: [
-          'The website itself does not store your request: it is sent directly to Andy by email. Andy keeps that email as long as needed to handle your request and any resulting commission, and after that only as long as required by law (for example for accounting).',
+          'The website itself does not store your request: it is sent directly to us by email. We keep that email as long as needed to handle your request and any resulting commission, and after that only as long as required by law (for example accounting obligations). Requests that do not lead to a commission are deleted after no more than [period to be decided].',
         ],
       },
       {
         kop: 'Who processes data for us?',
         alineas: ['For this website we work with the following service providers:'],
         lijst: [
-          'Cloudflare: hosting of the website, spam protection of the form (Turnstile) and anonymous visitor statistics without cookies.',
-          'Resend: sending your request to Andy by email. Resend is based in the United States.',
-          'YouTube (Google): only when you click a video yourself does the player load from youtube-nocookie.com. Nothing is loaded from YouTube before that click.',
-          'OpenStreetMap: the map only loads when you click “load map” yourself.',
+          'Cloudflare: hosting of the website. On the request form page, Cloudflare’s Turnstile spam protection loads; Cloudflare then receives technical data such as your IP address.',
+          'Resend: sending your request to us by email. Resend keeps sent emails in its own log for a limited time.',
+          'YouTube (Google): only when you click a video yourself does the player load from youtube-nocookie.com, and Google then receives data such as your IP address. Nothing is loaded from YouTube before that click.',
+          'OpenStreetMap: only when you click “load map” yourself does the map load from the OpenStreetMap Foundation, which then receives your IP address.',
         ],
       },
       {
-        kop: 'Cookies and statistics',
+        kop: 'Data outside the European Union',
         alineas: [
-          'This website sets no cookies and uses no tracking. Cloudflare’s visitor statistics work without cookies and without following you as a person. That is why there is no cookie notice.',
+          'Cloudflare, Resend and Google are American companies. Where your data is processed outside the European Economic Area, this is done with the safeguards provided by the GDPR, such as the EU-US Data Privacy Framework or the European Commission’s standard contractual clauses.',
+        ],
+      },
+      {
+        kop: 'Cookies',
+        alineas: [
+          'This website sets no cookies of its own and uses no tracking or advertising networks. That is why there is no cookie notice.',
         ],
       },
       {
         kop: 'Your rights',
         alineas: [
-          'You can ask which data we hold about you, have it corrected or deleted, or have its processing restricted. You can also withdraw your consent. Please get in touch using the details on the contact page.',
-          'If you disagree with how we handle your data, you can lodge a complaint with the Belgian Data Protection Authority (www.dataprotectionauthority.be).',
+          'You have the right to access your data, have it corrected or deleted, have its processing restricted, object to its processing and have it transferred. Please get in touch using the details on the contact page. We respond within one month.',
+          'If you disagree with how we handle your data, you can lodge a complaint with the Belgian Data Protection Authority, Rue de la Presse 35, 1000 Brussels.',
         ],
+        link: {
+          tekst: 'Website of the Data Protection Authority',
+          href: 'https://www.dataprotectionauthority.be',
+        },
       },
     ],
   },
@@ -149,7 +174,7 @@ const en: Juridisch = {
       {
         kop: 'Images and fonts',
         alineas: [
-          'The logo, icons and visual identity are Atelier Thomissen’s own designs. The photos show our own work; images labelled “Example image” are temporary examples.',
+          'The logo, icons and visual identity are Atelier Thomissen’s own designs. Images marked as examples are temporary illustrations and do not show real work.',
           'The fonts are Fraunces and Inter, both free to use under the SIL Open Font License.',
         ],
       },

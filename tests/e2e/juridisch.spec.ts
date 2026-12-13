@@ -1,32 +1,48 @@
 import { test, expect } from '@playwright/test';
 
-for (const [pad, titel] of [
-  ['/privacy/', 'Privacyverklaring'],
-  ['/en/privacy/', 'Privacy statement'],
+for (const [pad, titel, gba] of [
+  ['/privacy/', 'Privacyverklaring', 'https://www.gegevensbeschermingsautoriteit.be'],
+  ['/en/privacy/', 'Privacy statement', 'https://www.dataprotectionauthority.be'],
 ] as const) {
-  test(`${pad}: concept, verwerkers en rechten`, async ({ page }) => {
+  test(`${pad}: concept, verantwoordelijke met adres, klikbare GBA-link`, async ({ page }) => {
     await page.goto(pad);
     await expect(page.locator('h1')).toHaveText(titel);
-    await expect(page.locator('.concept')).toBeVisible();
-    for (const naam of ['Cloudflare', 'Resend', 'YouTube', 'OpenStreetMap']) {
-      await expect(page.locator('main')).toContainText(naam);
-    }
+    await expect(page.locator('.concept[role="note"]')).toBeVisible();
+    await expect(page.locator('main .proza p').first()).toContainText('3620');
+    await expect(page.locator('main')).not.toContainText('{adres}');
+    await expect(page.locator(`main a[href="${gba}"]`)).toHaveCount(1);
   });
 }
 
-for (const pad of ['/colofon/', '/en/legal/']) {
-  test(`${pad}: bedrijfsnaam en adres uit de bedrijfsgegevens`, async ({ page }) => {
+for (const [pad, label] of [
+  ['/colofon/', 'Adres'],
+  ['/en/legal/', 'Address'],
+] as const) {
+  test(`${pad}: bedrijfsgegevens als termen met waarden`, async ({ page }) => {
     await page.goto(pad);
-    await expect(page.locator('main dl')).toContainText('Atelier Thomissen');
-    await expect(page.locator('main dl')).toContainText('3620');
+    const dl = page.locator('main dl');
+    await expect(dl.locator('dt')).toHaveCount(await dl.locator('dd').count());
+    await expect(dl).toContainText('Atelier Thomissen');
+    await expect(dl.locator('dt', { hasText: label })).toHaveCount(1);
+    await expect(dl).toContainText('3620');
   });
 }
 
-test('privacy en colofon staan in de voet en de link bij het formulier werkt', async ({ page }) => {
+for (const [pad, privacy, colofon] of [
+  ['/', '/privacy/', '/colofon/'],
+  ['/en/', '/en/privacy/', '/en/legal/'],
+] as const) {
+  test(`voet op ${pad} linkt naar privacy en colofon`, async ({ page }) => {
+    await page.goto(pad);
+    await expect(page.locator(`.voetmenu a[href="${privacy}"]`)).toHaveCount(1);
+    await expect(page.locator(`.voetmenu a[href="${colofon}"]`)).toHaveCount(1);
+  });
+}
+
+test('de link bij het formulier opent de privacyverklaring', async ({ page }) => {
   await page.goto('/aanvraag/');
   const href = await page
     .getByRole('link', { name: 'Lees de privacyverklaring' })
     .getAttribute('href');
   expect((await page.goto(href!))?.status()).toBe(200);
-  await expect(page.locator('.voetmenu a[href="/colofon/"]')).toHaveCount(1);
 });
