@@ -69,10 +69,9 @@ const bronNaam: Record<string, string> = {
     bedrijf(
       data.instellingen,
       data.regios.flatMap((r) => r.gemeenten ?? []),
-      taal,
     ),
     website(taal),
-    persoon(taal),
+    persoon(),
   ]}
 >
   <section class="hero" aria-labelledby="hero-titel">

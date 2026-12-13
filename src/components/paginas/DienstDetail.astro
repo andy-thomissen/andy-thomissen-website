@@ -13,13 +13,13 @@ import { pagina } from '../../lib/content/routes';
 import {
   beeldVan,
   faqItems,
+  isVoorbeeld,
   projectKaarten,
   projectenVoorDienst,
 } from '../../lib/content/weergave';
 import { rijkeTekstHtml } from '../../lib/content/rijke-tekst';
 import { inTaal } from '../../lib/sanity/taal';
-import { dienstSchema, faqSchema } from '../../lib/seo/structured';
-import { isVoorbeeld } from '../../lib/content/weergave';
+import { dienstSchema, faqSchema, werkgebied } from '../../lib/seo/structured';
 import { PAGINAS } from '../../lib/i18n/paginas';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
@@ -52,7 +52,15 @@ const seoBeschrijving = inTaal(doc.seo?.beschrijving, taal) ?? kort ?? overzicht
   beschrijving={seoBeschrijving}
   alternatieven={alternatieven}
   jsonld={[
-    dienstSchema(doc, taal, alternatieven[taal]!),
+    dienstSchema(
+      doc,
+      taal,
+      alternatieven[taal]!,
+      werkgebied(
+        data.instellingen,
+        data.regios.flatMap((r) => r.gemeenten ?? []),
+      ),
+    ),
     faqSchema(
       faqItems(
         (doc.faq ?? []).filter((f) => !isVoorbeeld(f)),

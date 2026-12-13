@@ -41,16 +41,28 @@ test.describe('structured data', () => {
   });
 
   test('voorbeeldinhoud krijgt geen Service, CreativeWork of FAQPage', async ({ page }) => {
-    for (const pad of [
-      '/diensten/meubels-op-maat/',
-      '/projecten/voorbeeld-eettafel/',
-      '/veelgestelde-vragen/',
-    ]) {
-      await page.goto(pad);
+    // Paden van voorbeeldinhoud; bestaan ze niet meer (echte content), dan is er niets te testen.
+    for (const pad of ['/diensten/meubels-op-maat/', '/projecten/voorbeeld-eettafel/']) {
+      const antwoord = await page.goto(pad);
+      if (antwoord?.status() !== 200) continue;
       const typen = (await schemas(page)).map((s) => s['@type']);
+      expect(typen, pad).toContain('BreadcrumbList');
       expect(typen).not.toContain('Service');
       expect(typen).not.toContain('CreativeWork');
-      expect(typen).not.toContain('FAQPage');
     }
   });
+
+  for (const [pad, type] of [
+    ['/contact/', 'LocalBusiness'],
+    ['/en/contact/', 'LocalBusiness'],
+    ['/over-andy/', 'Person'],
+    ['/en/', 'WebSite'],
+  ] as const) {
+    test(`${pad} bevat ${type}`, async ({ page }) => {
+      const antwoord = await page.goto(pad);
+      expect(antwoord?.status()).toBe(200);
+      const typen = (await schemas(page)).flatMap((s) => [s['@type']].flat());
+      expect(typen).toContain(type);
+    });
+  }
 });

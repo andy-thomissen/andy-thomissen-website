@@ -38,4 +38,7 @@ Als Google of AI-assistent wil ik in gestructureerde vorm lezen wie Atelier Thom
 - **Voorbeeldinhoud krijgt geen Service, CreativeWork of FAQPage:** wat zoekmachines en AI-assistenten als feit lezen, moet echt zijn.
 - **areaServed:** de gemeente van het adres plus de gemeenten uit de regio's in Sanity, als `City`. Voor verzonden meubels noemt het ontwerp alleen "binnen- en buitenland", zonder landen. Ik verzin daarom geen landenlijst. Wil Andy specifieke landen noemen, dan kan dat als veld in de bedrijfsgegevens erbij komen.
 - **VideoObject** met `embedUrl` (youtube-nocookie) en `thumbnailUrl` van YouTube. Dat laatste is alleen een URL in de JSON-LD; de browser van de bezoeker laadt hem niet.
+- **Verwijzingen met type en naam** (`provider`, `creator`, `publisher`, `founder`): ook leesbaar op pagina's waar de volledige entiteit niet staat. Het bedrijf en de persoon hebben één vaste URL en functietitel, zodat hetzelfde `@id` geen tegenstrijdige waarden krijgt. Taalvarianten staan op `WebSite`.
+- **Service** krijgt hetzelfde `areaServed` als het bedrijf. Verzending staat in de beschrijving van de dienst; een landenlijst verzinnen we niet.
+- **FAQPage** levert in Google meestal geen rich result meer op, maar helpt wel voor GEO (AI-assistenten).
 - **Logo:** het vierkante beeldmerk (`/icon-512.png`). Afbeelding: de OG-afbeelding van de home.

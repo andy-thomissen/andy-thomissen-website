@@ -21,7 +21,7 @@ const instellingen = {
 };
 
 describe('bedrijf (HomeAndConstructionBusiness)', () => {
-  const b = bedrijf(instellingen, ['Lanaken', 'Maasmechelen'], 'nl');
+  const b = bedrijf(instellingen, ['Lanaken', 'Maasmechelen']);
   it('vast @id en type', () => {
     expect(b['@id']).toBe(BEDRIJF_ID);
     expect(b['@type']).toEqual(['HomeAndConstructionBusiness', 'LocalBusiness']);
@@ -48,7 +48,7 @@ describe('bedrijf (HomeAndConstructionBusiness)', () => {
     ]);
   });
   it('geen velden die niet bekend zijn (geen verzonnen gegevens)', () => {
-    const kaal = bedrijf(VOORBEELD.instellingen, [], 'nl');
+    const kaal = bedrijf(VOORBEELD.instellingen, []);
     expect(kaal).not.toHaveProperty('telephone');
     expect(kaal).not.toHaveProperty('email');
     expect(kaal).not.toHaveProperty('geo');
@@ -67,7 +67,7 @@ describe('website en persoon', () => {
     });
   });
   it('Andy als Person die voor het bedrijf werkt', () => {
-    expect(persoon('nl')).toMatchObject({
+    expect(persoon()).toMatchObject({
       '@type': 'Person',
       name: 'Andy Thomissen',
       worksFor: { '@id': BEDRIJF_ID },
@@ -118,7 +118,8 @@ describe('dienst, project, video en FAQ', () => {
       thumbnailUrl: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg',
       duration: 'PT2M5S',
     });
-    expect(v.description).toBe('Tafel maken');
+    expect(v).not.toHaveProperty('description');
+    expect(v).not.toHaveProperty('contentUrl');
   });
   it('FAQPage; leeg zonder vragen', () => {
     expect(faqSchema([{ vraag: 'V?', antwoord: 'A.' }])).toEqual({

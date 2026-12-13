@@ -52,7 +52,7 @@ const alternatieven: Alternatieven = Object.fromEntries(talen.map((t) => [t, ROU
   beschrijving={inTaal(doc?.seo?.beschrijving, taal) ?? vast.beschrijving}
   alternatieven={alternatieven}
   noindex={melding || undefined}
-  jsonld={soort === 'overAndy' ? [persoon(taal)] : []}
+  jsonld={soort === 'overAndy' ? [persoon()] : []}
   kruimels={[
     { naam: teksten.start, pad: pagina('home', taal) },
     { naam: titel, pad: pagina(route, taal) },
