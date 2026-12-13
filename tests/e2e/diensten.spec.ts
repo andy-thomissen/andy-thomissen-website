@@ -17,6 +17,8 @@ for (const [taal, overzicht] of [
     test('elke detailpagina: in het kort, kruimelpad, CTA, toegankelijk en zonder 404', async ({
       page,
     }) => {
+      // Axe op elke detailpagina: dat duurt op WebKit langer dan de standaard 30 s.
+      test.setTimeout(150_000);
       await page.goto(overzicht);
       const hrefs = await links(page, '.kaartraster .kaart h2 a');
       for (const href of hrefs) {
@@ -27,8 +29,8 @@ for (const [taal, overzicht] of [
         await expect(page.locator('.kruimelpad li')).toHaveCount(3);
         await expect(page.locator('#cta-titel')).toHaveCount(1);
         await geenHorizontaalScrollen(page);
+        await geenAxeFouten(page);
       }
-      await geenAxeFouten(page);
     });
   });
 }
@@ -44,8 +46,8 @@ test('verzending alleen bij diensten waar het vinkje aan staat', async ({ page }
       await expect(page.locator('.verzending')).toContainText('transportkosten zijn voor de klant');
     }
   }
-  // Hoeveel diensten verzonden kunnen worden, bepaalt Andy in Sanity; hier alleen de tekst.
-  test.info().annotations.push({ type: 'diensten met verzending', description: String(met) });
+  // De voorbeeldinhoud heeft één dienst met verzending (meubels op maat).
+  expect(met).toBeGreaterThan(0);
 });
 
 test('detailpagina heeft hreflang naar de vertaling en terug', async ({ page }) => {
@@ -59,4 +61,19 @@ test('detailpagina heeft hreflang naar de vertaling en terug', async ({ page }) 
     'href',
     new RegExp(`${eerste}$`),
   );
+});
+
+test('dienstdetail toont projecten en veelgestelde vragen als die er zijn', async ({ page }) => {
+  await page.goto('/diensten/');
+  const hrefs = await links(page, '.kaartraster .kaart h2 a');
+  let metFaq = 0;
+  for (const href of hrefs) {
+    await page.goto(href);
+    if (await page.locator('#faq').count()) {
+      metFaq++;
+      expect(await page.locator('section:has(#faq) details').count()).toBeGreaterThan(0);
+      expect(await page.locator('section:has(#projecten) .kaart').count()).toBeGreaterThan(0);
+    }
+  }
+  expect(metFaq).toBeGreaterThan(0);
 });

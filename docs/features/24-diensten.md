@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/24
 - Epic: paginas
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, sectie 5.3 en 5.4
-- Status: in uitvoering
+- Status: afgerond
 
 ## User story
 
@@ -40,4 +40,6 @@ Als bezoeker wil ik per dienst zien wat Andy doet, met voorbeelden en antwoorden
 - **Verzending via een vinkje per dienst** in plaats van te raden op naam of icoon. Andy bepaalt zelf bij welke diensten verzending kan.
 - **Projecten bij een dienst:** eerst de kenmerkende projecten die Andy in Sanity koos, daarna de overige projecten die naar de dienst verwijzen. Maximaal zes, zonder dubbels.
 - **SEO-titel en -beschrijving** uit het SEO-veld van Sanity. Is dat leeg, dan de titel en "In het kort".
+- **Een EN-pagina zonder vertaalde omschrijving** verschijnt wel, maar zonder omschrijving: alleen titel, "In het kort" en alt-teksten zijn verplicht (`VEREIST.dienst`).
+- **Lijsten in rijke tekst** worden niet genest weergegeven (het schema gebruikt geen geneste lijsten).
 - **De Studio moet opnieuw gedeployd worden** voor het nieuwe veld. Dat gebeurt na de merge (`pnpm --filter studio run deploy`).

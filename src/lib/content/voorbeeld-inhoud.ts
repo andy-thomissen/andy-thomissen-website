@@ -273,8 +273,8 @@ const FAQ: FaqItem[] = [
       'Can you deliver if I live further away?',
     ),
     antwoord: langeTekst(
-      'Ja. Meubels op maat kunnen worden verzonden, ook naar het buitenland. De transportkosten zijn voor de klant.',
-      'Yes. Bespoke furniture can be shipped, also abroad. Transport costs are paid by the customer.',
+      'Ja. Meubels op maat kunnen worden verzonden, ook naar klanten verder weg. De transportkosten zijn voor de klant.',
+      'Yes. Bespoke furniture can be shipped, also to customers further away. Transport costs are paid by the customer.',
     ),
   },
   {
@@ -332,6 +332,17 @@ const INSTELLINGEN: Instellingen = {
   youtubeKanaal: null,
   socials: null,
 };
+
+// Meubels op maat: met veelgestelde vragen en een kenmerkend project, zodat ook die
+// onderdelen van de dienstpagina zichtbaar (en getest) zijn.
+DIENSTEN[0]!.faq = [FAQ[0]!, FAQ[2]!];
+DIENSTEN[0]!.projecten = [PROJECTEN[2]!].map((p) => ({
+  _id: p._id,
+  titel: p.titel,
+  slug: p.slug,
+  samenvatting: p.samenvatting,
+  fotos: p.fotos.map((f) => ({ alt: f.alt })),
+}));
 
 export const VOORBEELD = {
   instellingen: INSTELLINGEN,

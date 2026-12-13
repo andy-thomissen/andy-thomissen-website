@@ -13,7 +13,7 @@ const nl = {
   dienst: {
     inHetKort: 'In het kort',
     verzending:
-      'Woont u verder weg? Dit meubel kan verzonden worden, ook naar het buitenland. De transportkosten zijn voor de klant.',
+      'Woont u verder weg? Dit meubel kan verzonden worden. De transportkosten zijn voor de klant.',
     projectenTitel: 'Projecten',
     faqTitel: 'Veelgestelde vragen',
     ctaTitel: 'Iets in deze richting laten maken?',
@@ -65,7 +65,7 @@ const en: PaginaTeksten = {
   dienst: {
     inHetKort: 'In short',
     verzending:
-      'Live further away? This piece can be shipped, also abroad. Transport costs are paid by the customer.',
+      'Live further away? This piece can be shipped. Transport costs are paid by the customer.',
     projectenTitel: 'Projects',
     faqTitel: 'Frequently asked questions',
     ctaTitel: 'Want something along these lines?',

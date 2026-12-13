@@ -59,7 +59,9 @@ const seoBeschrijving = inTaal(doc.seo?.beschrijving, taal) ?? kort ?? overzicht
     <Paginakop titel={titel} kicker={overzicht.titel} icoon={doc.icoon ?? undefined}>
       {kort && (
         <aside class="in-het-kort" aria-label={p.inHetKort}>
-          <p class="label">{p.inHetKort}</p>
+          <p class="label" aria-hidden="true">
+            {p.inHetKort}
+          </p>
           <p>{kort}</p>
         </aside>
       )}
@@ -78,11 +80,7 @@ const seoBeschrijving = inTaal(doc.seo?.beschrijving, taal) ?? kort ?? overzicht
 
     {omschrijving && <div class="proza" set:html={omschrijving} />}
 
-    {doc.verzending && (
-      <p class="verzending" role="note">
-        {p.verzending}
-      </p>
-    )}
+    {doc.verzending && <p class="verzending">{p.verzending}</p>}
 
     {projecten.length > 0 && (
       <section class="onthul" aria-labelledby="projecten">

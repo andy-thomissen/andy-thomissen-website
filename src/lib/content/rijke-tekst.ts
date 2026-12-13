@@ -14,7 +14,8 @@ type Blok = {
 const escape = (t: string) =>
   t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const VEILIG = /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i;
+// Relatief pad mag, maar niet //host of /\host (browsers lezen \ als /).
+const VEILIG = /^(https?:\/\/|mailto:|tel:|\/(?![/\\])|#)/i;
 
 const DECORATIES: Record<string, string> = {
   strong: 'strong',
