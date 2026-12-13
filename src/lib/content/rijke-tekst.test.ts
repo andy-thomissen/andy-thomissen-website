@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { rijkeTekstHtml } from './rijke-tekst';
 
+let teller = 0;
 const span = (text: string, marks: string[] = []) => ({
   _type: 'span' as const,
   _key: text,
@@ -9,7 +10,7 @@ const span = (text: string, marks: string[] = []) => ({
 });
 const blok = (children: ReturnType<typeof span>[], extra: Record<string, unknown> = {}) => ({
   _type: 'block' as const,
-  _key: Math.random().toString(),
+  _key: String(++teller),
   style: 'normal' as const,
   markDefs: [] as { _type: 'link'; _key: string; href?: string }[],
   children,
@@ -40,6 +41,13 @@ describe('rijkeTekstHtml', () => {
     );
     expect(metLink('/projecten/')).toBe('<p><a href="/projecten/">x</a></p>');
     expect(metLink('javascript:alert(1)')).toBe('<p>x</p>');
+    expect(metLink(' JAVASCRIPT:alert(1)')).toBe('<p>x</p>');
+    expect(metLink('data:text/html,<b>x</b>')).toBe('<p>x</p>');
+    expect(metLink('//evil.example')).toBe('<p>x</p>');
+    expect(metLink('/\\evil.example')).toBe('<p>x</p>');
+    expect(metLink('https://example.com/"onmouseover="x')).toBe(
+      '<p><a href="https://example.com/&quot;onmouseover=&quot;x" rel="noopener">x</a></p>',
+    );
   });
   it('opeenvolgende lijstitems in één lijst', () => {
     const html = rijkeTekstHtml([
