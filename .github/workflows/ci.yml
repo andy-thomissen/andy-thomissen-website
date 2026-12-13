@@ -63,7 +63,7 @@ jobs:
       - run: pnpm test:lighthouse
       - name: Scores in de samenvatting van de run
         if: always()
-        run: node scripts/lighthouse/samenvatting.mjs >> "$GITHUB_STEP_SUMMARY" || true
+        run: node scripts/lighthouse/samenvatting.mjs >> "$GITHUB_STEP_SUMMARY" || echo "::warning::Lighthouse-samenvatting niet gemaakt (geen manifest?)"
       - if: always()
         uses: actions/upload-artifact@v7
         with:

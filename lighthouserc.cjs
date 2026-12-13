@@ -8,18 +8,19 @@ const POORT = 4323;
 
 // Vóór de lancering staat alles bewust op noindex. Dan telt de audit is-crawlable niet
 // mee; zodra VOOR_LANCERING op false staat (#42) weer wel, zonder handwerk.
-const VOOR_LANCERING = /export const VOOR_LANCERING = true/.test(
+const VOOR_LANCERING = /^export const VOOR_LANCERING = true;?$/m.test(
   fs.readFileSync(path.join(__dirname, 'src/lib/site.ts'), 'utf8'),
 );
 const ASSETS = path.join(__dirname, '.cloudflare/output/v1/workers/default/assets');
 
 /** De eerste gebouwde detailpagina onder een overzicht, of niets. */
-function eersteDetail(overzicht) {
+function eersteDetail(overzicht, uitgesloten = []) {
   const map = path.join(ASSETS, overzicht);
   if (!fs.existsSync(map)) return [];
   const sub = fs
     .readdirSync(map, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && fs.existsSync(path.join(map, d.name, 'index.html')))
+    .filter((d) => d.isDirectory() && !uitgesloten.includes(d.name))
+    .filter((d) => fs.existsSync(path.join(map, d.name, 'index.html')))
     .map((d) => d.name)
     .sort();
   return sub.length ? [`/${overzicht}/${sub[0]}/`] : [];
@@ -31,7 +32,8 @@ const PADEN = [
   '/diensten/',
   ...eersteDetail('diensten'),
   '/projecten/',
-  ...eersteDetail('projecten').filter((p) => !p.startsWith('/projecten/dienst/')),
+  // /projecten/dienst/<dienst>/ is een gefilterd overzicht, geen projectdetail.
+  ...eersteDetail('projecten', ['dienst']),
   '/videos/',
   '/over-andy/',
   '/werkwijze/',

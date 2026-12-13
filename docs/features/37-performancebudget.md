@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/37
 - Epic: snelheid
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, performancebudget
-- Status: in uitvoering
+- Status: afgerond
 
 ## User story
 
