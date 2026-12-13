@@ -76,14 +76,12 @@ test.describe('zwevende iconen', () => {
     const y = () => diepte.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).f);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     const boven = await y();
-    await page
-      .locator('.demo-beweging')
-      .evaluate((el) =>
-        window.scrollTo({
-          top: el.getBoundingClientRect().bottom + window.scrollY - 40,
-          behavior: 'instant',
-        }),
-      );
+    await page.locator('.demo-beweging').evaluate((el) =>
+      window.scrollTo({
+        top: el.getBoundingClientRect().bottom + window.scrollY - 40,
+        behavior: 'instant',
+      }),
+    );
     await expect.poll(y).not.toBeCloseTo(boven, 0);
   });
 
