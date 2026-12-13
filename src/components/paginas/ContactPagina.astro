@@ -1,0 +1,214 @@
+---
+// Contactpagina (NL en EN): gegevens uit Sanity, kaart klik-om-te-laden.
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import Knop from '../ui/Knop.astro';
+import KaartFacade from '../ui/KaartFacade.astro';
+import { inhoud } from '../../lib/content/inhoud';
+import { alternatievenVan, pagina } from '../../lib/content/routes';
+import { kaartEmbed, kaartLink, telefoonLink } from '../../lib/content/contact';
+import { inTaal } from '../../lib/sanity/taal';
+import { CONTACT } from '../../lib/i18n/contact';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  taal: Taal;
+}
+const { taal } = Astro.props;
+const c = CONTACT[taal].contact;
+const teksten = t(taal);
+const { instellingen } = await inhoud();
+const adres = instellingen.adres;
+const embed = kaartEmbed(instellingen.geo);
+const link = adres ? kaartLink(adres, instellingen.geo) : undefined;
+const telLink = instellingen.telefoon ? telefoonLink(instellingen.telefoon) : undefined;
+const werkgebied = inTaal(instellingen.werkgebied, taal);
+const bereikbaarheid = inTaal(instellingen.openingstijden, taal);
+const profielen = [instellingen.youtubeKanaal, ...(instellingen.socials ?? [])].filter(
+  (u): u is string => typeof u === 'string' && u.startsWith('https://'),
+);
+const naamVan = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+const plaats = adres?.deelgemeente
+  ? `${adres.postcode} ${adres.deelgemeente} (${adres.gemeente})`
+  : `${adres?.postcode} ${adres?.gemeente}`;
+---
+
+<Basis
+  taal={taal}
+  titel={c.titel}
+  beschrijving={c.beschrijving}
+  alternatieven={alternatievenVan('contact')}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: c.titel, pad: pagina('contact', taal) },
+  ]}
+>
+  <div class="pagina">
+    <Paginakop titel={c.titel} kicker={c.kicker} intro={c.intro} />
+
+    <section class="aanvraag" aria-labelledby="aanvraag">
+      <h2 id="aanvraag">{c.aanvraagTitel}</h2>
+      <p>{c.aanvraagTekst}</p>
+      <div>
+        <Knop href={pagina('aanvraag', taal)}>{teksten.ctaAanvraag}</Knop>
+      </div>
+    </section>
+
+    <div class="kolommen">
+      <section aria-labelledby="gegevens">
+        <h2 id="gegevens">{c.gegevensTitel}</h2>
+        <dl>
+          <div>
+            <dt>{c.adres}</dt>
+            <dd>
+              <address>
+                <span class="regel">{instellingen.bedrijfsnaam}</span>
+                {adres && (
+                  <>
+                    <span class="regel">{adres.straat}</span>
+                    <span class="regel">{plaats}</span>
+                    <span class="regel">{adres.land}</span>
+                  </>
+                )}
+              </address>
+            </dd>
+          </div>
+          {instellingen.telefoon && (
+            <div>
+              <dt>{c.telefoon}</dt>
+              <dd>
+                {telLink ? <a href={telLink}>{instellingen.telefoon}</a> : instellingen.telefoon}
+              </dd>
+            </div>
+          )}
+          {instellingen.email && (
+            <div>
+              <dt>{c.email}</dt>
+              <dd>
+                <a href={`mailto:${instellingen.email}`}>{instellingen.email}</a>
+              </dd>
+            </div>
+          )}
+          {werkgebied && (
+            <div>
+              <dt>{c.werkgebied}</dt>
+              <dd>{werkgebied}</dd>
+            </div>
+          )}
+          {bereikbaarheid && (
+            <div>
+              <dt>{c.bereikbaarheid}</dt>
+              <dd>{bereikbaarheid}</dd>
+            </div>
+          )}
+          {instellingen.kbo && (
+            <div>
+              <dt>{c.kbo}</dt>
+              <dd>{instellingen.kbo}</dd>
+            </div>
+          )}
+        </dl>
+        {!instellingen.telefoon && !instellingen.email && <p class="volgt">{c.volgt}</p>}
+        {profielen.length > 0 && (
+          <div class="profielen">
+            <h3>{c.profielen}</h3>
+            <ul role="list">
+              {profielen.map((u) => (
+                <li>
+                  <a href={u} rel="me noopener">
+                    {naamVan(u)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      <section aria-labelledby="kaart">
+        <h2 id="kaart">{c.kaartTitel}</h2>
+        {embed && (
+          <KaartFacade
+            embed={embed}
+            titel={c.kaartIframe}
+            laden={c.kaartLaden}
+            privacy={c.kaartPrivacy}
+          />
+        )}
+        {link && (
+          <p>
+            <a href={link} rel="noopener">
+              {c.kaartLink}
+            </a>
+          </p>
+        )}
+      </section>
+    </div>
+  </div>
+</Basis>
+
+<style>
+  @layer componenten {
+    .aanvraag {
+      display: grid;
+      gap: var(--ruimte-xs);
+      max-inline-size: var(--inhoud-smal);
+      padding: var(--ruimte-l);
+      border-radius: var(--radius-l);
+      background: var(--kleur-vlak-subtiel);
+    }
+    .kolommen {
+      display: grid;
+      gap: var(--ruimte-xl);
+    }
+    @media (min-width: 60rem) {
+      .kolommen {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+    .kolommen section {
+      display: grid;
+      gap: var(--ruimte-s);
+    }
+    h2 {
+      font-size: var(--tekst-2xl);
+    }
+    dl {
+      display: grid;
+      gap: var(--ruimte-s);
+    }
+    dt {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      letter-spacing: var(--letterspatie-kapitaal);
+      text-transform: uppercase;
+      color: var(--kleur-tekst-zacht);
+    }
+    address {
+      font-style: normal;
+    }
+    .regel {
+      display: block;
+    }
+    .volgt {
+      max-inline-size: var(--inhoud-smal);
+      padding: var(--ruimte-s) var(--ruimte-m);
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak);
+    }
+    .profielen ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruimte-s);
+      padding: 0;
+      list-style: none;
+    }
+    .profielen a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--doel-min);
+    }
+  }
+</style>

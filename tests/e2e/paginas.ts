@@ -16,6 +16,10 @@ export const PAGINAS = [
   '/en/projects/',
   '/videos/',
   '/en/videos/',
+  '/veelgestelde-vragen/',
+  '/en/faq/',
+  '/contact/',
+  '/en/contact/',
 ];
 
 /** Foutpagina's (status 404): krijgen dezelfde toegankelijkheids- en breedtetests. */

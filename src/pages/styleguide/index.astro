@@ -14,6 +14,8 @@ import Veld from '../../components/ui/Veld.astro';
 import Keuzegroep from '../../components/ui/Keuzegroep.astro';
 import ZwevendeIconen from '../../components/beweging/ZwevendeIconen.astro';
 import VideoFacade from '../../components/video/VideoFacade.astro';
+import KaartFacade from '../../components/ui/KaartFacade.astro';
+import { kaartEmbed } from '../../lib/content/contact';
 import { voorbeeldBeeld, VOORBEELDEN } from '../../lib/voorbeeld';
 
 const galerij = VOORBEELDEN.map((naam) => ({
@@ -161,6 +163,23 @@ const galerij = VOORBEELDEN.map((naam) => ({
           sizes="(min-width: 48rem) 45vw, 100vw"
         />
         <VideoFacade youtube="https://youtu.be/dQw4w9WgXcQ" titel="Voorbeeldvideo" taal="nl" />
+      </div>
+    </section>
+
+    <section class="onthul" aria-labelledby="kaartdemo">
+      <Sectiekop
+        id="kaartdemo"
+        kicker="Contact"
+        titel="Kaart"
+        intro="Voorbeeldkaart (willekeurige plek): laadt pas na een klik, zonder JavaScript niet getoond."
+      />
+      <div class="smalle-kaart">
+        <KaartFacade
+          embed={kaartEmbed({ _type: 'geopoint', lat: 50.8467, lng: 4.3525 })!}
+          titel="Voorbeeldkaart"
+          laden="Kaart laden"
+          privacy="De kaart komt van OpenStreetMap en laadt pas als u op de knop klikt."
+        />
       </div>
     </section>
 
@@ -313,6 +332,9 @@ const galerij = VOORBEELDEN.map((naam) => ({
     .demo-inhoud {
       position: relative;
       z-index: 1;
+      max-inline-size: var(--inhoud-smal);
+    }
+    .smalle-kaart {
       max-inline-size: var(--inhoud-smal);
     }
     .formulier {

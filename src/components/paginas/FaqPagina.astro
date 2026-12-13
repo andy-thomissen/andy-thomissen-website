@@ -1,0 +1,54 @@
+---
+// Alle veelgestelde vragen (NL en EN).
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import Faq from '../ui/Faq.astro';
+import CtaBlok from '../ui/CtaBlok.astro';
+import { inhoud } from '../../lib/content/inhoud';
+import { alternatievenVan, pagina } from '../../lib/content/routes';
+import { faqItems } from '../../lib/content/weergave';
+import { CONTACT } from '../../lib/i18n/contact';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  taal: Taal;
+}
+const { taal } = Astro.props;
+const f = CONTACT[taal].faq;
+const teksten = t(taal);
+const items = faqItems((await inhoud()).faq, taal);
+---
+
+<Basis
+  taal={taal}
+  titel={f.titel}
+  beschrijving={f.beschrijving}
+  alternatieven={alternatievenVan('faq')}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: f.titel, pad: pagina('faq', taal) },
+  ]}
+>
+  <div class="pagina">
+    <Paginakop titel={f.titel} kicker={f.kicker} intro={f.intro} />
+    <div class="smal">
+      <Faq naam="faq" items={items} />
+    </div>
+    <CtaBlok
+      id="cta"
+      titel={f.nietGevonden}
+      knop={{ href: pagina('contact', taal), label: f.naarContact }}
+    >
+      <p>{f.nietGevondenTekst}</p>
+    </CtaBlok>
+  </div>
+</Basis>
+
+<style>
+  @layer componenten {
+    .smal {
+      max-inline-size: var(--inhoud-smal);
+    }
+  }
+</style>
