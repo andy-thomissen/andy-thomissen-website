@@ -42,4 +42,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #36   | Cookieloze statistieken                    | wacht op setup        | [36-cookieloze-statistieken.md](36-cookieloze-statistieken.md)                   |
 | #37   | Performancebudget bewaken                  | afgerond              | [37-performancebudget.md](37-performancebudget.md)                               |
 | #38   | Handleiding voor Andy                      | afgerond              | [38-handleiding-voor-andy.md](38-handleiding-voor-andy.md)                       |
-| #39   | Kanaal-kruisbestuiving                     | in uitvoering         | [39-kanaal-kruisbestuiving.md](39-kanaal-kruisbestuiving.md)                     |
+| #39   | Kanaal-kruisbestuiving                     | afgerond              | [39-kanaal-kruisbestuiving.md](39-kanaal-kruisbestuiving.md)                     |

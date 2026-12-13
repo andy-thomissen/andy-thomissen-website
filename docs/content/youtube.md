@@ -6,9 +6,9 @@ Het kanaal en de website versterken elkaar: kijkers worden klant via de site, en
 
 - [ ] **Kanaal in de Studio:** vul bij **Bedrijfsgegevens** het veld voor het YouTube-kanaal in (de link naar het kanaal, bijvoorbeeld `https://www.youtube.com/@...`). Dan:
   - verschijnt op de pagina Video's een blok "Volg Atelier Thomissen op YouTube";
-  - staat onder elke video op de home en op projectpagina's de link "Abonneer u op het YouTube-kanaal";
+  - staat onder de video op de home en op projectpagina's de link "Abonneer u op het YouTube-kanaal";
   - weten Google en AI-assistenten dat het kanaal en de website bij hetzelfde bedrijf horen (`sameAs` in de structured data).
-- [ ] **Kanaal-info op YouTube** (Kanaal aanpassen → Basisinfo):
+- [ ] **Kanaal-info op YouTube** (in YouTube Studio bij het aanpassen van het kanaal, onderdeel basisinfo; de menunamen kunnen verschillen):
   - naam: Atelier Thomissen;
   - beschrijving: wie u bent, wat u maakt en waar (Veldwezelt, Lanaken), met dezelfde schrijfwijze als op de site (zie [entiteit.md](entiteit.md));
   - links: de website, en de aanvraagpagina als "Iets op maat laten maken".
@@ -25,7 +25,7 @@ Het kanaal en de website versterken elkaar: kijkers worden klant via de site, en
 ## Voorbeeld van een beschrijving
 
 ```text
-Een eiken eettafel met vlinderverbindingen, gemaakt in mijn atelier in Veldwezelt.
+[Eén zin over het project: wat, welk hout, waar gemaakt.]
 
 Foto's en het verhaal van dit project: https://atelierthomissen.be/projecten/<webadres>/
 Zelf iets op maat laten maken? https://atelierthomissen.be/aanvraag/
@@ -37,4 +37,4 @@ Dit is een sjabloon: vervang de tekst tussen haken en het voorbeeld door het ech
 
 ## Meten
 
-Kijkers die via YouTube op de site komen, ziet u in de statistieken van Cloudflare (#36) bij de verwijzende websites ("youtube.com").
+Zodra de statistieken van Cloudflare aanstaan (#36), zouden kijkers die via YouTube komen bij de verwijzende websites als "youtube.com" moeten verschijnen. Bezoek vanuit de YouTube-app komt soms zonder verwijzer binnen en telt dan als direct bezoek.
