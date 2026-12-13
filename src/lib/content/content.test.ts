@@ -164,3 +164,43 @@ describe('controleerLancering', () => {
     expect(() => controleerLancering({ voorbeeld: [] }, false)).not.toThrow();
   });
 });
+
+import { filterPaden, gerelateerdeProjecten, isVoorbeeld, projectGalerij } from './weergave';
+
+describe('projecten', () => {
+  it('filterpagina’s per dienst met projecten, in de taal, met alternatieven', () => {
+    const paden = filterPaden(VOORBEELD.diensten, VOORBEELD.projecten, 'en');
+    expect(paden.map((p) => p.params.dienst)).toEqual([
+      'bespoke-furniture',
+      'cabinets-and-built-ins',
+      'staircases',
+    ]);
+    expect(paden[0]!.props.alternatieven).toEqual({
+      nl: '/projecten/dienst/meubels-op-maat/',
+      en: '/en/projects/service/bespoke-furniture/',
+    });
+    expect(paden[0]!.props.projectIds).toEqual([
+      'voorbeeld-project-tafel',
+      'voorbeeld-project-dressoir',
+    ]);
+  });
+  it('gerelateerd: zelfde dienst eerst, zonder zichzelf, hooguit drie', () => {
+    const [tafel] = VOORBEELD.projecten;
+    const ids = gerelateerdeProjecten(tafel!, VOORBEELD.projecten).map((p) => p._id);
+    expect(ids[0]).toBe('voorbeeld-project-dressoir');
+    expect(ids).not.toContain(tafel!._id);
+    expect(ids.length).toBeLessThanOrEqual(3);
+  });
+  it('voorbeeldinhoud herkennen', () => {
+    expect(isVoorbeeld(VOORBEELD.projecten[0]!)).toBe(true);
+    expect(isVoorbeeld({ _id: 'abc' })).toBe(false);
+  });
+  it('galerij met alt en bijschrift in de taal', () => {
+    const items = projectGalerij(VOORBEELD.projecten[0]!, 'en');
+    expect(items).toHaveLength(3);
+    expect(items[0]).toMatchObject({
+      alt: 'Example image of a dining table',
+      bronnen: { src: '/voorbeeld/tafel.svg' },
+    });
+  });
+});

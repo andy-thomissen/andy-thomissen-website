@@ -8,6 +8,7 @@ export const ROUTES = {
   home: { nl: '/', en: '/en/' },
   diensten: { nl: '/diensten/', en: '/en/services/' },
   projecten: { nl: '/projecten/', en: '/en/projects/' },
+  projectenPerDienst: { nl: '/projecten/dienst/', en: '/en/projects/service/' },
   videos: { nl: '/videos/', en: '/en/videos/' },
   overAndy: { nl: '/over-andy/', en: '/en/about/' },
   werkwijze: { nl: '/werkwijze/', en: '/en/how-we-work/' },
