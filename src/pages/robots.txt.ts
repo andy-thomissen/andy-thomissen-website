@@ -1,14 +1,8 @@
 import type { APIRoute } from 'astro';
+import { robotsTxt } from '../lib/seo/llms';
 
-// Alles toegestaan; de sitemap-index wordt vermeld. Expliciete regels voor AI-crawlers volgen in #33.
+// Alles toegestaan, AI-crawlers expliciet welkom (#33), met de sitemap-index.
 export const GET: APIRoute = ({ site }) =>
-  new Response(
-    [
-      'User-agent: *',
-      'Allow: /',
-      '',
-      `Sitemap: ${new URL('/sitemap-index.xml', site).href}`,
-      '',
-    ].join('\n'),
-    { headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
-  );
+  new Response(robotsTxt(site!.href), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
