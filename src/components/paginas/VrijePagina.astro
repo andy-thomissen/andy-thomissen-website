@@ -1,0 +1,163 @@
+---
+// 'Over Andy' en 'Werkwijze' (NL en EN): inhoud uit een Sanity-pagina met een vast
+// webadres. Ontbreekt die in deze taal, dan geen stille terugval naar het Nederlands.
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import Beeld from '../beeld/Beeld.astro';
+import CtaBlok from '../ui/CtaBlok.astro';
+import { inhoud } from '../../lib/content/inhoud';
+import { ROUTES, pagina, type Route } from '../../lib/content/routes';
+import { beeldVan } from '../../lib/content/weergave';
+import { vrijePagina } from '../../lib/content/vrije-pagina';
+import { inTaal } from '../../lib/sanity/taal';
+import { HOME } from '../../lib/i18n/home';
+import { OVER } from '../../lib/i18n/over';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+import type { Alternatieven } from '../../lib/i18n/alternatieven';
+
+interface Props {
+  taal: Taal;
+  soort: 'overAndy' | 'werkwijze';
+}
+const { taal, soort } = Astro.props;
+const o = OVER[taal];
+const teksten = t(taal);
+const data = await inhoud();
+const route: Route = soort;
+const {
+  doc,
+  html: inhoudHtml,
+  melding,
+  voorlopigeStappen,
+  talenMetInhoud,
+} = vrijePagina(data.paginas, soort, taal);
+
+const vast = soort === 'overAndy' ? o.over : o.werkwijze;
+const titel = inTaal(doc?.titel, taal) ?? vast.titel;
+const kort = inTaal(doc?.kort, taal) ?? ('intro' in vast ? vast.intro : undefined);
+const beeld = beeldVan(doc?.afbeelding);
+const stappen = voorlopigeStappen ? HOME[taal].stappen : [];
+// Bestaat de tekst in een andere taal wel, dan zeggen we dat deze vertaling ontbreekt.
+const meldingTekst = talenMetInhoud.length > 0 ? o.over.nietVertaald : o.over.volgt;
+// hreflang alleen naar talen met echte inhoud (werkwijze heeft altijd de stappen).
+const talen = soort === 'werkwijze' ? (['nl', 'en'] as const) : talenMetInhoud;
+const alternatieven: Alternatieven = Object.fromEntries(talen.map((t) => [t, ROUTES[route][t]]));
+---
+
+<Basis
+  taal={taal}
+  titel={titel}
+  beschrijving={inTaal(doc?.seo?.beschrijving, taal) ?? vast.beschrijving}
+  alternatieven={alternatieven}
+  noindex={melding || undefined}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: titel, pad: pagina(route, taal) },
+  ]}
+>
+  <article class="pagina">
+    <Paginakop titel={titel} kicker={vast.kicker} intro={kort} />
+
+    {beeld && (
+      <Beeld
+        bronnen={beeld}
+        alt={inTaal(doc?.afbeelding?.alt, taal) ?? ''}
+        sizes="(min-width: 76rem) 76rem, 100vw"
+        verhouding={16 / 9}
+        prioriteit
+        class="hoofdbeeld"
+      />
+    )}
+
+    {inhoudHtml && <div class="proza" set:html={inhoudHtml} />}
+
+    {melding && <p class="melding">{meldingTekst}</p>}
+
+    {voorlopigeStappen && <p class="melding">{o.werkwijze.voorlopig}</p>}
+
+    {stappen.length > 0 && (
+      <ol class="stappen" role="list">
+        {stappen.map(([naam, tekst], i) => (
+          <li>
+            <span class="nummer" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h2>{naam}</h2>
+              <p>{tekst}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    )}
+
+    {soort === 'werkwijze' && !voorlopigeStappen && (
+      <section class="verzending" aria-labelledby="verzending">
+        <h2 id="verzending">{o.werkwijze.verzendingTitel}</h2>
+        <p>{o.werkwijze.verzending}</p>
+      </section>
+    )}
+
+    <CtaBlok
+      id="cta"
+      titel={o.ctaTitel}
+      knop={{ href: pagina('aanvraag', taal), label: teksten.ctaAanvraag }}
+    >
+      <p>{o.ctaTekst}</p>
+    </CtaBlok>
+  </article>
+</Basis>
+
+<style>
+  @layer componenten {
+    :global(.hoofdbeeld) {
+      inline-size: 100%;
+      border-radius: var(--radius-l);
+    }
+    .melding,
+    .verzending {
+      max-inline-size: var(--inhoud-smal);
+      padding: var(--ruimte-m);
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak-subtiel);
+    }
+    .verzending {
+      display: grid;
+      gap: var(--ruimte-2xs);
+    }
+    .verzending h2 {
+      font-size: var(--tekst-xl);
+    }
+    .stappen {
+      display: grid;
+      gap: var(--ruimte-l);
+      max-inline-size: var(--inhoud-smal);
+      padding: 0;
+      list-style: none;
+    }
+    .stappen li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--ruimte-m);
+      align-items: start;
+    }
+    .stappen h2 {
+      font-size: var(--tekst-xl);
+    }
+    .stappen p {
+      color: var(--kleur-tekst-zacht);
+    }
+    .nummer {
+      display: grid;
+      place-items: center;
+      inline-size: var(--doel-min);
+      aspect-ratio: 1;
+      border-radius: var(--radius-rond);
+      background: var(--kleur-vlak-subtiel);
+      color: var(--kleur-merk);
+      font-family: var(--font-display);
+      font-size: var(--tekst-l);
+    }
+  }
+</style>
