@@ -1,6 +1,7 @@
 // Contactgegevens en kaart. De kaart (OpenStreetMap) laadt pas na een klik en alleen
 // als de locatie in Sanity staat: geen verzonnen coördinaten, geen verzoek vooraf.
 import type { Geopoint } from '../sanity/sanity.types';
+import type { Taal } from '../i18n/talen';
 
 type Adres = {
   straat: string;
@@ -48,4 +49,22 @@ export function telefoonLink(nummer: string): string | undefined {
   if (cijfers.startsWith('00')) cijfers = `+${cijfers.slice(2)}`;
   else if (cijfers.startsWith('0')) cijfers = `+32${cijfers.slice(1)}`;
   return /^\+\d{8,15}$/.test(cijfers) ? `tel:${cijfers}` : undefined;
+}
+
+const LANDEN: Record<string, Record<Taal, string>> = {
+  België: { nl: 'België', en: 'Belgium' },
+  Belgie: { nl: 'België', en: 'Belgium' },
+  Nederland: { nl: 'Nederland', en: 'the Netherlands' },
+};
+
+/** Land in de taal van de pagina (onbekende landen ongewijzigd). */
+export const landIn = (land: string, taal: Taal) => LANDEN[land]?.[taal] ?? land;
+
+/** "3620 Veldwezelt (Lanaken)" of "3620 Lanaken". */
+export const plaatsRegel = (adres: Adres) =>
+  `${adres.postcode} ${adres.deelgemeente ? `${adres.deelgemeente} (${adres.gemeente})` : adres.gemeente}`;
+
+/** Het adres op één regel, overal hetzelfde (voet, contact, colofon, llms.txt). */
+export function adresRegel(adres: Adres, taal: Taal): string {
+  return `${adres.straat}, ${plaatsRegel(adres)}, ${landIn(adres.land, taal)}`;
 }
