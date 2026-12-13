@@ -5,7 +5,8 @@ import Paginakop from './Paginakop.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
 import { adresRegel, telefoonLink } from '../../lib/content/contact';
-import { JURIDISCH } from '../../lib/i18n/juridisch';
+import { JURIDISCH, privacySecties } from '../../lib/i18n/juridisch';
+import { BEACON_TOKEN } from '../../lib/statistieken';
 import { CONTACT } from '../../lib/i18n/contact';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
@@ -20,6 +21,7 @@ const c = CONTACT[taal].contact;
 const teksten = t(taal);
 const { instellingen } = await inhoud();
 const tekst = soort === 'privacy' ? j.privacy : j.colofon;
+const secties = soort === 'privacy' ? privacySecties(taal, Boolean(BEACON_TOKEN)) : tekst.secties;
 const telLink = instellingen.telefoon ? telefoonLink(instellingen.telefoon) : undefined;
 const adres = instellingen.adres
   ? adresRegel(instellingen.adres, taal)
@@ -45,7 +47,7 @@ const vul = (a: string) => a.replaceAll('{adres}', adres);
       </p>
     )}
     <div class="proza">
-      {tekst.secties.map((s, i) => (
+      {secties.map((s, i) => (
         <>
           <h2>{s.kop}</h2>
           {soort === 'colofon' && i === 0 && (

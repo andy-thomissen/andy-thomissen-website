@@ -9,6 +9,7 @@ import { ogPad } from '../lib/seo/og';
 import { pageTitle, SITE_NAME, VOOR_LANCERING } from '../lib/site';
 import { inhoud } from '../lib/content/inhoud';
 import { jsonLd } from '../lib/seo/jsonld';
+import { BEACON_TOKEN, beaconConfig } from '../lib/statistieken';
 import { HTML_LANG, OG_LOCALE, TALEN, type Taal } from '../lib/i18n/talen';
 import { t } from '../lib/i18n/teksten';
 import { absoluteUrl, hreflangLinks, type Alternatieven } from '../lib/i18n/alternatieven';
@@ -96,6 +97,14 @@ const toonInOpbouw =
       .map((d) => (
         <script type="application/ld+json" set:html={jsonLd(d)} />
       ))}
+    {BEACON_TOKEN && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={beaconConfig(BEACON_TOKEN)}
+      />
+    )}
   </head>
   <body>
     <a class="skip-link" href="#inhoud">
