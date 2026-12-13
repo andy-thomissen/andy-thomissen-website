@@ -146,8 +146,11 @@ describe('dienstdetail', () => {
     expect(items).toHaveLength(VOORBEELD.faq.length);
     expect(items[0]).toEqual({
       vraag: 'How much does a bespoke piece cost?',
-      antwoord: expect.stringContaining('quote'),
+      antwoord: expect.stringContaining('discuss'),
     });
+  });
+});
+
 import { controleerLancering } from './inhoud';
 
 describe('controleerLancering', () => {
