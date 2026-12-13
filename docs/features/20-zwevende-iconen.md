@@ -32,7 +32,8 @@ Als bezoeker wil ik ambachtelijke iconen die subtiel rondzweven en op scroll rea
 ## Keuzes
 
 - **Geen layoutimpact:** de laag is absoluut gepositioneerd met `contain: strict` en `overflow: hidden`. Ze verandert de layout van de pagina niet (CLS getest in Playwright) en veroorzaakt geen horizontaal scrollen.
-- **Rustig:** de iconen zijn halfdoorzichtig in de houtkleur en staan alleen langs de randen. Op smalle schermen zijn het er vier, zodat ze de tekst niet raken.
+- **Rustig:** de iconen zijn halfdoorzichtig in de houtkleur en staan alleen langs de randen. Op smalle schermen (onder 40rem) zijn het er drie, in de hoeken, zodat ze de tekst niet raken.
+- **`overflow: clip` in plaats van `hidden`:** `hidden` maakt van de laag een scrollcontainer, en dan hangt de `view()`-timeline van de parallax aan een container die nooit scrolt (gevonden in de review, nu getest).
 - **Reduced motion:** alle animaties, de muisparallax en de transities staan uit. De iconen blijven stil staan.
 - **Zonder JavaScript:** de iconen zweven gewoon, alleen zonder muisparallax. De inhoud hangt er niet van af.
 - **Gemeten** (Lighthouse, lokaal, `/styleguide/` met de laag, mediaan van 3 runs): performance 100, LCP 1,1 s, TBT 51 ms, CLS 0. Ter vergelijking de startpagina zonder laag: LCP 0,8 s en TBT 0 ms. De styleguide is wel een veel zwaardere pagina.

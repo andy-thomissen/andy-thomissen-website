@@ -39,7 +39,7 @@ const { plekken = STANDAARD } = Astro.props;
   {plekken.map((p, i) => (
     <span
       class="zweef"
-      style={`--x:${p.x};--y:${p.y};--grootte:${p.grootte};--diepte:${p.diepte};--duur:${p.duur}s;--vertraging:${-i * 1.7}s;--draai:${p.draai}deg`}
+      style={`--x:${p.x};--y:${p.y};--grootte:${p.grootte};--diepte:${p.diepte};--duur:${p.duur}s;--vertraging:${(-i * 1.7).toFixed(1)}s;--draai:${p.draai}deg`}
     >
       <span class="diepte">
         <Icoon naam={p.icoon} grootte="100%" />
@@ -55,33 +55,53 @@ const { plekken = STANDAARD } = Astro.props;
     const vlak = laag.parentElement;
     if (!vlak) continue;
     let frame = 0;
+    let laatste = { x: 0, y: 0 };
+    const zet = (x: number, y: number) => {
+      laag.style.setProperty('--muis-x', x.toFixed(3));
+      laag.style.setProperty('--muis-y', y.toFixed(3));
+    };
     vlak.addEventListener(
       'pointermove',
       (e) => {
-        if (!fijn.matches || rustig.matches || frame) return;
+        if (!fijn.matches || rustig.matches) return;
+        laatste = { x: e.clientX, y: e.clientY };
+        if (frame) return;
         frame = requestAnimationFrame(() => {
           frame = 0;
           const r = vlak.getBoundingClientRect();
-          const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
-          const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
-          laag.style.setProperty('--muis-x', x.toFixed(3));
-          laag.style.setProperty('--muis-y', y.toFixed(3));
+          zet(
+            ((laatste.x - r.left) / r.width - 0.5) * 2,
+            ((laatste.y - r.top) / r.height - 0.5) * 2,
+          );
         });
       },
       { passive: true },
     );
+    // Bij verlaten zweven de iconen zacht terug naar hun plek (via de transitie).
+    vlak.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      zet(0, 0);
+    });
   }
 </script>
 
 <style>
   @layer componenten {
     .zwevende-iconen {
+      /* Bewegingsafstanden van deze laag (lokaal, effectwaarden en geen layoutmaten). */
+      --drift-x: 0.6rem;
+      --drift-y: -1.2rem;
+      --muis-afstand: 1.5rem;
+      --parallax-afstand: 3rem;
       --muis-x: 0;
       --muis-y: 0;
       position: absolute;
       inset: 0;
       z-index: 0;
-      overflow: hidden;
+      /* clip en niet hidden: hidden maakt hier een scrollcontainer, en dan hangt de
+         view()-timeline van de parallax aan een container die nooit scrolt. */
+      overflow: clip;
       contain: strict;
       pointer-events: none;
       color: color-mix(in oklch, var(--kleur-merk) 45%, transparent);
@@ -92,8 +112,8 @@ const { plekken = STANDAARD } = Astro.props;
       inset-block-start: var(--y);
       inline-size: var(--grootte);
       aspect-ratio: 1;
-      translate: calc(var(--muis-x) * var(--diepte) * -1.5rem)
-        calc(var(--muis-y) * var(--diepte) * -1.5rem);
+      translate: calc(var(--muis-x) * var(--diepte) * -1 * var(--muis-afstand))
+        calc(var(--muis-y) * var(--diepte) * -1 * var(--muis-afstand));
       transition: translate var(--duur-traag) var(--easing-uit);
       animation: zweven var(--duur) var(--easing-in-uit) var(--vertraging) infinite alternate;
     }
@@ -128,15 +148,15 @@ const { plekken = STANDAARD } = Astro.props;
         transform: translate(0, 0) rotate(0deg);
       }
       to {
-        transform: translate(0.6rem, -1.2rem) rotate(var(--draai));
+        transform: translate(var(--drift-x), var(--drift-y)) rotate(var(--draai));
       }
     }
     @keyframes parallax {
       from {
-        transform: translateY(calc(var(--diepte) * 3rem));
+        transform: translateY(calc(var(--diepte) * var(--parallax-afstand)));
       }
       to {
-        transform: translateY(calc(var(--diepte) * -3rem));
+        transform: translateY(calc(var(--diepte) * -1 * var(--parallax-afstand)));
       }
     }
   }
