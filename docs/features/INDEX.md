@@ -38,3 +38,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #32   | Structured data                            | afgerond              | [32-structured-data.md](32-structured-data.md)                                   |
 | #33   | llms.txt en AI-crawlers                    | afgerond              | [33-llms-txt-en-ai-crawlers.md](33-llms-txt-en-ai-crawlers.md)                   |
 | #34   | Citeerbare content                         | wacht op FAQ van Andy | [34-citeerbare-content.md](34-citeerbare-content.md)                             |
+| #35   | Privacyverklaring en colofon               | in uitvoering         | [35-privacy-en-colofon.md](35-privacy-en-colofon.md)                             |
