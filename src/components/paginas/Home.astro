@@ -15,6 +15,7 @@ import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
 import { dienstKaarten, projectKaarten } from '../../lib/content/weergave';
 import { inTaal } from '../../lib/sanity/taal';
+import { bedrijf, persoon, website } from '../../lib/seo/structured';
 import { HOME } from '../../lib/i18n/home';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
@@ -64,6 +65,15 @@ const bronNaam: Record<string, string> = {
   titel={h.titel}
   beschrijving={h.beschrijving}
   alternatieven={alternatievenVan('home')}
+  jsonld={[
+    bedrijf(
+      data.instellingen,
+      data.regios.flatMap((r) => r.gemeenten ?? []),
+      taal,
+    ),
+    website(taal),
+    persoon(taal),
+  ]}
 >
   <section class="hero" aria-labelledby="hero-titel">
     <ZwevendeIconen plekken={HERO_PLEKKEN} />

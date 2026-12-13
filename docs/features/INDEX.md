@@ -35,3 +35,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #29   | Regiopagina's                              | afgerond         | [29-regiopaginas.md](29-regiopaginas.md)                                         |
 | #30   | Aanvraagformulier                          | afgerond         | [30-aanvraagformulier.md](30-aanvraagformulier.md)                               |
 | #31   | Verwerking, spambescherming en notificatie | wacht op setup   | [31-verwerking-en-notificatie.md](31-verwerking-en-notificatie.md)               |
+| #32   | Structured data                            | in uitvoering    | [32-structured-data.md](32-structured-data.md)                                   |

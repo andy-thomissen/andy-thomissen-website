@@ -39,7 +39,7 @@ export function bedrijf(instellingen: Instellingen, gemeenten: string[], taal: T
     '@id': BEDRIJF_ID,
     name: instellingen.bedrijfsnaam || SITE_NAME,
     url: url(taal === 'nl' ? '/' : '/en/'),
-    logo: url('/brand/logo/atelier-thomissen-beeldmerk.png'),
+    logo: url('/icon-512.png'),
     image: url('/og/index.png'),
     founder: { '@id': ANDY_ID },
     address: a

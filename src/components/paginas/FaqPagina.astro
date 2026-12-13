@@ -6,7 +6,8 @@ import Faq from '../ui/Faq.astro';
 import CtaBlok from '../ui/CtaBlok.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
-import { faqItems } from '../../lib/content/weergave';
+import { faqItems, isVoorbeeld } from '../../lib/content/weergave';
+import { faqSchema } from '../../lib/seo/structured';
 import { CONTACT } from '../../lib/i18n/contact';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
@@ -17,7 +18,15 @@ interface Props {
 const { taal } = Astro.props;
 const f = CONTACT[taal].faq;
 const teksten = t(taal);
-const items = faqItems((await inhoud()).faq, taal);
+const alleFaq = (await inhoud()).faq;
+const items = faqItems(alleFaq, taal);
+// Structured data alleen voor echte vragen, niet voor voorbeeldinhoud.
+const schema = faqSchema(
+  faqItems(
+    alleFaq.filter((f) => !isVoorbeeld(f)),
+    taal,
+  ),
+);
 ---
 
 <Basis
@@ -25,6 +34,7 @@ const items = faqItems((await inhoud()).faq, taal);
   titel={f.titel}
   beschrijving={f.beschrijving}
   alternatieven={alternatievenVan('faq')}
+  jsonld={[schema]}
   kruimels={[
     { naam: teksten.start, pad: pagina('home', taal) },
     { naam: f.titel, pad: pagina('faq', taal) },
