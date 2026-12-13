@@ -1,0 +1,31 @@
+---
+// Tekstlink met een pijl, bijvoorbeeld "Alle projecten →". De pijl is decoratief.
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: klasse } = Astro.props;
+---
+
+<a class:list={['pijllink', klasse]} href={href}>
+  <slot />
+</a>
+
+<style>
+  @layer componenten {
+    .pijllink {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ruimte-3xs);
+      min-block-size: var(--doel-min);
+      font-weight: var(--gewicht-medium);
+    }
+    .pijllink::after {
+      content: '→' / '';
+      transition: translate var(--duur-snel) var(--easing-uit);
+    }
+    .pijllink:hover::after {
+      translate: var(--ruimte-3xs) 0;
+    }
+  }
+</style>

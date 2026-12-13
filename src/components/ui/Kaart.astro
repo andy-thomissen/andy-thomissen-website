@@ -1,0 +1,106 @@
+---
+// Basis voor project- en dienstkaarten. Eén link (op de titel) die over de hele
+// kaart is uitgerekt: één tabstop met een duidelijke naam. Horizontaal als de
+// container breed genoeg is (container query).
+interface Props {
+  href: string;
+  titel: string;
+  niveau?: 2 | 3 | 4;
+  class?: string;
+}
+const { href, titel, niveau = 3, class: klasse } = Astro.props;
+const Kop = `h${niveau}` as const;
+// Een slot met een expressie die niets oplevert telt voor Astro toch als aanwezig:
+// daarom kijken we naar de gerenderde inhoud.
+const beeldHtml = Astro.slots.has('beeld') ? await Astro.slots.render('beeld') : '';
+const metBeeld = beeldHtml.trim() !== '';
+---
+
+<article class:list={['kaart', klasse]}>
+  <div class:list={['binnen', { 'met-beeld': metBeeld }]}>
+    {metBeeld && (
+      <div class="media">
+        <slot name="beeld" />
+      </div>
+    )}
+    <div class="inhoud">
+      <slot name="boven" />
+      <Kop class="titel">
+        <a href={href}>{titel}</a>
+      </Kop>
+      <slot />
+    </div>
+  </div>
+</article>
+
+<style>
+  @layer componenten {
+    .kaart {
+      container-type: inline-size;
+      position: relative;
+      background: var(--kleur-vlak);
+      border: var(--rand-dun) solid var(--kleur-rand);
+      border-radius: var(--radius-l);
+      overflow: hidden;
+      box-shadow: var(--schaduw-s);
+      transition:
+        box-shadow var(--duur-normaal) var(--easing-uit),
+        translate var(--duur-normaal) var(--easing-uit);
+    }
+    .kaart:has(a:hover) {
+      box-shadow: var(--schaduw-m);
+      translate: 0 calc(-1 * var(--ruimte-3xs));
+    }
+    .kaart:has(a:focus-visible) {
+      outline: 3px solid var(--kleur-focus);
+      outline-offset: 3px;
+    }
+    .binnen {
+      display: grid;
+      block-size: 100%;
+    }
+    .media :global(img) {
+      inline-size: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .inhoud {
+      display: grid;
+      align-content: start;
+      gap: var(--ruimte-2xs);
+      padding: var(--ruimte-m);
+    }
+    .titel {
+      font-size: var(--tekst-xl);
+    }
+    .titel a {
+      color: var(--kleur-tekst);
+      text-decoration: none;
+    }
+    .titel a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    .titel a:focus-visible {
+      outline: none;
+    }
+    .kaart:has(a:hover) .titel a {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+    @container (min-width: 36rem) {
+      .binnen.met-beeld {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      }
+      .media :global(img) {
+        block-size: 100%;
+        aspect-ratio: auto;
+      }
+      .inhoud {
+        align-content: center;
+        padding: var(--ruimte-l);
+      }
+    }
+  }
+</style>

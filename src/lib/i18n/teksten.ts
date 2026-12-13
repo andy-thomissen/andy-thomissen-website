@@ -14,6 +14,13 @@ const nl = {
   land: 'België',
   kruimelpad: 'Kruimelpad',
   start: 'Start',
+  optioneel: '(optioneel)',
+  fotos: 'Foto’s',
+  vorigeFoto: 'Vorige foto',
+  volgendeFoto: 'Volgende foto',
+  sluiten: 'Sluiten',
+  fotoVan: (n: number, totaal: number) => `Foto ${n} van ${totaal}`,
+  sterren: (n: number) => `${n} van 5 sterren`,
 };
 
 export type UiTeksten = typeof nl;
@@ -31,6 +38,13 @@ const en: UiTeksten = {
   land: 'Belgium',
   kruimelpad: 'Breadcrumb',
   start: 'Home',
+  optioneel: '(optional)',
+  fotos: 'Photos',
+  vorigeFoto: 'Previous photo',
+  volgendeFoto: 'Next photo',
+  sluiten: 'Close',
+  fotoVan: (n: number, totaal: number) => `Photo ${n} of ${totaal}`,
+  sterren: (n: number) => `${n} out of 5 stars`,
 };
 
 export const TEKSTEN: Record<Taal, UiTeksten> = { nl, en };

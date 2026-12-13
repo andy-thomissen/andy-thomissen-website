@@ -1,0 +1,275 @@
+---
+// Demopagina van de componentenbibliotheek (#18). Alle inhoud is voorbeeldinhoud.
+import Basis from '../../layouts/Basis.astro';
+import Knop from '../../components/ui/Knop.astro';
+import Pijllink from '../../components/ui/Pijllink.astro';
+import Sectiekop from '../../components/ui/Sectiekop.astro';
+import ProjectKaart from '../../components/ui/ProjectKaart.astro';
+import DienstKaart from '../../components/ui/DienstKaart.astro';
+import Galerij from '../../components/ui/Galerij.astro';
+import Review from '../../components/ui/Review.astro';
+import Faq from '../../components/ui/Faq.astro';
+import CtaBlok from '../../components/ui/CtaBlok.astro';
+import Veld from '../../components/ui/Veld.astro';
+import Keuzegroep from '../../components/ui/Keuzegroep.astro';
+import { voorbeeldBeeld, VOORBEELDEN } from '../../lib/voorbeeld';
+
+const galerij = VOORBEELDEN.map((naam) => ({
+  bronnen: voorbeeldBeeld(naam),
+  alt: `Voorbeeldbeeld: ${naam}`,
+  bijschrift: `Voorbeeldbijschrift (${naam})`,
+}));
+---
+
+<Basis
+  taal="nl"
+  titel="Styleguide"
+  beschrijving="Componentenbibliotheek van de website van Atelier Thomissen."
+  alternatieven={{ nl: '/styleguide/' }}
+  noindex
+  kruimels={[
+    { naam: 'Start', pad: '/' },
+    { naam: 'Styleguide', pad: '/styleguide/' },
+  ]}
+>
+  <div class="styleguide">
+    <h1>Styleguide</h1>
+    <p class="lead">
+      De bouwstenen van de site, gebouwd op de design tokens. Alle teksten en beelden op deze pagina
+      zijn voorbeelden.
+    </p>
+
+    <section aria-labelledby="knoppen">
+      <Sectiekop id="knoppen" kicker="Interactie" titel="Knoppen en links" />
+      <div class="rij">
+        <Knop href="#knoppen">Primaire knop</Knop>
+        <Knop href="#knoppen" variant="secundair">
+          Secundaire knop
+        </Knop>
+        <Knop variant="tekst">Tekstknop</Knop>
+        <Knop href="#knoppen" icoon="zaag">
+          Met icoon
+        </Knop>
+      </div>
+      <p class="rij">
+        <Pijllink href="#kaarten">Pijllink naar de kaarten</Pijllink>
+        <a href="#galerij">Een gewone tekstlink</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="kaarten">
+      <Sectiekop
+        id="kaarten"
+        kicker="Overzichten"
+        titel="Kaarten"
+        intro="Projectkaarten worden horizontaal zodra de container breed genoeg is."
+      />
+      <div class="raster">
+        <ProjectKaart
+          href="#kaarten"
+          titel="Voorbeeldproject: tafel"
+          samenvatting="Voorbeeldtekst voor de samenvatting van een project."
+          meta={['Houtsoort', 'Plaats']}
+          bronnen={voorbeeldBeeld('tafel')}
+          alt="Voorbeeldbeeld: tafel"
+        />
+        <ProjectKaart
+          href="#kaarten"
+          titel="Voorbeeldproject: kast"
+          samenvatting="Voorbeeldtekst voor de samenvatting van een project."
+          meta={['Houtsoort']}
+          bronnen={voorbeeldBeeld('kast')}
+          alt="Voorbeeldbeeld: kast"
+        />
+        <ProjectKaart
+          href="#kaarten"
+          titel="Voorbeeldproject zonder beeld"
+          samenvatting="Een kaart zonder foto blijft netjes."
+        />
+      </div>
+      <div class="breed">
+        <ProjectKaart
+          href="#kaarten"
+          titel="Brede projectkaart"
+          samenvatting="In een brede container staan beeld en tekst naast elkaar."
+          meta={['Houtsoort', 'Plaats']}
+          bronnen={voorbeeldBeeld('dressoir')}
+          alt="Voorbeeldbeeld: dressoir"
+          sizes="(min-width: 64rem) 40vw, 100vw"
+        />
+      </div>
+      <div class="raster">
+        <DienstKaart
+          href="#kaarten"
+          titel="Voorbeelddienst"
+          kort="Voorbeeldtekst: wat, voor wie en waar."
+          icoon="kast"
+        />
+        <DienstKaart
+          href="#kaarten"
+          titel="Nog een dienst"
+          kort="Voorbeeldtekst: wat, voor wie en waar."
+          icoon="trap"
+        />
+        <DienstKaart
+          href="#kaarten"
+          titel="Derde dienst"
+          kort="Voorbeeldtekst: wat, voor wie en waar."
+          icoon="tafel"
+        />
+      </div>
+    </section>
+
+    <section aria-labelledby="galerij">
+      <Sectiekop
+        id="galerij"
+        kicker="Beeld"
+        titel="Galerij met lightbox"
+        intro="Klik op een beeld om het groot te bekijken. Zonder JavaScript opent het beeld als gewone link."
+      />
+      <Galerij items={galerij} taal="nl" sizes="(min-width: 48rem) 30vw, 50vw" />
+    </section>
+
+    <section aria-labelledby="review">
+      <Sectiekop id="review" kicker="Vertrouwen" titel="Review" />
+      <div class="raster">
+        <Review
+          naam="Voorbeeldnaam"
+          plaats="Voorbeeldplaats"
+          tekst="Voorbeeldtekst van een review. Op de site komen alleen echte reviews, met toestemming."
+          bron="Voorbeeldbron"
+          datum="2026-01-15"
+          score={5}
+          taal="nl"
+        />
+        <Review
+          naam="Voorbeeldnaam"
+          tekst="Een review zonder score en zonder plaats."
+          bron="Voorbeeldbron"
+          datum="2026-02-01"
+          taal="nl"
+        />
+      </div>
+    </section>
+
+    <section aria-labelledby="faq">
+      <Sectiekop id="faq" kicker="Vragen" titel="Veelgestelde vragen" />
+      <Faq
+        naam="styleguide"
+        items={[
+          {
+            vraag: 'Voorbeeldvraag één?',
+            antwoord: 'Voorbeeldantwoord. Er is steeds maar één vraag tegelijk open.',
+          },
+          {
+            vraag: 'Voorbeeldvraag twee?',
+            antwoord: 'Eerste alinea van het antwoord.\n\nTweede alinea van het antwoord.',
+          },
+          { vraag: 'Voorbeeldvraag drie?', antwoord: 'Voorbeeldantwoord.' },
+        ]}
+      />
+    </section>
+
+    <CtaBlok
+      id="cta"
+      titel="Voorbeeld: iets op maat laten maken?"
+      knop={{ href: '#formulier', label: 'Voorbeeldknop' }}
+    >
+      <p>Voorbeeldtekst voor een oproep tot actie, in een donkere sectie.</p>
+    </CtaBlok>
+
+    <section aria-labelledby="formulier">
+      <Sectiekop id="formulier" kicker="Invoer" titel="Formuliervelden" />
+      <form class="formulier" action="#formulier" method="get">
+        <Veld naam="naam" label="Naam" verplicht autocomplete="name" taal="nl" />
+        <Veld
+          naam="email"
+          label="E-mailadres"
+          type="email"
+          verplicht
+          autocomplete="email"
+          hint="We gebruiken uw e-mailadres alleen om te antwoorden."
+          taal="nl"
+        />
+        <Veld naam="telefoon" label="Telefoon" type="tel" autocomplete="tel" taal="nl" />
+        <Veld
+          naam="plaats"
+          label="Plaats"
+          fout="Voorbeeld van een foutmelding."
+          waarde="?"
+          taal="nl"
+        />
+        <Veld
+          naam="budget"
+          label="Budgetindicatie"
+          type="select"
+          taal="nl"
+          opties={[
+            { waarde: 'onbekend', label: 'Weet ik nog niet' },
+            { waarde: 'a', label: 'Voorbeeldbandbreedte A' },
+            { waarde: 'b', label: 'Voorbeeldbandbreedte B' },
+          ]}
+        />
+        <Keuzegroep
+          naam="soort"
+          legend="Soort opdracht"
+          verplicht
+          taal="nl"
+          opties={[
+            { waarde: 'meubel', label: 'Meubel' },
+            { waarde: 'interieur', label: 'Interieur' },
+            { waarde: 'anders', label: 'Iets anders' },
+          ]}
+        />
+        <Veld naam="omschrijving" label="Omschrijving" type="textarea" verplicht taal="nl" />
+        <Keuzegroep
+          naam="toestemming"
+          legend="Privacy"
+          type="checkbox"
+          verplicht
+          taal="nl"
+          opties={[{ waarde: 'ja', label: 'Ik ga akkoord met de privacyverklaring.' }]}
+        />
+        <div>
+          <Knop type="submit">Voorbeeld versturen</Knop>
+        </div>
+      </form>
+    </section>
+  </div>
+</Basis>
+
+<style>
+  @layer componenten {
+    .styleguide {
+      display: grid;
+      gap: var(--ruimte-2xl);
+      max-inline-size: var(--inhoud-breed);
+      margin-inline: auto;
+      padding: var(--ruimte-xl) var(--kantlijn) var(--ruimte-3xl);
+    }
+    .lead {
+      font-size: var(--tekst-l);
+      color: var(--kleur-tekst-zacht);
+    }
+    .rij {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ruimte-s);
+      margin-block-end: var(--ruimte-s);
+    }
+    .raster {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+      gap: var(--ruimte-m);
+      margin-block-end: var(--ruimte-m);
+    }
+    .breed {
+      margin-block-end: var(--ruimte-m);
+    }
+    .formulier {
+      display: grid;
+      gap: var(--ruimte-m);
+    }
+  }
+</style>

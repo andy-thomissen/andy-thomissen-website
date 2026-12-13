@@ -1,0 +1,65 @@
+---
+// Veelgestelde vragen als accordion. <details name> houdt één vraag tegelijk open.
+interface Props {
+  items: { vraag: string; antwoord: string }[];
+  /** Groepsnaam: vragen met dezelfde naam sluiten elkaar af. */
+  naam: string;
+}
+const { items, naam } = Astro.props;
+---
+
+<div class="faq">
+  {items.map(({ vraag, antwoord }) => (
+    <details name={naam}>
+      <summary>{vraag}</summary>
+      <div class="antwoord">
+        {antwoord.split(/\n{2,}/).map((alinea) => (
+          <p>{alinea}</p>
+        ))}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  @layer componenten {
+    .faq {
+      border-block-start: var(--rand-dun) solid var(--kleur-rand);
+    }
+    details {
+      border-block-end: var(--rand-dun) solid var(--kleur-rand);
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ruimte-s);
+      min-block-size: var(--doel-min);
+      padding-block: var(--ruimte-s);
+      font-family: var(--font-display);
+      font-size: var(--tekst-l);
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: '+' / '';
+      flex: none;
+      font-family: var(--font-tekst);
+      font-size: var(--tekst-xl);
+      color: var(--kleur-merk);
+      transition: rotate var(--duur-snel) var(--easing-uit);
+    }
+    details[open] summary::after {
+      rotate: 45deg;
+    }
+    .antwoord {
+      display: grid;
+      gap: var(--ruimte-xs);
+      padding-block-end: var(--ruimte-m);
+      color: var(--kleur-tekst-zacht);
+    }
+  }
+</style>

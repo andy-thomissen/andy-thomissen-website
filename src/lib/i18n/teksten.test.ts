@@ -10,9 +10,14 @@ describe('UI-teksten', () => {
   it('geen lege teksten', () => {
     for (const taal of TALEN) {
       for (const [sleutel, waarde] of Object.entries(TEKSTEN[taal])) {
-        expect(waarde.trim(), `${taal}.${sleutel}`).not.toBe('');
+        const tekst = typeof waarde === 'function' ? waarde(1, 2) : waarde;
+        expect(tekst.trim(), `${taal}.${sleutel}`).not.toBe('');
       }
     }
+  });
+  it('teksten met een getal vullen dat getal in', () => {
+    expect(t('nl').fotoVan(2, 5)).toBe('Foto 2 van 5');
+    expect(t('en').sterren(4)).toBe('4 out of 5 stars');
   });
   it('t() geeft de teksten van de taal', () => {
     expect(t('en').naarInhoud).toBe('Skip to content');

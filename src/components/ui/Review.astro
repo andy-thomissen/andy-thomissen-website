@@ -1,0 +1,88 @@
+---
+// Eén echte review: citaat, naam, plaats, bron en datum. Score alleen als die er is.
+import { HTML_LANG, type Taal } from '../../lib/i18n/talen';
+import { t } from '../../lib/i18n/teksten';
+
+interface Props {
+  naam: string;
+  tekst: string;
+  /** Leesbare bron, bijvoorbeeld "Google". */
+  bron: string;
+  bronUrl?: string;
+  /** ISO-datum (JJJJ-MM-DD). */
+  datum: string;
+  plaats?: string;
+  score?: number;
+  taal: Taal;
+}
+const { naam, tekst, bron, bronUrl, datum, plaats, score, taal } = Astro.props;
+const datumTekst = new Intl.DateTimeFormat(HTML_LANG[taal], {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(`${datum}T00:00:00Z`));
+const sterren = score ? Math.max(0, Math.min(5, Math.round(score))) : 0;
+const ster = '★';
+---
+
+<figure class="review">
+  {sterren > 0 && (
+    <p class="score" role="img" aria-label={t(taal).sterren(sterren)}>
+      <span aria-hidden="true">
+        {ster.repeat(sterren)}
+        <span class="leeg">{ster.repeat(5 - sterren)}</span>
+      </span>
+    </p>
+  )}
+  <blockquote>
+    <p>{tekst}</p>
+  </blockquote>
+  <figcaption>
+    <span class="naam">{plaats ? `${naam}, ${plaats}` : naam}</span>
+    <span class="bron">
+      {bronUrl ? <a href={bronUrl}>{bron}</a> : bron}, <time datetime={datum}>{datumTekst}</time>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  @layer componenten {
+    .review {
+      display: grid;
+      gap: var(--ruimte-s);
+      padding: var(--ruimte-l);
+      background: var(--kleur-vlak);
+      border: var(--rand-dun) solid var(--kleur-rand);
+      border-radius: var(--radius-l);
+    }
+    .score {
+      color: var(--kleur-merk);
+      font-size: var(--tekst-l);
+      letter-spacing: 0.1em;
+    }
+    .leeg {
+      color: var(--kleur-rand-sterk);
+    }
+    blockquote {
+      font-family: var(--font-display);
+      font-size: var(--tekst-l);
+      line-height: var(--regelhoogte-tekst);
+    }
+    blockquote p::before {
+      content: '\201C' / '';
+    }
+    blockquote p::after {
+      content: '\201D' / '';
+    }
+    figcaption {
+      display: grid;
+      gap: var(--ruimte-3xs);
+      font-size: var(--tekst-s);
+      color: var(--kleur-tekst-zacht);
+    }
+    .naam {
+      font-weight: var(--gewicht-medium);
+      color: var(--kleur-tekst);
+    }
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+// Formulierveld met label, hint en foutmelding. Niet-verplichte velden krijgen
+// "(optioneel)" in het label.
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  naam: string;
+  label: string;
+  taal: Taal;
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  verplicht?: boolean;
+  hint?: string;
+  fout?: string;
+  autocomplete?: string;
+  waarde?: string;
+  opties?: { waarde: string; label: string }[];
+  id?: string;
+}
+const {
+  naam,
+  label,
+  taal,
+  type = 'text',
+  verplicht = false,
+  hint,
+  fout,
+  autocomplete,
+  waarde,
+  opties = [],
+  id = `veld-${naam}`,
+} = Astro.props;
+const hintId = `${id}-hint`;
+const foutId = `${id}-fout`;
+const beschrijving = [hint && hintId, fout && foutId].filter(Boolean).join(' ') || undefined;
+const gemeen = {
+  id,
+  name: naam,
+  required: verplicht,
+  autocomplete,
+  'aria-describedby': beschrijving,
+  'aria-invalid': fout ? ('true' as const) : undefined,
+};
+---
+
+<div class:list={['veld', { 'met-fout': fout }]}>
+  <label for={id}>
+    {label}
+    {!verplicht && <span class="optioneel">{t(taal).optioneel}</span>}
+  </label>
+  {hint && (
+    <p class="hint" id={hintId}>
+      {hint}
+    </p>
+  )}
+  {type === 'textarea' ? (
+    <textarea {...gemeen} rows="6" set:text={waarde ?? ''} />
+  ) : type === 'select' ? (
+    <select {...gemeen}>
+      {opties.map((o) => (
+        <option value={o.waarde} selected={o.waarde === waarde}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  ) : (
+    <input {...gemeen} type={type} value={waarde} />
+  )}
+  {fout && (
+    <p class="fout" id={foutId}>
+      {fout}
+    </p>
+  )}
+</div>
+
+<style>
+  @layer componenten {
+    .veld {
+      display: grid;
+      gap: var(--ruimte-3xs);
+      max-inline-size: var(--inhoud-smal);
+    }
+    label {
+      font-weight: var(--gewicht-medium);
+    }
+    .optioneel {
+      margin-inline-start: var(--ruimte-3xs);
+      font-weight: var(--gewicht-normaal);
+      color: var(--kleur-tekst-zacht);
+    }
+    .hint {
+      font-size: var(--tekst-s);
+      color: var(--kleur-tekst-zacht);
+    }
+    input,
+    textarea,
+    select {
+      inline-size: 100%;
+      min-block-size: var(--doel-min);
+      padding: var(--ruimte-2xs) var(--ruimte-xs);
+      border: var(--rand-dun) solid var(--kleur-rand-sterk);
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak);
+      color: var(--kleur-tekst);
+    }
+    textarea {
+      resize: vertical;
+    }
+    .met-fout :is(input, textarea, select) {
+      border-color: var(--kleur-fout);
+      border-width: var(--rand-dik);
+    }
+    .fout {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      color: var(--kleur-fout);
+    }
+    .fout::before {
+      content: '! ' / '';
+    }
+  }
+</style>
