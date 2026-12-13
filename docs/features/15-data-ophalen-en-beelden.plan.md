@@ -47,7 +47,7 @@
   - `BREEDTES = [320, 480, 640, 800, 1024, 1280, 1600, 2048]`;
   - `breedtesVoor(origineel: number): number[]` (review-focuspunt 3);
   - `objectPositie(hotspot?): string`;
-  - `beeldBronnen(beeld, { verhouding?: number }): { avif: string; webp: string; jpg: string; src: string; breedte: number; hoogte: number } | null` (review-focuspunt 5).
+  - `beeldBronnen(beeld, { verhouding?: number }): { src: string; srcset: string; breedte: number; hoogte: number; positie: string; lqip?: string } | null` (`auto=format`, zie de keuzes in de spec) (review-focuspunt 5).
 - `src/components/beeld/Beeld.astro`. Props: `beeld`, `alt`, `sizes`, `verhouding?`, `prioriteit?` en `class?`.
 - Tests: unit voor `beeld.ts`, en een component-test met de Astro Container API op de HTML-uitvoer.
 

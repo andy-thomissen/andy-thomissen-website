@@ -1,0 +1,60 @@
+---
+// Responsive beeld uit Sanity. Zie src/lib/sanity/beeld.ts voor de logica en
+// docs/features/15-data-ophalen-en-beelden.md voor de keuzes.
+import { beeldBronnen, type BeeldInvoer } from '../../lib/sanity/beeld';
+
+interface Props {
+  beeld: BeeldInvoer | null | undefined;
+  /** Alt-tekst in de taal van de pagina; leeg ('') alleen voor decoratieve beelden. */
+  alt: string;
+  /** Hoe breed het beeld wordt getoond, bijvoorbeeld "(min-width: 60rem) 50vw, 100vw". */
+  sizes: string;
+  /** Vaste verhouding (breedte / hoogte), bijvoorbeeld 16 / 9. Sanity snijdt bij rond het focuspunt. */
+  verhouding?: number;
+  /** Voor het hoofdbeeld boven de vouw (LCP): meteen laden met hoge prioriteit. */
+  prioriteit?: boolean;
+  class?: string;
+}
+
+const { beeld, alt, sizes, verhouding, prioriteit = false, class: klasse } = Astro.props;
+const bronnen = beeldBronnen(beeld, verhouding ? { verhouding } : {});
+const stijl = bronnen
+  ? [
+      `--beeld-positie: ${bronnen.positie}`,
+      ...(bronnen.lqip ? [`--beeld-lqip: url("${bronnen.lqip}")`] : []),
+    ].join('; ')
+  : '';
+---
+
+{bronnen && (
+  <img
+    class:list={['beeld', klasse]}
+    src={bronnen.src}
+    srcset={bronnen.srcset}
+    sizes={sizes}
+    width={bronnen.breedte}
+    height={bronnen.hoogte}
+    alt={alt}
+    loading={prioriteit ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={prioriteit ? 'high' : undefined}
+    style={stijl}
+  />
+)}
+
+<style>
+  @layer componenten {
+    .beeld {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+      object-fit: cover;
+      object-position: var(--beeld-positie, 50% 50%);
+      /* Vage voorvertoning (LQIP) tot het echte beeld geladen is. */
+      background-color: var(--kleur-vlak-subtiel);
+      background-image: var(--beeld-lqip, none);
+      background-size: cover;
+      background-position: var(--beeld-positie, 50% 50%);
+    }
+  }
+</style>
