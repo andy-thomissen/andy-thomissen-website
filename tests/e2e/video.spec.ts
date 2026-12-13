@@ -13,7 +13,7 @@ test.describe('video-facade', () => {
     });
     await page.goto('/styleguide/');
     await page.locator('[data-video]').first().scrollIntoViewIfNeeded();
-    await page.waitForTimeout(500);
+    await page.waitForLoadState('networkidle');
     expect(extern).toEqual([]);
     const cookies = await page.context().cookies();
     expect(cookies.filter((c) => /youtube|google/.test(c.domain))).toEqual([]);
@@ -29,6 +29,8 @@ test.describe('video-facade', () => {
       /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?autoplay=1/,
     );
     await expect(iframe).toHaveAttribute('title', /.+/);
+    await expect(iframe).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    await expect(iframe).toHaveAttribute('allow', /autoplay/);
     await expect(iframe).toBeFocused();
   });
 

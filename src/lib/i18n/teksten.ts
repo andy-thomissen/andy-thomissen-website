@@ -23,7 +23,6 @@ const nl = {
   sterren: (n: number) => `${n} van 5 sterren`,
   videoAfspelen: (titel: string) => `Video afspelen: ${titel}`,
   videoPrivacy: 'Pas als u op afspelen klikt, laadt de video van YouTube (youtube-nocookie.com).',
-  videoOpYoutube: 'Bekijk op YouTube',
 };
 
 export type UiTeksten = typeof nl;
@@ -50,7 +49,6 @@ const en: UiTeksten = {
   sterren: (n: number) => `${n} out of 5 stars`,
   videoAfspelen: (titel: string) => `Play video: ${titel}`,
   videoPrivacy: 'The video only loads from YouTube (youtube-nocookie.com) when you click play.',
-  videoOpYoutube: 'Watch on YouTube',
 };
 
 export const TEKSTEN: Record<Taal, UiTeksten> = { nl, en };

@@ -68,9 +68,12 @@ const heeftPoster = Boolean(poster || posterBeeld?.asset);
     knop.addEventListener('click', (e) => {
       // Nieuw tabblad of venster: gewoon naar YouTube.
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const id = video.dataset.id ?? '';
+      // Alleen een geldig video-ID (11 tekens) wordt een speler; anders gewoon de link.
+      if (!/^[\w-]{11}$/.test(id)) return;
       e.preventDefault();
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${video.dataset.id}?autoplay=1&rel=0`;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
       iframe.title = video.dataset.titel ?? '';
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
