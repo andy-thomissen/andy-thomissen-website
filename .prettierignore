@@ -12,3 +12,4 @@ studio/.sanity
 studio/schema.json
 # gegenereerd door Sanity TypeGen
 src/lib/sanity/sanity.types.ts
+*.tmp.mjs

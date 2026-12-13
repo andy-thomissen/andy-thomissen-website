@@ -1,0 +1,113 @@
+import { describe, it, expect } from 'vitest';
+import { ROUTES, pagina, detailPad } from './routes';
+import { laadInhoud } from './inhoud';
+import { beeldVan } from './weergave';
+import { VOORBEELD } from './voorbeeld-inhoud';
+import { isVertaald } from '../sanity/taal';
+
+describe('routes', () => {
+  it('vaste pagina’s per taal', () => {
+    expect(pagina('diensten', 'nl')).toBe('/diensten/');
+    expect(pagina('diensten', 'en')).toBe('/en/services/');
+    expect(pagina('home', 'en')).toBe('/en/');
+    expect(pagina('aanvraag', 'nl')).toBe('/aanvraag/');
+  });
+  it('alle routes beginnen en eindigen met een slash en EN begint met /en/', () => {
+    for (const r of Object.values(ROUTES)) {
+      expect(r.nl).toMatch(/^\/.*\/$|^\/$/);
+      expect(r.en).toMatch(/^\/en\//);
+    }
+  });
+  it('detailpad alleen als het document in die taal bestaat', () => {
+    const dienst = VOORBEELD.diensten[0]!;
+    expect(detailPad('diensten', dienst, 'nl')).toBe(`/diensten/${dienst.slug.nl.current}/`);
+    const zonderEn = { ...dienst, titel: { ...dienst.titel, en: undefined } };
+    expect(detailPad('diensten', zonderEn, 'en')).toBeUndefined();
+  });
+});
+
+describe('laadInhoud', () => {
+  it('gebruikt Sanity-content als die er is, voorbeeldinhoud per leeg type', async () => {
+    const echteDienst = { ...VOORBEELD.diensten[0]!, _id: 'echt' };
+    const inhoud = await laadInhoud(async (query) =>
+      query.includes('"dienst"') ? [echteDienst] : query.includes('siteInstellingen') ? null : [],
+    );
+    expect(inhoud.diensten.map((d) => d._id)).toEqual(['echt']);
+    expect(inhoud.projecten).toBe(VOORBEELD.projecten);
+    expect(inhoud.voorbeeld).toContain('projecten');
+    expect(inhoud.voorbeeld).not.toContain('diensten');
+  });
+  it('reviews en video’s krijgen nooit voorbeeldinhoud (niets verzinnen)', async () => {
+    const inhoud = await laadInhoud(async () => []);
+    expect(inhoud.reviews).toEqual([]);
+    expect(inhoud.videos).toEqual([]);
+  });
+  it('bedrijfsgegevens: uit Sanity, anders het bekende adres', async () => {
+    const leeg = await laadInhoud(async () => []);
+    expect(leeg.instellingen.adres?.straat).toBe('Kiezelweg 116');
+    const echt = await laadInhoud(async (q) =>
+      q.includes('siteInstellingen') ? { bedrijfsnaam: 'X', adres: null } : [],
+    );
+    expect(echt.instellingen.bedrijfsnaam).toBe('X');
+  });
+  it('een fout bij ophalen breekt de build (geen stille lege site)', async () => {
+    await expect(
+      laadInhoud(async () => {
+        throw new Error('netwerk');
+      }),
+    ).rejects.toThrow('netwerk');
+  });
+});
+
+describe('voorbeeldinhoud', () => {
+  it('is volledig vertaald (NL en EN) zodat beide talen bestaan', () => {
+    for (const d of VOORBEELD.diensten)
+      expect(
+        isVertaald(d, 'en', {
+          basis: { nl: '/', en: '/en/' },
+          slug: (x) => x.slug,
+          vereist: (x) => [x.titel, x.kort],
+        }),
+      ).toBe(true);
+    for (const p of VOORBEELD.projecten) expect(p.titel?.en).toBeTruthy();
+  });
+  it('is herkenbaar als voorbeeld', () => {
+    for (const p of VOORBEELD.projecten) expect(p._id).toMatch(/^voorbeeld-/);
+    for (const d of VOORBEELD.diensten) expect(d._id).toMatch(/^voorbeeld-/);
+  });
+});
+
+describe('beeldVan', () => {
+  it('voorbeeldbeeld of niets', () => {
+    expect(beeldVan(VOORBEELD.projecten[0]!.fotos[0])?.src).toMatch(/^\/voorbeeld\/.+\.svg$/);
+    expect(beeldVan(null)).toBeNull();
+    expect(beeldVan({ asset: null, hotspot: null, crop: null })).toBeNull();
+  });
+});
+
+import { dienstKaarten, projectKaarten } from './weergave';
+
+describe('kaarten', () => {
+  it('dienstkaarten in de taal, met link naar de detailpagina', () => {
+    const [k] = dienstKaarten(VOORBEELD.diensten, 'en');
+    expect(k).toMatchObject({
+      href: '/en/services/bespoke-furniture/',
+      titel: 'Bespoke furniture',
+      icoon: 'tafel',
+    });
+  });
+  it('documenten zonder vertaling vallen weg (geen dode links)', () => {
+    const zonderEn = {
+      ...VOORBEELD.diensten[0]!,
+      kort: { _type: 'langeTekstNlEn' as const, nl: 'Alleen NL' },
+    };
+    expect(dienstKaarten([zonderEn], 'en')).toEqual([]);
+    expect(dienstKaarten([zonderEn], 'nl')).toHaveLength(1);
+  });
+  it('projectkaarten met hoofdfoto en alt in de taal', () => {
+    const [k] = projectKaarten(VOORBEELD.projecten, 'nl');
+    expect(k!.href).toBe('/projecten/voorbeeld-eettafel/');
+    expect(k!.bronnen?.src).toBe('/voorbeeld/tafel.svg');
+    expect(k!.alt).toBe('Voorbeeldbeeld van een eettafel');
+  });
+});

@@ -80,4 +80,24 @@ test.describe('overgangen en scroll-animaties', () => {
     );
     expect(voorwaarden).toEqual([expect.stringContaining('prefers-reduced-motion: no-preference')]);
   });
+
+  test('een hoge sectie is volledig zichtbaar zodra de bovenkant halverwege het scherm staat', async ({
+    browser,
+  }) => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    await page.goto('/');
+    const ondersteund = await page.evaluate(() => CSS.supports('animation-timeline: view()'));
+    test.skip(!ondersteund, 'geen scroll-driven animations');
+    const sectie = page.locator('section:has(#diensten)');
+    expect((await sectie.boundingBox())!.height).toBeGreaterThan(700);
+    // Bovenkant van de sectie halverwege het scherm: de lezer is al aan het lezen.
+    await sectie.evaluate((el) =>
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2,
+        behavior: 'instant',
+      }),
+    );
+    await expect.poll(() => sectie.evaluate((el) => Number(getComputedStyle(el).opacity))).toBe(1);
+    await page.close();
+  });
 });

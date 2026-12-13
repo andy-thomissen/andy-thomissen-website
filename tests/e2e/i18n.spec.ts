@@ -29,9 +29,16 @@ test.describe('tweetaligheid en basislayout', () => {
   });
 
   test('taalwisselaar gaat naar de vertaalde pagina en terug', async ({ page }) => {
+    // Op smalle schermen zit de taalwisselaar in het menu.
+    const openMenu = async () => {
+      const knop = page.locator('.menuknop');
+      if (await knop.isVisible()) await knop.click();
+    };
     await page.goto('/');
+    await openMenu();
     await page.getByRole('link', { name: 'English' }).click();
     await expect(page).toHaveURL(/\/en\/$/);
+    await openMenu();
     await page.getByRole('link', { name: 'Nederlands' }).click();
     await expect(page).toHaveURL(/\/$/);
   });

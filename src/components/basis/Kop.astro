@@ -1,18 +1,36 @@
 ---
+// Kop met merk, hoofdmenu, taalwisselaar en de aanvraagknop. Op smalle schermen
+// opent het menu via de native popover-API (werkt zonder JavaScript); op brede
+// schermen staat het gewoon in de kop (container query).
 import MerkAtZwaluwstaart from '../brand/MerkAtZwaluwstaart.astro';
 import Taalwisselaar from './Taalwisselaar.astro';
 import { SITE_NAME } from '../../lib/site';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
 import type { Alternatieven } from '../../lib/i18n/alternatieven';
+import { pagina, type Route } from '../../lib/content/routes';
 
 interface Props {
   taal: Taal;
   alternatieven: Alternatieven;
 }
 const { taal, alternatieven } = Astro.props;
-const home = taal === 'nl' ? '/' : `/${taal}/`;
 const teksten = t(taal);
+const home = pagina('home', taal);
+const huidig = Astro.url.pathname;
+
+const ITEMS: [Route, string][] = [
+  ['diensten', teksten.navDiensten],
+  ['projecten', teksten.navProjecten],
+  ['videos', teksten.navVideos],
+  ['overAndy', teksten.navOverAndy],
+  ['contact', teksten.navContact],
+];
+const items = ITEMS.map(([route, label]) => {
+  const href = pagina(route, taal);
+  return { href, label, actief: huidig.startsWith(href) };
+});
+const aanvraag = pagina('aanvraag', taal);
 ---
 
 <header class="kop">
@@ -24,7 +42,44 @@ const teksten = t(taal);
       {SITE_NAME}
     </span>
   </a>
-  <Taalwisselaar taal={taal} alternatieven={alternatieven} />
+
+  <button class="menuknop" type="button" popovertarget="hoofdmenu" aria-label={teksten.menu}>
+    <span class="streepjes" aria-hidden="true"></span>
+    <span class="menulabel">{teksten.menu}</span>
+  </button>
+
+  <div class="menu" id="hoofdmenu" popover>
+    <button
+      class="sluitknop"
+      type="button"
+      popovertarget="hoofdmenu"
+      popovertargetaction="hide"
+      aria-label={teksten.menuSluiten}
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+    <nav class="hoofdmenu" aria-label={teksten.hoofdmenu}>
+      <ul role="list">
+        {items.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.actief ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="extra">
+      <Taalwisselaar taal={taal} alternatieven={alternatieven} />
+      <a
+        class="aanvraag"
+        href={aanvraag}
+        aria-current={huidig.startsWith(aanvraag) ? 'page' : undefined}
+      >
+        {teksten.ctaAanvraag}
+      </a>
+    </div>
+  </div>
 </header>
 
 <style>
@@ -38,6 +93,7 @@ const teksten = t(taal);
       gap: var(--ruimte-s);
       padding: var(--ruimte-xs) var(--kantlijn);
       border-block-end: var(--rand-dun) solid var(--kleur-rand);
+      background: var(--kleur-achtergrond);
     }
     .merklink {
       display: inline-flex;
@@ -56,10 +112,162 @@ const teksten = t(taal);
       font-weight: var(--gewicht-medium);
       white-space: nowrap;
     }
+
+    /* Menuknop (alleen op smalle schermen) */
+    .menuknop,
+    .sluitknop {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ruimte-2xs);
+      min-block-size: var(--doel-min);
+      min-inline-size: var(--doel-min);
+      padding: var(--ruimte-3xs) var(--ruimte-xs);
+      border: var(--rand-dun) solid var(--kleur-rand-sterk);
+      border-radius: var(--radius-rond);
+      background: transparent;
+      color: var(--kleur-tekst);
+      font-weight: var(--gewicht-medium);
+      cursor: pointer;
+    }
+    .sluitknop {
+      justify-content: center;
+      justify-self: end;
+      font-size: var(--tekst-xl);
+    }
+    .streepjes,
+    .streepjes::before,
+    .streepjes::after {
+      display: block;
+      inline-size: 1.1em;
+      block-size: var(--rand-dik);
+      border-radius: var(--radius-rond);
+      background: currentColor;
+    }
+    .streepjes {
+      position: relative;
+    }
+    .streepjes::before,
+    .streepjes::after {
+      content: '';
+      position: absolute;
+    }
+    .streepjes::before {
+      inset-block-start: -0.35em;
+    }
+    .streepjes::after {
+      inset-block-start: 0.35em;
+    }
+
+    /* Menu als popover (smal) */
+    .menu {
+      inset: 0 0 auto auto;
+      inline-size: min(22rem, 100%);
+      block-size: 100dvh;
+      margin: 0;
+      padding: var(--ruimte-m) var(--kantlijn);
+      border: 0;
+      border-inline-start: var(--rand-dun) solid var(--kleur-rand);
+      background: var(--kleur-achtergrond);
+      color: var(--kleur-tekst);
+      box-shadow: var(--schaduw-l);
+    }
+    .menu:popover-open {
+      display: grid;
+      align-content: start;
+      gap: var(--ruimte-l);
+    }
+    .menu::backdrop {
+      background: color-mix(in oklch, var(--kleur-tekst) 40%, transparent);
+    }
+    .hoofdmenu ul {
+      display: grid;
+      gap: var(--ruimte-3xs);
+      padding: 0;
+      list-style: none;
+    }
+    .hoofdmenu a {
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      min-block-size: var(--doel-min);
+      color: var(--kleur-tekst);
+      font-family: var(--font-display);
+      font-size: var(--tekst-xl);
+      text-decoration: none;
+    }
+    .hoofdmenu a[aria-current='page'] {
+      color: var(--kleur-link);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3em;
+    }
+    .hoofdmenu a:hover {
+      text-decoration: underline;
+    }
+    .extra {
+      display: grid;
+      gap: var(--ruimte-s);
+      justify-items: start;
+    }
+    .aanvraag {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--doel-min);
+      padding: var(--ruimte-2xs) var(--ruimte-m);
+      border-radius: var(--radius-rond);
+      background: var(--kleur-knop);
+      color: var(--kleur-knop-tekst);
+      font-weight: var(--gewicht-medium);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .aanvraag:hover {
+      background: color-mix(in oklch, var(--kleur-knop), var(--kleur-merk) 30%);
+    }
+
     /* Op heel smalle schermen alleen het beeldmerk; de naam staat in het aria-label. */
     @container (inline-size < 22rem) {
       .merknaam {
         display: none;
+      }
+    }
+    @container (inline-size < 26rem) {
+      .menulabel {
+        display: none;
+      }
+    }
+
+    /* Breed: menu staat gewoon in de kop. */
+    @container (inline-size >= 64rem) {
+      .menuknop,
+      .sluitknop {
+        display: none;
+      }
+      .menu {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: var(--ruimte-l);
+        inline-size: auto;
+        block-size: auto;
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        overflow: visible;
+      }
+      .hoofdmenu ul {
+        display: flex;
+        gap: var(--ruimte-m);
+      }
+      .hoofdmenu a {
+        font-family: var(--font-tekst);
+        font-size: var(--tekst-m);
+      }
+      .extra {
+        display: flex;
+        align-items: center;
+        gap: var(--ruimte-m);
       }
     }
   }

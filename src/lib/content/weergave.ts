@@ -1,0 +1,72 @@
+// Van content naar wat componenten nodig hebben.
+import { beeldBronnen, type BeeldBronnen, type BeeldInvoer } from '../sanity/beeld';
+import { voorbeeldBeeld, type Voorbeeld } from '../voorbeeld';
+import { inTaal } from '../sanity/taal';
+import type { Taal } from '../i18n/talen';
+import type { IcoonNaam } from '../../components/icoon/iconen';
+import { detailPad } from './routes';
+import type { Dienst, Project } from './inhoud';
+
+type MetVoorbeeld = BeeldInvoer & { voorbeeld?: Voorbeeld };
+
+/** Bronnen voor een beeld uit Sanity of een voorbeeldbeeld; null als er geen beeld is. */
+export function beeldVan(beeld: MetVoorbeeld | null | undefined): BeeldBronnen | null {
+  if (!beeld) return null;
+  if (beeld.voorbeeld) return voorbeeldBeeld(beeld.voorbeeld);
+  return beeldBronnen(beeld);
+}
+
+export interface DienstKaartData {
+  id: string;
+  href: string;
+  titel: string;
+  kort: string;
+  icoon?: IcoonNaam;
+}
+
+/** Kaarten voor diensten die in deze taal bestaan. */
+export function dienstKaarten(diensten: Dienst[], taal: Taal): DienstKaartData[] {
+  return diensten.flatMap((d) => {
+    const href = detailPad('diensten', d, taal);
+    const titel = inTaal(d.titel, taal);
+    if (!href || !titel) return [];
+    return [
+      { id: d._id, href, titel, kort: inTaal(d.kort, taal) ?? '', icoon: d.icoon ?? undefined },
+    ];
+  });
+}
+
+export interface ProjectKaartData {
+  id: string;
+  href: string;
+  titel: string;
+  samenvatting?: string;
+  meta: string[];
+  bronnen: BeeldBronnen | null;
+  alt: string;
+}
+
+/** Kaarten voor projecten die in deze taal bestaan. */
+export function projectKaarten(projecten: Project[], taal: Taal): ProjectKaartData[] {
+  return projecten.flatMap((p) => {
+    const href = detailPad('projecten', p, taal);
+    const titel = inTaal(p.titel, taal);
+    if (!href || !titel) return [];
+    const hoofdfoto = p.fotos[0] as MetVoorbeeld | undefined;
+    const meta = [
+      ...(p.materialen ?? []).flatMap((m) => inTaal(m, taal) ?? []),
+      ...(p.plaats ? [p.plaats] : []),
+    ];
+    return [
+      {
+        id: p._id,
+        href,
+        titel,
+        samenvatting: inTaal(p.samenvatting, taal),
+        meta,
+        bronnen: beeldVan(hoofdfoto),
+        alt: inTaal(p.fotos[0]?.alt, taal) ?? '',
+      },
+    ];
+  });
+}

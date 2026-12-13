@@ -6,7 +6,6 @@ const nl = {
   ondertitel: 'Schrijnwerk & maatmeubelen',
   naarHome: 'Atelier Thomissen, naar de startpagina',
   taalKiezen: 'Taal',
-  inOpbouw: 'Website in opbouw.',
   adresLabel: 'Adres',
   nietGevondenTitel: 'Pagina niet gevonden',
   nietGevondenTekst: 'Deze pagina bestaat niet (meer). Misschien is ze verhuisd.',
@@ -23,6 +22,19 @@ const nl = {
   sterren: (n: number) => `${n} van 5 sterren`,
   videoAfspelen: (titel: string) => `Video afspelen: ${titel}`,
   videoPrivacy: 'Pas als u op afspelen klikt, laadt de video van YouTube (youtube-nocookie.com).',
+  hoofdmenu: 'Hoofdmenu',
+  menu: 'Menu',
+  menuSluiten: 'Menu sluiten',
+  navDiensten: 'Diensten',
+  navProjecten: 'Projecten',
+  navVideos: 'Video’s',
+  navOverAndy: 'Over Andy',
+  navWerkwijze: 'Werkwijze',
+  navFaq: 'Vragen',
+  navContact: 'Contact',
+  ctaAanvraag: 'Laat iets op maat maken',
+  inOpbouwMelding:
+    'Deze website is in opbouw. Beelden en teksten met het woord “voorbeeld” worden binnenkort vervangen door echt werk van Andy.',
 };
 
 export type UiTeksten = typeof nl;
@@ -32,7 +44,6 @@ const en: UiTeksten = {
   ondertitel: 'Joinery & bespoke furniture',
   naarHome: 'Atelier Thomissen, to the home page',
   taalKiezen: 'Language',
-  inOpbouw: 'Website under construction.',
   adresLabel: 'Address',
   nietGevondenTitel: 'Page not found',
   nietGevondenTekst: 'This page does not exist (anymore). It may have moved.',
@@ -49,6 +60,19 @@ const en: UiTeksten = {
   sterren: (n: number) => `${n} out of 5 stars`,
   videoAfspelen: (titel: string) => `Play video: ${titel}`,
   videoPrivacy: 'The video only loads from YouTube (youtube-nocookie.com) when you click play.',
+  hoofdmenu: 'Main menu',
+  menu: 'Menu',
+  menuSluiten: 'Close menu',
+  navDiensten: 'Services',
+  navProjecten: 'Projects',
+  navVideos: 'Videos',
+  navOverAndy: 'About Andy',
+  navWerkwijze: 'How we work',
+  navFaq: 'FAQ',
+  navContact: 'Contact',
+  ctaAanvraag: 'Request a bespoke piece',
+  inOpbouwMelding:
+    'This website is under construction. Images and texts marked “example” will soon be replaced by Andy’s real work.',
 };
 
 export const TEKSTEN: Record<Taal, UiTeksten> = { nl, en };

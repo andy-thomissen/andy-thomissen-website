@@ -26,3 +26,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #20   | Zwevende iconen                       | afgerond         | [20-zwevende-iconen.md](20-zwevende-iconen.md)                                   |
 | #21   | Pagina-overgangen en scroll-animaties | afgerond         | [21-overgangen-en-scroll-animaties.md](21-overgangen-en-scroll-animaties.md)     |
 | #22   | Privacyvriendelijke video-embed       | afgerond         | [22-video-embed.md](22-video-embed.md)                                           |
+| #23   | Home                                  | in uitvoering    | [23-home.md](23-home.md)                                                         |

@@ -45,3 +45,6 @@ lighthouse-rapport/
 studio/dist/
 studio/.sanity/
 studio/node_modules/
+
+# tijdelijke hulpscripts
+*.tmp.mjs
