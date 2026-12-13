@@ -27,3 +27,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #21   | Pagina-overgangen en scroll-animaties | afgerond         | [21-overgangen-en-scroll-animaties.md](21-overgangen-en-scroll-animaties.md)     |
 | #22   | Privacyvriendelijke video-embed       | afgerond         | [22-video-embed.md](22-video-embed.md)                                           |
 | #23   | Home                                  | afgerond         | [23-home.md](23-home.md)                                                         |
+| #24   | Diensten (overzicht en detail)        | in uitvoering    | [24-diensten.md](24-diensten.md)                                                 |

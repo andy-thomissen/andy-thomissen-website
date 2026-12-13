@@ -1,0 +1,13 @@
+---
+import DienstDetail from '../../../components/paginas/DienstDetail.astro';
+import { inhoud } from '../../../lib/content/inhoud';
+import { detailPaden } from '../../../lib/content/routes';
+
+export async function getStaticPaths() {
+  return detailPaden('diensten', (await inhoud()).diensten, 'en');
+}
+
+const { doc, taal, alternatieven } = Astro.props;
+---
+
+<DienstDetail doc={doc} taal={taal} alternatieven={alternatieven} />

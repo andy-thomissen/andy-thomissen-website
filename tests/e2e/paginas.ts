@@ -6,6 +6,8 @@ export const PAGINAS = [
   '/brand/logo-concepten/',
   '/brand/iconen/',
   '/styleguide/',
+  '/diensten/',
+  '/en/services/',
 ];
 
 /** Foutpagina's (status 404): krijgen dezelfde toegankelijkheids- en breedtetests. */

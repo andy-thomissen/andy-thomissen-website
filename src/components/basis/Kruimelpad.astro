@@ -43,6 +43,10 @@ const data = {
 <style>
   @layer componenten {
     .kruimelpad {
+      /* Zelfde kolom als de inhoud (.pagina): breedte begrensd en gecentreerd. */
+      inline-size: 100%;
+      max-inline-size: var(--inhoud-breed);
+      margin-inline: auto;
       padding: var(--ruimte-2xs) var(--kantlijn) 0;
       font-size: var(--tekst-s);
     }

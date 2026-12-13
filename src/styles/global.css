@@ -127,6 +127,26 @@
 }
 
 @layer hulpmiddelen {
+  /* Kolom voor inhoudspagina's: dezelfde breedte en kantlijn als de secties op de home. */
+  .pagina {
+    inline-size: 100%;
+    max-inline-size: var(--inhoud-breed);
+    margin-inline: auto;
+    padding: 0 var(--kantlijn) var(--ruimte-2xl);
+  }
+  .pagina > * + * {
+    margin-block-start: var(--ruimte-xl);
+  }
+  .kaartraster {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--ruimte-m);
+    padding: 0;
+    list-style: none;
+  }
+  .kaartraster > li {
+    display: grid;
+  }
   /* Lopende tekst uit het CMS (rijke tekst). */
   .proza {
     display: grid;

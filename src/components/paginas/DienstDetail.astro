@@ -1,0 +1,156 @@
+---
+// Detailpagina van één dienst (NL en EN).
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import Beeld from '../beeld/Beeld.astro';
+import Sectiekop from '../ui/Sectiekop.astro';
+import ProjectKaart from '../ui/ProjectKaart.astro';
+import Faq from '../ui/Faq.astro';
+import CtaBlok from '../ui/CtaBlok.astro';
+import Pijllink from '../ui/Pijllink.astro';
+import { inhoud, type Dienst } from '../../lib/content/inhoud';
+import { pagina } from '../../lib/content/routes';
+import {
+  beeldVan,
+  faqItems,
+  projectKaarten,
+  projectenVoorDienst,
+} from '../../lib/content/weergave';
+import { rijkeTekstHtml } from '../../lib/content/rijke-tekst';
+import { inTaal } from '../../lib/sanity/taal';
+import { PAGINAS } from '../../lib/i18n/paginas';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+import type { Alternatieven } from '../../lib/i18n/alternatieven';
+
+interface Props {
+  doc: Dienst;
+  taal: Taal;
+  alternatieven: Alternatieven;
+}
+const { doc, taal, alternatieven } = Astro.props;
+const p = PAGINAS[taal].dienst;
+const overzicht = PAGINAS[taal].diensten;
+const teksten = t(taal);
+const data = await inhoud();
+
+const titel = inTaal(doc.titel, taal)!;
+const kort = inTaal(doc.kort, taal);
+const omschrijving = rijkeTekstHtml(doc.omschrijving?.[taal]);
+const beeld = beeldVan(doc.afbeelding);
+const projecten = projectKaarten(projectenVoorDienst(doc, data.projecten), taal).slice(0, 6);
+const faq = faqItems(doc.faq ?? [], taal);
+const seoTitel = inTaal(doc.seo?.titel, taal) ?? titel;
+const seoBeschrijving = inTaal(doc.seo?.beschrijving, taal) ?? kort ?? overzicht.beschrijving;
+---
+
+<Basis
+  taal={taal}
+  titel={seoTitel}
+  beschrijving={seoBeschrijving}
+  alternatieven={alternatieven}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: overzicht.titel, pad: pagina('diensten', taal) },
+    { naam: titel, pad: alternatieven[taal]! },
+  ]}
+>
+  <article class="pagina">
+    <Paginakop titel={titel} kicker={overzicht.titel} icoon={doc.icoon ?? undefined}>
+      {kort && (
+        <aside class="in-het-kort" aria-label={p.inHetKort}>
+          <p class="label">{p.inHetKort}</p>
+          <p>{kort}</p>
+        </aside>
+      )}
+    </Paginakop>
+
+    {beeld && (
+      <Beeld
+        bronnen={beeld}
+        alt={inTaal(doc.afbeelding?.alt, taal) ?? ''}
+        sizes="(min-width: 76rem) 76rem, 100vw"
+        verhouding={16 / 9}
+        prioriteit
+        class="hoofdbeeld"
+      />
+    )}
+
+    {omschrijving && <div class="proza" set:html={omschrijving} />}
+
+    {doc.verzending && (
+      <p class="verzending" role="note">
+        {p.verzending}
+      </p>
+    )}
+
+    {projecten.length > 0 && (
+      <section class="onthul" aria-labelledby="projecten">
+        <Sectiekop id="projecten" titel={p.projectenTitel} />
+        <ul class="kaartraster" role="list">
+          {projecten.map((k) => (
+            <li>
+              <ProjectKaart
+                href={k.href}
+                titel={k.titel}
+                samenvatting={k.samenvatting}
+                meta={k.meta}
+                bronnen={k.bronnen}
+                alt={k.alt}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {faq.length > 0 && (
+      <section class="onthul" aria-labelledby="faq">
+        <Sectiekop id="faq" titel={p.faqTitel} />
+        <Faq naam={`faq-${doc._id}`} items={faq} />
+      </section>
+    )}
+
+    <CtaBlok
+      id="cta"
+      titel={p.ctaTitel}
+      knop={{ href: pagina('aanvraag', taal), label: teksten.ctaAanvraag }}
+    >
+      <p>{p.ctaTekst}</p>
+    </CtaBlok>
+
+    <Pijllink href={pagina('diensten', taal)}>{p.alleDiensten}</Pijllink>
+  </article>
+</Basis>
+
+<style>
+  @layer componenten {
+    .in-het-kort {
+      display: grid;
+      gap: var(--ruimte-2xs);
+      max-inline-size: var(--inhoud-smal);
+      padding: var(--ruimte-m);
+      border-inline-start: var(--rand-dik) solid var(--kleur-merk);
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak);
+      font-size: var(--tekst-l);
+    }
+    .in-het-kort .label {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      letter-spacing: var(--letterspatie-kapitaal);
+      text-transform: uppercase;
+      color: var(--kleur-tekst-zacht);
+    }
+    :global(.hoofdbeeld) {
+      inline-size: 100%;
+      border-radius: var(--radius-l);
+    }
+    .verzending {
+      max-inline-size: var(--inhoud-smal);
+      padding: var(--ruimte-s) var(--ruimte-m);
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak-subtiel);
+    }
+  }
+</style>
