@@ -7,7 +7,7 @@ De site draait op **Cloudflare Workers met static assets**, in de gratis laag, o
 - `astro.config.mjs`: adapter `@astrojs/cloudflare`.
 - `cloudflare.config.ts`: naam van de Worker (`andy-thomissen-website`) en `compatibilityDate`.
 - Build-output: `.cloudflare/output/` (niet in Git).
-- Scripts: `pnpm cf:build` (bouwen voor Cloudflare) en `pnpm cf:deploy` (de gebouwde versie uploaden).
+- Scripts: `pnpm cf:build` (bouwen voor Cloudflare) en `pnpm cf:deploy` (de gebouwde versie uploaden). `cf:build` is `astro build`: de adapter schrijft de Build Output zelf naar `.cloudflare/output/`. `cf build` zelf weigert in deze repo, omdat de root een pnpm-workspace is (met `studio/`).
 
 ## Eenmalige setup (checklist)
 
@@ -16,7 +16,7 @@ De site draait op **Cloudflare Workers met static assets**, in de gratis laag, o
 3. **Eerste deploy:** `pnpm cf:build && pnpm cf:deploy`. Daarna gaat deployen automatisch via GitHub Actions (`docs/handleidingen/publiceren.md`). De output toont het adres `https://andy-thomissen-website.<subdomein>.workers.dev`.
 4. **Git-koppeling (Workers Builds), in het dashboard:** ga naar Compute → Workers & Pages → de Worker `andy-thomissen-website` → Settings → Builds → Connect. Kies GitHub, autoriseer alleen de repo `andy-thomissen/andy-thomissen-website` en stel in:
    - production branch: `main`;
-   - build command: `pnpm exec cf build`;
+   - build command: `pnpm build`;
    - deploy command: `pnpm exec cf deploy --prebuilt`;
    - **non-production branch builds: aan**. Daardoor krijgt elke branch en PR een eigen preview-URL, die Cloudflare als check bij de PR plaatst.
    - Let op: productie deployt via GitHub Actions (zie `publiceren.md`, #16). Zorg dat de Workers Builds-koppeling `main` niet ook deployt, anders gebeurt dat twee keer.
