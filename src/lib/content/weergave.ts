@@ -148,6 +148,11 @@ export function projectGalerij(project: Project, taal: Taal) {
         bronnen,
         alt: inTaal(foto.alt, taal) ?? '',
         bijschrift: inTaal(foto.bijschrift, taal),
+      },
+    ];
+  });
+}
+
 /** Video's in deze taal, met link naar het bijbehorende project en de projectfoto als poster. */
 export function videoItems(videos: Video[], projecten: Project[], taal: Taal) {
   const perId = new Map(projecten.map((p) => [p._id, p]));

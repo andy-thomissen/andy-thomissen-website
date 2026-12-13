@@ -228,6 +228,9 @@ describe('gerelateerde projecten per taal', () => {
     const [pad] = filterPaden([dienst], [project], 'nl');
     expect(Object.keys(pad!.props.alternatieven)).toEqual(['nl']);
     expect(filterPaden([dienst], [project], 'en')).toEqual([]);
+  });
+});
+
 import { videoItems } from './weergave';
 
 describe('video’s', () => {
