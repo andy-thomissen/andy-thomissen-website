@@ -24,7 +24,9 @@ Als Andy wil ik mijn definitieve bedrijfsnaam en domein vastleggen, zodat ik nie
   - de mail aan Andy komt van die afzender;
   - de aanvrager krijgt een korte bevestiging in de taal van het formulier;
   - die bevestiging gaat alleen uit na een geslaagde Turnstile-controle en als de aanvraag niet verdacht is, zodat het formulier geen relais naar vreemde adressen wordt;
-  - de mail herhaalt geen vrije tekst uit het formulier, alleen de naam;
+  - de mail is een vaste tekst zonder iets wat de aanvrager invulde, ook zonder naam (uit de review: anders kan iemand via het naamveld een eigen boodschap naar een vreemd adres laten sturen);
+  - ze wacht hooguit 8 s op Resend, korter dan de mail aan Andy;
+  - zonder werkende Turnstile gaat er nooit een bevestiging uit; dat staat in de handleidingen;
   - een mislukte bevestiging maakt de aanvraag niet ongedaan.
 - `docs/handleidingen/domein.md`: het stappenplan van naam tot controle (kopen, Cloudflare, custom domain, www-redirect, code, workers.dev uit, Turnstile, Resend, Web Analytics).
 - `docs/handleidingen/aanvraag.md`: de setup van de afzender.

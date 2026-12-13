@@ -103,42 +103,39 @@ export async function verstuurViaResend(
   }
 }
 
-const BEVESTIGING: Record<Taal, { onderwerp: string; tekst: (naam: string) => string }> = {
+// Vaste tekst, zonder iets wat de aanvrager invulde (ook de naam niet): de ontvanger is
+// vrij in te vullen, dus anders kan iemand een eigen boodschap laten versturen.
+const BEVESTIGING: Record<Taal, { onderwerp: string; tekst: string }> = {
   nl: {
     onderwerp: 'Uw aanvraag bij Atelier Thomissen is ontvangen',
-    tekst: (naam) =>
-      [
-        `Beste ${naam},`,
-        '',
-        'Bedankt voor uw aanvraag. Andy Thomissen heeft ze goed ontvangen en neemt zo snel mogelijk contact met u op.',
-        '',
-        'Dit is een automatisch bericht.',
-        '',
-        'Met vriendelijke groet,',
-        'Atelier Thomissen',
-      ].join('\n'),
+    tekst: [
+      'Goedendag,',
+      '',
+      'Bedankt voor uw aanvraag. Andy Thomissen heeft ze goed ontvangen en neemt zo snel mogelijk contact met u op.',
+      '',
+      'Dit is een automatisch bericht.',
+      '',
+      'Met vriendelijke groet,',
+      'Atelier Thomissen',
+    ].join('\n'),
   },
   en: {
     onderwerp: 'Your request to Atelier Thomissen has been received',
-    tekst: (naam) =>
-      [
-        `Dear ${naam},`,
-        '',
-        'Thank you for your request. Andy Thomissen has received it and will get back to you as soon as possible.',
-        '',
-        'This is an automated message.',
-        '',
-        'Kind regards,',
-        'Atelier Thomissen',
-      ].join('\n'),
+    tekst: [
+      'Hello,',
+      '',
+      'Thank you for your request. Andy Thomissen has received it and will get back to you as soon as possible.',
+      '',
+      'This is an automated message.',
+      '',
+      'Kind regards,',
+      'Atelier Thomissen',
+    ].join('\n'),
   },
 };
 
-/** Korte bevestiging voor de aanvrager. Herhaalt bewust geen vrije tekst uit het formulier. */
-export function bevestigingVoorAanvrager(aanvraag: Aanvraag, taal: Taal) {
-  const b = BEVESTIGING[taal];
-  return { onderwerp: b.onderwerp, tekst: b.tekst(regel(aanvraag.naam)) };
-}
+/** Korte, vaste bevestiging voor de aanvrager. */
+export const bevestigingVoorAanvrager = (taal: Taal) => BEVESTIGING[taal];
 
 export async function verstuurBevestiging(
   aanvraag: Aanvraag,
@@ -147,7 +144,7 @@ export async function verstuurBevestiging(
   taal: Taal,
   fetcher: Fetcher = fetch,
 ): Promise<boolean> {
-  const { onderwerp, tekst } = bevestigingVoorAanvrager(aanvraag, taal);
+  const { onderwerp, tekst } = bevestigingVoorAanvrager(taal);
   try {
     const antwoord = await fetcher('https://api.resend.com/emails', {
       method: 'POST',
@@ -158,7 +155,8 @@ export async function verstuurBevestiging(
         subject: onderwerp,
         text: tekst,
       }),
-      signal: AbortSignal.timeout(20_000),
+      // Niet kritiek: korter wachten dan op de mail aan Andy.
+      signal: AbortSignal.timeout(8_000),
     });
     if (!antwoord.ok) console.error(`Bevestiging niet verstuurd: status ${antwoord.status}`);
     return antwoord.ok;

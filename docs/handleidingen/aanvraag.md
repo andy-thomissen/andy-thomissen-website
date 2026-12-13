@@ -55,7 +55,7 @@ De code staat klaar; alleen de instelling ontbreekt.
 Daarna:
 
 - komt de mail aan Andy van dat adres in plaats van `onboarding@resend.dev`;
-- krijgt de aanvrager een korte ontvangstbevestiging in de taal van het formulier, met alleen zijn naam (geen ingevulde tekst);
+- krijgt de aanvrager een korte ontvangstbevestiging in de taal van het formulier: een vaste tekst, zonder iets wat de aanvrager invulde;
 - die bevestiging gaat **alleen** uit als Turnstile geslaagd is en de aanvraag niet verdacht is. Zo kan niemand het formulier gebruiken om mails naar vreemde adressen te sturen. Turnstile moet dus ingesteld zijn (stap 2 hierboven), anders gaat er nooit een bevestiging uit;
 - maakt een mislukte bevestiging de aanvraag niet ongedaan: Andy heeft ze al. De fout staat in de Workers-logs.
 

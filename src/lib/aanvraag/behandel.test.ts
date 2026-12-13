@@ -218,8 +218,9 @@ describe('bevestiging aan de aanvrager na verificatie van het domein (#40)', () 
     expect(mails[0]!.from).toBe(AFZENDER);
     expect(mails[1]).toMatchObject({ from: AFZENDER, to: ['dev@example.com'] });
     expect(mails[1]!.subject).toContain('aanvraag');
-    expect(mails[1]!.text).toContain('Voorbeeldnaam');
-    // Geen vrije tekst van het formulier herhalen (geen misbruik als spamkanaal).
+    // Geen enkele ingevulde tekst herhalen, ook de naam niet: anders kan iemand via het
+    // formulier een eigen boodschap naar een vreemd adres laten sturen.
+    expect(mails[1]!.text).not.toContain('Voorbeeldnaam');
     expect(mails[1]!.text).not.toContain('eettafel');
   });
   it('bevestiging in de taal van het formulier', async () => {
@@ -276,5 +277,23 @@ describe('bevestiging aan de aanvrager na verificatie van het domein (#40)', () 
     await behandelAanvraag(post({ 'cf-turnstile-response': 'goed' }), 'nl', env, NU, deps);
     expect(mails).toHaveLength(1);
     expect(mails[0]!.from).toContain('onboarding@resend.dev');
+  });
+  it('een naam met een link komt niet in de bevestiging', async () => {
+    const { mails, deps } = maak();
+    const env = { ...basisEnv, AANVRAAG_AFZENDER: AFZENDER };
+    await behandelAanvraag(
+      post({ 'cf-turnstile-response': 'goed', naam: 'Bezoek http://evil.example nu' }),
+      'nl',
+      env,
+      NU,
+      deps,
+    );
+    expect(mails[1]!.text).not.toContain('evil.example');
+  });
+  it('een kaal adres als afzender werkt ook', async () => {
+    const { mails, deps } = maak();
+    const env = { ...basisEnv, AANVRAAG_AFZENDER: 'aanvraag@example.com' };
+    await behandelAanvraag(post({ 'cf-turnstile-response': 'goed' }), 'nl', env, NU, deps);
+    expect(mails.map((m) => m.from)).toEqual(['aanvraag@example.com', 'aanvraag@example.com']);
   });
 });

@@ -34,16 +34,16 @@ In één PR:
 
 Canonical-links, sitemaps, `robots.txt`, `llms.txt`, Open Graph en structured data gebruiken allemaal `SITE_URL` en schuiven dus mee.
 
-## 6. Het tijdelijke adres
+## 6. Diensten bijwerken
 
-De site stond vóór de lancering op noindex: het workers.dev-adres is dus niet in Google beland en er gaat geen vindbaarheid verloren. Zet na stap 5 het workers.dev-adres uit (Worker → Settings → Domains & Routes → workers.dev → Disable), zodat de site maar op één adres bestaat.
-
-## 7. Diensten bijwerken
-
-- **Turnstile:** voeg `atelierthomissen.be` toe als hostname van de widget (`aanvraag.md`, stap 2).
+- **Turnstile:** voeg `atelierthomissen.be` toe als hostname van de widget (`aanvraag.md`, stap 2). Zonder werkende Turnstile (site key én geheim gezet) gaat er nooit een bevestigingsmail uit.
 - **Resend:** domein verifiëren en `AANVRAAG_AFZENDER` zetten. Daarmee gaat ook de bevestigingsmail aan de aanvrager aan (`aanvraag.md`, "Na het eigen domein").
 - **Web Analytics:** voeg het domein toe en zet het nieuwe token in `CF_BEACON_TOKEN` (`hosting-cloudflare.md`).
 - **Sanity:** de webhook en de Studio blijven werken; niets te doen.
+
+## 7. Het tijdelijke adres
+
+De site stond vóór de lancering op noindex: het workers.dev-adres is dus niet in Google beland en er gaat geen vindbaarheid verloren. Zet na stap 5 en 6 het workers.dev-adres uit (Worker → Settings → Domains & Routes → workers.dev → Disable), zodat de site maar op één adres bestaat.
 
 ## 8. Controleren
 
