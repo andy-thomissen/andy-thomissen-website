@@ -20,7 +20,7 @@ Als AI-assistent wil ik de site mogen lezen en een overzichtelijke samenvatting 
 **Wel:**
 
 - `src/lib/seo/llms.ts` (getest) met `robotsTxt`, `llmsTxt` en `llmsFullTxt`.
-- `/robots.txt` laat iedereen toe en noemt 15 AI-crawlers expliciet, plus de sitemap.
+- `/robots.txt` laat iedereen toe en noemt 15 crawlers (AI-assistenten en Bingbot) expliciet, plus de sitemap.
 - `/llms.txt` volgt het formaat van llmstxt.org:
   - een titel, een samenvatting en de bedrijfsgegevens;
   - de belangrijkste pagina's;
@@ -32,5 +32,8 @@ Als AI-assistent wil ik de site mogen lezen en een overzichtelijke samenvatting 
 ## Keuzes
 
 - **Geen voorbeeldinhoud in `llms.txt`:** AI-assistenten zouden voorbeeldprojecten en -diensten als feit overnemen. Zolang alles voorbeeld is, bevat `llms.txt` alleen de vaste gegevens en de paginastructuur.
+- **Tekst uit het CMS wordt veilig gemaakt** (uit de review): titels als één regel met ge-escapete haken, alinea's met onschadelijke markdowntekens aan het begin van een regel.
+- **De crawlerlijst** bevat ook Bingbot (de zoekfunctie van ChatGPT leunt op Bing) en CCBot (Common Crawl, trainingsdata). Dat laatste is een bewuste keuze: zichtbaar zijn in AI-assistenten is het doel van GEO. Wil Andy dat niet, dan haalt men CCBot uit de lijst.
+- **De samenvattingszin bovenaan** komt uit het ontwerp en de intake. Andy leest hem na (#17).
 - **Alleen het Nederlands in `llms.txt`,** met een link naar de Engelse site: één bron, geen dubbele inhoud.
 - **Gecontroleerd op 2026-12-13:** de live site op workers.dev antwoordt met 200 op GPTBot, ClaudeBot, PerplexityBot en OAI-SearchBot. "Block AI bots" is een instelling per domein. Bij het eigen domein (#40) moet die expliciet uit; dat staat in de hostinghandleiding en in #40.
