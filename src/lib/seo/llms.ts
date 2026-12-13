@@ -4,6 +4,7 @@
 import type { Inhoud } from '../content/inhoud';
 import { detailPad, pagina } from '../content/routes';
 import { isVoorbeeld } from '../content/weergave';
+import { adresRegel } from '../content/contact';
 import { inTaal } from '../sanity/taal';
 import { SITE_NAME } from '../site';
 
@@ -67,9 +68,7 @@ function plat(blokken: { children?: { text?: string }[] }[] | null | undefined):
 
 function adres(data: Inhoud): string | undefined {
   const a = data.instellingen.adres;
-  if (!a) return undefined;
-  const plaats = a.deelgemeente ? `${a.deelgemeente} (${a.gemeente})` : a.gemeente;
-  return `${a.straat}, ${a.postcode} ${plaats}, ${a.land}`;
+  return a ? adresRegel(a, 'nl') : undefined;
 }
 
 function samenvatting(data: Inhoud): string[] {

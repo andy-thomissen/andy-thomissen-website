@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { kaartEmbed, kaartLink, telefoonLink } from './contact';
+import { adresRegel, kaartEmbed, kaartLink, telefoonLink } from './contact';
 
 const adres = {
   straat: 'Kiezelweg 216',
@@ -46,5 +46,27 @@ describe('telefoonLink', () => {
     expect(telefoonLink('0')).toBeUndefined();
     expect(telefoonLink('')).toBeUndefined();
     expect(telefoonLink('+32 470 +12')).toBeUndefined();
+  });
+});
+
+describe('adresRegel (NAP overal gelijk)', () => {
+  it('NL: straat, postcode, deelgemeente (gemeente), land', () => {
+    expect(adresRegel(adres, 'nl')).toBe('Kiezelweg 216, 3620 Veldwezelt (Lanaken), België');
+  });
+  it('EN: land in het Engels', () => {
+    expect(adresRegel(adres, 'en')).toBe('Kiezelweg 216, 3620 Veldwezelt (Lanaken), Belgium');
+  });
+  it('zonder deelgemeente', () => {
+    expect(adresRegel({ ...adres, deelgemeente: undefined }, 'nl')).toBe(
+      'Kiezelweg 216, 3620 Lanaken, België',
+    );
+  });
+});
+
+describe('landIn', () => {
+  it('België ook zonder trema; onbekend land ongewijzigd', async () => {
+    const { landIn } = await import('./contact');
+    expect(landIn('Belgie', 'en')).toBe('Belgium');
+    expect(landIn('Duitsland', 'en')).toBe('Duitsland');
   });
 });
