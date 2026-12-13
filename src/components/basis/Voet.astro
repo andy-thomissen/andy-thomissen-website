@@ -2,6 +2,9 @@
 import { SITE_NAME } from '../../lib/site';
 import { pagina, type Route } from '../../lib/content/routes';
 import { t } from '../../lib/i18n/teksten';
+import { inhoud } from '../../lib/content/inhoud';
+import { VOORBEELD } from '../../lib/content/voorbeeld-inhoud';
+import { adresRegel } from '../../lib/content/contact';
 import type { Taal } from '../../lib/i18n/talen';
 
 interface Props {
@@ -9,6 +12,10 @@ interface Props {
 }
 const { taal } = Astro.props;
 const teksten = t(taal);
+// Adres uit Sanity (één bron, zie #34). On-demand pagina's halen geen content op en
+// gebruiken het bekende adres.
+const instellingen = Astro.isPrerendered ? (await inhoud()).instellingen : VOORBEELD.instellingen;
+const adres = instellingen.adres;
 const LINKS: [Route, string][] = [
   ['diensten', teksten.navDiensten],
   ['projecten', teksten.navProjecten],
@@ -22,10 +29,12 @@ const LINKS: [Route, string][] = [
   <div class="binnen">
     <p class="naam">{SITE_NAME}</p>
     <p class="ondertitel">{teksten.ondertitel}</p>
-    <address>
-      <span class="visueel-verborgen">{teksten.adresLabel}: </span>
-      Kiezelweg 216, 3620 Veldwezelt (Lanaken), {teksten.land}
-    </address>
+    {adres && (
+      <address>
+        <span class="visueel-verborgen">{teksten.adresLabel}: </span>
+        {adresRegel(adres, taal)}
+      </address>
+    )}
     <nav class="voetmenu" aria-label={teksten.voetmenu}>
       <ul role="list">
         {LINKS.map(([route, label]) => (

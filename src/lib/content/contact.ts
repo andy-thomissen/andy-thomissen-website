@@ -1,6 +1,7 @@
 // Contactgegevens en kaart. De kaart (OpenStreetMap) laadt pas na een klik en alleen
 // als de locatie in Sanity staat: geen verzonnen coördinaten, geen verzoek vooraf.
 import type { Geopoint } from '../sanity/sanity.types';
+import type { Taal } from '../i18n/talen';
 
 type Adres = {
   straat: string;
@@ -48,4 +49,16 @@ export function telefoonLink(nummer: string): string | undefined {
   if (cijfers.startsWith('00')) cijfers = `+${cijfers.slice(2)}`;
   else if (cijfers.startsWith('0')) cijfers = `+32${cijfers.slice(1)}`;
   return /^\+\d{8,15}$/.test(cijfers) ? `tel:${cijfers}` : undefined;
+}
+
+const LANDEN: Record<string, Record<Taal, string>> = {
+  België: { nl: 'België', en: 'Belgium' },
+  Nederland: { nl: 'Nederland', en: 'the Netherlands' },
+};
+
+/** Het adres op één regel, overal hetzelfde (voet, contact, llms.txt). */
+export function adresRegel(adres: Adres, taal: Taal): string {
+  const plaats = adres.deelgemeente ? `${adres.deelgemeente} (${adres.gemeente})` : adres.gemeente;
+  const land = LANDEN[adres.land]?.[taal] ?? adres.land;
+  return `${adres.straat}, ${adres.postcode} ${plaats}, ${land}`;
 }
