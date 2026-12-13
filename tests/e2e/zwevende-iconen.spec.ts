@@ -62,9 +62,10 @@ test.describe('zwevende iconen', () => {
     await page.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' });
     const laag = page.locator('.zwevende-iconen').first();
     await laag.scrollIntoViewIfNeeded();
-    const doos = (await laag.boundingBox())!;
-    await page.mouse.move(doos.x + 5, doos.y + 5);
-    await page.mouse.move(doos.x + doos.width - 5, doos.y + doos.height - 5, { steps: 5 });
+    const vlak = page.locator('.demo-beweging');
+    const doos = (await vlak.boundingBox())!;
+    await vlak.hover({ position: { x: 8, y: 8 } });
+    await vlak.hover({ position: { x: doos.width - 8, y: doos.height - 8 } });
     await expect
       .poll(() => laag.evaluate((el) => getComputedStyle(el).getPropertyValue('--muis-x').trim()))
       .not.toMatch(/^(0|)$/);
@@ -114,10 +115,16 @@ test.describe('zwevende iconen', () => {
     await vlak.scrollIntoViewIfNeeded();
     const zweef = page.locator('.zwevende-iconen .zweef').first();
     const verschuiving = () => zweef.evaluate((el) => getComputedStyle(el).translate);
-    const doos = (await vlak.boundingBox())!;
-    await page.mouse.move(doos.x + doos.width - 4, doos.y + doos.height - 4, { steps: 4 });
-    await expect.poll(verschuiving).not.toMatch(/^(none|0px( 0px)?)$/);
-    await page.mouse.move(doos.x + doos.width / 2, doos.y - 40);
+    // Hover bepaalt de positie op het moment van de actie (robuust als de layout
+    // onder belasting nog verschuift, bijvoorbeeld door het laden van fonts).
+    await expect
+      .poll(async () => {
+        const doos = (await vlak.boundingBox())!;
+        await vlak.hover({ position: { x: doos.width - 8, y: doos.height - 8 } });
+        return verschuiving();
+      })
+      .not.toMatch(/^(none|0px( 0px)?)$/);
+    await page.locator('h1').hover();
     await expect.poll(verschuiving).toMatch(/^(none|0px( 0px)?)$/);
   });
 });
