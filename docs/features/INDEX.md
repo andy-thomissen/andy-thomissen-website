@@ -18,4 +18,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #12   | Technische SEO-basis               | afgerond           | [12-technische-seo-basis.md](12-technische-seo-basis.md)                         |
 | #13   | Sanity-project en Studio           | afgerond           | [13-sanity-project-en-studio.md](13-sanity-project-en-studio.md)                 |
 | #14   | Content-schema's                   | afgerond           | [14-content-schemas.md](14-content-schemas.md)                                   |
-| #15   | Data ophalen en beelden            | in uitvoering      | [15-data-ophalen-en-beelden.md](15-data-ophalen-en-beelden.md)                   |
+| #15   | Data ophalen en beelden            | afgerond           | [15-data-ophalen-en-beelden.md](15-data-ophalen-en-beelden.md)                   |
