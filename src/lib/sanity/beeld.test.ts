@@ -1,6 +1,6 @@
 import { describe, it, expect, expectTypeOf } from 'vitest';
 import type { PROJECTEN_QUERY_RESULT } from './sanity.types';
-import { beeldBronnen, breedtesVoor, objectPositie, type BeeldInvoer } from './beeld';
+import { beeldBronnen, breedtesVoor, grootsteBron, objectPositie, type BeeldInvoer } from './beeld';
 
 const beeld = (extra: Partial<BeeldInvoer> = {}): BeeldInvoer => ({
   asset: {
@@ -133,5 +133,28 @@ describe('review: randgevallen', () => {
   it('beeld.ts heeft geen Sanity-client nodig', async () => {
     const bron = await import('./beeld.ts?raw');
     expect(bron.default).not.toContain("from './client'");
+  });
+});
+
+describe('grootsteBron', () => {
+  it('de laatste (breedste) URL uit de srcset, ook met komma’s in de URL', () => {
+    const b = beeldBronnen(beeld({ hotspot: { x: 0.2, y: 0.5, width: 0.3, height: 0.3 } }), {
+      verhouding: 16 / 9,
+    })!;
+    const url = grootsteBron(b);
+    expect(url).toContain('w=1600');
+    expect(url).toMatch(/rect=\d+,\d+,\d+,\d+/);
+    expect(url).not.toMatch(/\s/);
+  });
+  it('één bron: die bron', () => {
+    expect(
+      grootsteBron({
+        src: '/a.svg',
+        srcset: '/a.svg 1600w',
+        breedte: 1600,
+        hoogte: 1200,
+        positie: '50% 50%',
+      }),
+    ).toBe('/a.svg');
   });
 });

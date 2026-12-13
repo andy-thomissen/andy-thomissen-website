@@ -108,3 +108,12 @@ export function beeldBronnen(
       : {}),
   };
 }
+
+/** De URL van de grootste bron in de srcset (voor de lightbox of een link naar het beeld). */
+export function grootsteBron(bronnen: BeeldBronnen): string {
+  const laatste = bronnen.srcset
+    .split(/\s+\d+w(?:,\s*|$)/)
+    .filter(Boolean)
+    .at(-1);
+  return laatste ?? bronnen.src;
+}

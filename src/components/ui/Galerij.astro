@@ -1,0 +1,259 @@
+---
+// Fotogalerij met lightbox. Zonder JavaScript zijn de miniaturen gewone links naar
+// het grote beeld. Met JavaScript opent een <dialog> (showModal: de browser regelt
+// focus, Escape en de inerte achtergrond) met vorige/volgende.
+import Beeld from '../beeld/Beeld.astro';
+import {
+  beeldBronnen,
+  grootsteBron,
+  type BeeldBronnen,
+  type BeeldInvoer,
+} from '../../lib/sanity/beeld';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+export interface GalerijItem {
+  beeld?: BeeldInvoer | null;
+  bronnen?: BeeldBronnen | null;
+  alt: string;
+  bijschrift?: string;
+}
+interface Props {
+  items: GalerijItem[];
+  taal: Taal;
+  /** Breedte van een miniatuur, bijvoorbeeld "(min-width: 48rem) 33vw, 50vw". */
+  sizes: string;
+}
+const { items, taal, sizes } = Astro.props;
+const teksten = t(taal);
+const lijst = items.flatMap((item) => {
+  const bronnen = item.bronnen ?? beeldBronnen(item.beeld);
+  return bronnen ? [{ ...item, bronnen }] : [];
+});
+---
+
+{lijst.length > 0 && (
+  <div class="galerij" data-galerij>
+    <ul class="raster" role="list">
+      {lijst.map((item, i) => (
+        <li>
+          <figure>
+            <a
+              class="miniatuur"
+              href={grootsteBron(item.bronnen)}
+              data-src={item.bronnen.src}
+              data-srcset={item.bronnen.srcset}
+              data-alt={item.alt}
+              data-bijschrift={item.bijschrift ?? ''}
+              data-teller={teksten.fotoVan(i + 1, lijst.length)}
+            >
+              <Beeld bronnen={item.bronnen} alt={item.alt} sizes={sizes} />
+            </a>
+            {item.bijschrift && <figcaption>{item.bijschrift}</figcaption>}
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <dialog class="lightbox" aria-label={teksten.fotos}>
+      <button type="button" class="lb-knop sluiten" aria-label={teksten.sluiten} data-sluiten>
+        <span aria-hidden="true">×</span>
+      </button>
+      <figure class="lb-figuur">
+        <img data-groot alt="" sizes="100vw" decoding="async" />
+        <p class="visueel-verborgen" data-lb-aankondiging aria-live="polite" />
+        <figcaption>
+          <span data-lb-bijschrift />
+          <span class="teller" data-lb-teller aria-hidden="true" />
+        </figcaption>
+      </figure>
+      {lijst.length > 1 && (
+        <>
+          <button type="button" class="lb-knop vorige" aria-label={teksten.vorigeFoto} data-vorige>
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            type="button"
+            class="lb-knop volgende"
+            aria-label={teksten.volgendeFoto}
+            data-volgende
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </>
+      )}
+    </dialog>
+  </div>
+)}
+
+<script>
+  for (const galerij of document.querySelectorAll<HTMLElement>('[data-galerij]')) {
+    const dialog = galerij.querySelector('dialog')!;
+    const links = [...galerij.querySelectorAll<HTMLAnchorElement>('a.miniatuur')];
+    const img = dialog.querySelector<HTMLImageElement>('[data-groot]')!;
+    const bijschrift = dialog.querySelector<HTMLElement>('[data-lb-bijschrift]')!;
+    const teller = dialog.querySelector<HTMLElement>('[data-lb-teller]')!;
+    const aankondiging = dialog.querySelector<HTMLElement>('[data-lb-aankondiging]')!;
+    let huidig = 0;
+
+    const toon = (index: number) => {
+      huidig = (index + links.length) % links.length;
+      const {
+        src = '',
+        srcset = '',
+        alt = '',
+        bijschrift: tekst = '',
+        teller: telTekst = '',
+      } = links[huidig]!.dataset;
+      img.srcset = srcset;
+      img.src = src;
+      img.alt = alt;
+      bijschrift.textContent = tekst;
+      teller.textContent = telTekst;
+      aankondiging.textContent = alt ? `${telTekst}: ${alt}` : telTekst;
+    };
+
+    links.forEach((link, index) =>
+      link.addEventListener('click', (e) => {
+        // Nieuw tabblad of venster: gewoon de link volgen.
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        toon(index);
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelector('[data-vorige]')?.addEventListener('click', () => toon(huidig - 1));
+    dialog.querySelector('[data-volgende]')?.addEventListener('click', () => toon(huidig + 1));
+    dialog.querySelector('[data-sluiten]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', (e) => {
+      if (links.length < 2) return;
+      if (e.key === 'ArrowLeft') toon(huidig - 1);
+      if (e.key === 'ArrowRight') toon(huidig + 1);
+    });
+    // Een klik naast de foto (achtergrond, marge of lege ruimte) sluit; een klik op
+    // de foto, het bijschrift of een knop niet.
+    dialog.addEventListener('click', (e) => {
+      if (!(e.target as Element).closest('img, figcaption, button')) dialog.close();
+    });
+    // Focus terug op de miniatuur van de laatst getoonde foto.
+    dialog.addEventListener('close', () => links[huidig]!.focus());
+  }
+</script>
+
+<style>
+  @layer componenten {
+    .galerij {
+      container-type: inline-size;
+    }
+    .raster {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ruimte-xs);
+      padding: 0;
+      list-style: none;
+    }
+    @container (min-width: 40rem) {
+      .raster {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--ruimte-s);
+      }
+    }
+    .raster figure {
+      display: grid;
+      gap: var(--ruimte-3xs);
+    }
+    .raster figcaption {
+      font-size: var(--tekst-s);
+      color: var(--kleur-tekst-zacht);
+    }
+    .miniatuur {
+      display: block;
+      border-radius: var(--radius-m);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .miniatuur :global(img) {
+      inline-size: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: scale var(--duur-normaal) var(--easing-uit);
+    }
+    .miniatuur:hover :global(img) {
+      scale: 1.03;
+    }
+
+    .lightbox {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      block-size: 100%;
+      max-block-size: 100%;
+      margin: 0;
+      padding: var(--ruimte-l) var(--kantlijn);
+      border: 0;
+      background: transparent;
+      color: var(--kleur-achtergrond);
+    }
+    .lightbox[open] {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--ruimte-xs);
+    }
+    .lightbox::backdrop {
+      background: color-mix(in oklch, var(--kleur-tekst) 92%, transparent);
+    }
+    .lb-figuur {
+      grid-column: 2;
+      grid-row: 2;
+      display: grid;
+      justify-items: center;
+      gap: var(--ruimte-xs);
+      block-size: 100%;
+      min-block-size: 0;
+    }
+    .lb-figuur img {
+      max-block-size: calc(100dvh - 10rem);
+      inline-size: auto;
+      object-fit: contain;
+      border-radius: var(--radius-m);
+    }
+    .lb-figuur figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--ruimte-xs);
+      color: var(--kleur-achtergrond);
+      font-size: var(--tekst-s);
+    }
+    .lb-knop {
+      display: grid;
+      place-items: center;
+      inline-size: var(--doel-min);
+      block-size: var(--doel-min);
+      border: var(--rand-dun) solid var(--kleur-achtergrond);
+      border-radius: var(--radius-rond);
+      background: transparent;
+      color: var(--kleur-achtergrond);
+      font-size: var(--tekst-l);
+      cursor: pointer;
+    }
+    .lb-knop:hover {
+      background: color-mix(in oklch, var(--kleur-achtergrond) 15%, transparent);
+    }
+    .lb-knop:focus-visible {
+      outline-color: var(--kleur-achtergrond);
+    }
+    .sluiten {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    .vorige {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .volgende {
+      grid-column: 3;
+      grid-row: 2;
+    }
+  }
+</style>

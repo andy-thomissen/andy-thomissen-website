@@ -1,0 +1,64 @@
+---
+// Kaart voor een project: beeld, titel, kenmerken (hout, plaats) en samenvatting.
+import Kaart from './Kaart.astro';
+import Beeld from '../beeld/Beeld.astro';
+import type { BeeldBronnen, BeeldInvoer } from '../../lib/sanity/beeld';
+
+interface Props {
+  href: string;
+  titel: string;
+  samenvatting?: string;
+  /** Korte kenmerken, bijvoorbeeld ["Massief eiken", "Lanaken"]. */
+  meta?: string[];
+  beeld?: BeeldInvoer | null;
+  bronnen?: BeeldBronnen | null;
+  alt?: string;
+  niveau?: 2 | 3 | 4;
+  sizes?: string;
+}
+const {
+  href,
+  titel,
+  samenvatting,
+  meta = [],
+  beeld,
+  bronnen,
+  alt = '',
+  niveau,
+  sizes = '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw',
+} = Astro.props;
+const heeftBeeld = Boolean(beeld?.asset || bronnen);
+---
+
+<Kaart href={href} titel={titel} niveau={niveau}>
+  {heeftBeeld && <Beeld slot="beeld" beeld={beeld} bronnen={bronnen} alt={alt} sizes={sizes} />}
+  {meta.length > 0 && (
+    <ul class="meta" role="list" slot="boven">
+      {meta.map((m) => (
+        <li>{m}</li>
+      ))}
+    </ul>
+  )}
+  {samenvatting && <p class="samenvatting">{samenvatting}</p>}
+</Kaart>
+
+<style>
+  @layer componenten {
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruimte-3xs) var(--ruimte-xs);
+      padding: 0;
+      list-style: none;
+      font-size: var(--tekst-s);
+      color: var(--kleur-tekst-zacht);
+    }
+    .meta li + li::before {
+      content: '·' / '';
+      margin-inline-end: var(--ruimte-xs);
+    }
+    .samenvatting {
+      color: var(--kleur-tekst-zacht);
+    }
+  }
+</style>

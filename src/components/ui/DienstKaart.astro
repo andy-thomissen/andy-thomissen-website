@@ -1,0 +1,38 @@
+---
+// Kaart voor een dienst: icoon, titel en de korte omschrijving.
+import Kaart from './Kaart.astro';
+import Icoon from '../icoon/Icoon.astro';
+import type { IcoonNaam } from '../icoon/iconen';
+
+interface Props {
+  href: string;
+  titel: string;
+  kort: string;
+  icoon?: IcoonNaam;
+  niveau?: 2 | 3 | 4;
+}
+const { href, titel, kort, icoon, niveau } = Astro.props;
+---
+
+<Kaart href={href} titel={titel} niveau={niveau}>
+  {icoon && (
+    <span class="icoonvlak" slot="boven">
+      <Icoon naam={icoon} grootte="2rem" />
+    </span>
+  )}
+  <p>{kort}</p>
+</Kaart>
+
+<style>
+  @layer componenten {
+    .icoonvlak {
+      display: inline-grid;
+      place-items: center;
+      inline-size: calc(var(--doel-min) * 1.4);
+      aspect-ratio: 1;
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak-subtiel);
+      color: var(--kleur-merk);
+    }
+  }
+</style>

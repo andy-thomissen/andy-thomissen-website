@@ -1,0 +1,44 @@
+---
+// Kop van een sectie: optionele kicker (kleine bovenregel), de kop en een intro.
+interface Props {
+  titel: string;
+  kicker?: string;
+  intro?: string;
+  niveau?: 2 | 3;
+  id?: string;
+  uitlijning?: 'start' | 'midden';
+}
+const { titel, kicker, intro, niveau = 2, id, uitlijning = 'start' } = Astro.props;
+const Kop = `h${niveau}` as const;
+---
+
+<header class:list={['sectiekop', `sectiekop--${uitlijning}`]}>
+  {kicker && <p class="kicker">{kicker}</p>}
+  <Kop id={id}>{titel}</Kop>
+  {intro && <p class="intro">{intro}</p>}
+</header>
+
+<style>
+  @layer componenten {
+    .sectiekop {
+      display: grid;
+      gap: var(--ruimte-2xs);
+      margin-block-end: var(--ruimte-l);
+    }
+    .sectiekop--midden {
+      justify-items: center;
+      text-align: center;
+    }
+    .kicker {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      letter-spacing: var(--letterspatie-kapitaal);
+      text-transform: uppercase;
+      color: var(--kleur-tekst-zacht);
+    }
+    .intro {
+      font-size: var(--tekst-l);
+      color: var(--kleur-tekst-zacht);
+    }
+  }
+</style>

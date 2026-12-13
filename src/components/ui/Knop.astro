@@ -1,0 +1,77 @@
+---
+// Knop: een link (met href) of een <button>. Varianten: primair, secundair, tekst.
+import Icoon from '../icoon/Icoon.astro';
+import type { IcoonNaam } from '../icoon/iconen';
+
+interface Props {
+  href?: string;
+  variant?: 'primair' | 'secundair' | 'tekst';
+  type?: 'button' | 'submit' | 'reset';
+  icoon?: IcoonNaam;
+  class?: string;
+}
+const { href, variant = 'primair', type = 'button', icoon, class: klasse } = Astro.props;
+const klassen = ['knop', `knop--${variant}`, klasse];
+---
+
+{href ? (
+  <a class:list={klassen} href={href}>
+    {icoon && <Icoon naam={icoon} grootte="1.25em" />}
+    <slot />
+  </a>
+) : (
+  <button class:list={klassen} type={type}>
+    {icoon && <Icoon naam={icoon} grootte="1.25em" />}
+    <slot />
+  </button>
+)}
+
+<style>
+  @layer componenten {
+    .knop {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--ruimte-2xs);
+      min-block-size: var(--doel-min);
+      padding: var(--ruimte-2xs) var(--ruimte-m);
+      border: var(--rand-dik) solid transparent;
+      border-radius: var(--radius-rond);
+      font-family: var(--font-tekst);
+      font-size: var(--tekst-m);
+      font-weight: var(--gewicht-medium);
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        background-color var(--duur-snel) var(--easing-uit),
+        color var(--duur-snel) var(--easing-uit),
+        border-color var(--duur-snel) var(--easing-uit);
+    }
+    .knop--primair {
+      background: var(--kleur-knop);
+      color: var(--kleur-knop-tekst);
+    }
+    .knop--primair:hover {
+      background: color-mix(in oklch, var(--kleur-knop), var(--kleur-merk) 30%);
+    }
+    .knop--secundair {
+      background: transparent;
+      color: var(--kleur-tekst);
+      border-color: var(--kleur-rand-sterk);
+    }
+    .knop--secundair:hover {
+      background: var(--kleur-vlak-subtiel);
+    }
+    .knop--tekst {
+      padding-inline: var(--ruimte-2xs);
+      background: transparent;
+      color: var(--kleur-link);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .knop--tekst:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+</style>

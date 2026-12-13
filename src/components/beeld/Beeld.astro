@@ -1,10 +1,13 @@
 ---
 // Responsive beeld uit Sanity. Zie src/lib/sanity/beeld.ts voor de logica en
 // docs/features/15-data-ophalen-en-beelden.md voor de keuzes.
-import { beeldBronnen, type BeeldInvoer } from '../../lib/sanity/beeld';
+import { beeldBronnen, type BeeldBronnen, type BeeldInvoer } from '../../lib/sanity/beeld';
 
 interface Props {
-  beeld: BeeldInvoer | null | undefined;
+  /** Een beeld uit Sanity. */
+  beeld?: BeeldInvoer | null | undefined;
+  /** Of vooraf berekende bronnen (bijvoorbeeld een voorbeeldbeeld); gaat voor `beeld`. */
+  bronnen?: BeeldBronnen | null;
   /** Alt-tekst in de taal van de pagina; leeg ('') alleen voor decoratieve beelden. */
   alt: string;
   /** Hoe breed het beeld wordt getoond, bijvoorbeeld "(min-width: 60rem) 50vw, 100vw". */
@@ -17,7 +20,7 @@ interface Props {
 }
 
 const { beeld, alt, sizes, verhouding, prioriteit = false, class: klasse } = Astro.props;
-const bronnen = beeldBronnen(beeld, verhouding ? { verhouding } : {});
+const bronnen = Astro.props.bronnen ?? beeldBronnen(beeld, verhouding ? { verhouding } : {});
 const stijl = bronnen
   ? [
       `--beeld-positie: ${bronnen.positie}`,

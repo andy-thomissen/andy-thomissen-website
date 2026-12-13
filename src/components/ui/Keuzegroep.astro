@@ -1,0 +1,122 @@
+---
+// Groep keuzerondjes of vinkjes in een fieldset met legend, hint en foutmelding.
+// `verplicht` wordt door de browser afgedwongen bij keuzerondjes en bij één vinkje
+// (bijvoorbeeld toestemming). Bij meerdere vinkjes controleert de server het.
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  naam: string;
+  legend: string;
+  taal: Taal;
+  type?: 'radio' | 'checkbox';
+  opties: { waarde: string; label: string }[];
+  verplicht?: boolean;
+  gekozen?: string[];
+  hint?: string;
+  fout?: string;
+}
+const {
+  naam,
+  legend,
+  taal,
+  type = 'radio',
+  opties,
+  verplicht = false,
+  gekozen = [],
+  hint,
+  fout,
+} = Astro.props;
+const hintId = `keuzes-${naam}-hint`;
+const foutId = `keuzes-${naam}-fout`;
+const beschrijving = [hint && hintId, fout && foutId].filter(Boolean).join(' ') || undefined;
+const afdwingen = verplicht && (type === 'radio' || opties.length === 1);
+---
+
+<fieldset class:list={['keuzegroep', { 'met-fout': fout }]} aria-describedby={beschrijving}>
+  <legend>
+    {legend}
+    {!verplicht && <span class="optioneel">{t(taal).optioneel}</span>}
+  </legend>
+  {hint && (
+    <p class="hint" id={hintId}>
+      {hint}
+    </p>
+  )}
+  <div class="keuzes">
+    {opties.map((o) => {
+      const id = `keuze-${naam}-${o.waarde}`;
+      return (
+        <div class="keuze">
+          <input
+            type={type}
+            id={id}
+            name={naam}
+            value={o.waarde}
+            required={afdwingen}
+            aria-invalid={fout ? 'true' : undefined}
+            checked={gekozen.includes(o.waarde)}
+          />
+          <label for={id}>{o.label}</label>
+        </div>
+      );
+    })}
+  </div>
+  {fout && (
+    <p class="fout" id={foutId}>
+      {fout}
+    </p>
+  )}
+</fieldset>
+
+<style>
+  @layer componenten {
+    .keuzegroep {
+      display: grid;
+      gap: var(--ruimte-2xs);
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    legend {
+      padding: 0;
+      margin-block-end: var(--ruimte-2xs);
+      font-weight: var(--gewicht-medium);
+    }
+    .optioneel {
+      margin-inline-start: var(--ruimte-3xs);
+      font-weight: var(--gewicht-normaal);
+      color: var(--kleur-tekst-zacht);
+    }
+    .hint {
+      font-size: var(--tekst-s);
+      color: var(--kleur-tekst-zacht);
+    }
+    .fout {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      color: var(--kleur-fout);
+    }
+    .fout::before {
+      content: '! ' / '';
+    }
+    .keuzes {
+      display: grid;
+      gap: var(--ruimte-3xs);
+    }
+    .keuze {
+      display: flex;
+      align-items: center;
+      gap: var(--ruimte-xs);
+      min-block-size: var(--doel-min);
+    }
+    .keuze input {
+      inline-size: 1.25em;
+      block-size: 1.25em;
+      accent-color: var(--kleur-knop);
+    }
+    .keuze:has(input:checked) label {
+      font-weight: var(--gewicht-medium);
+    }
+  }
+</style>

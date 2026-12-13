@@ -1,0 +1,52 @@
+---
+// Oproep tot actie in een donkere sectie: kop, tekst (slot) en één knop.
+import Knop from './Knop.astro';
+
+interface Props {
+  titel: string;
+  knop: { href: string; label: string };
+  /** Uniek op de pagina (voor de koppeling tussen sectie en kop). */
+  id: string;
+}
+const { titel, knop, id } = Astro.props;
+const kopId = `${id}-titel`;
+---
+
+<section class="cta donker" aria-labelledby={kopId}>
+  <div class="binnen">
+    <h2 id={kopId}>{titel}</h2>
+    <div class="tekst">
+      <slot />
+    </div>
+    <Knop href={knop.href}>{knop.label}</Knop>
+  </div>
+</section>
+
+<style>
+  @layer componenten {
+    .cta {
+      container-type: inline-size;
+      background: var(--kleur-achtergrond);
+      color: var(--kleur-tekst);
+      border-radius: var(--radius-l);
+      padding: var(--ruimte-xl) var(--kantlijn);
+    }
+    .binnen {
+      display: grid;
+      justify-items: start;
+      gap: var(--ruimte-s);
+      max-inline-size: var(--inhoud-smal);
+    }
+    .tekst {
+      color: var(--kleur-tekst-zacht);
+      font-size: var(--tekst-l);
+    }
+    @container (min-width: 48rem) {
+      .binnen {
+        margin-inline: auto;
+        justify-items: center;
+        text-align: center;
+      }
+    }
+  }
+</style>
