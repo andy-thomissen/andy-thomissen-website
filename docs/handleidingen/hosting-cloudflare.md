@@ -13,12 +13,13 @@ De site draait op **Cloudflare Workers met static assets**, in de gratis laag, o
 
 1. **Account (Andy):** maak een gratis account aan op https://dash.cloudflare.com/sign-up, met het e-mailadres van Andy.
 2. **Inloggen vanaf de ontwikkelmachine, met een eigen profiel voor deze repo:** `pnpm exec cf auth create andy` opent een browser. Log in met het account van Andy. Bind het profiel daarna aan deze map met `pnpm exec cf auth activate andy .`. Zo gebruikt deze repo altijd het account van Andy, ook als je elders andere Cloudflare-accounts gebruikt. Controleer met `pnpm exec cf auth whoami`.
-3. **Eerste deploy:** `pnpm cf:build && pnpm cf:deploy`. De output toont het adres `https://andy-thomissen-website.<subdomein>.workers.dev`.
+3. **Eerste deploy:** `pnpm cf:build && pnpm cf:deploy`. Daarna gaat deployen automatisch via GitHub Actions (`docs/handleidingen/publiceren.md`). De output toont het adres `https://andy-thomissen-website.<subdomein>.workers.dev`.
 4. **Git-koppeling (Workers Builds), in het dashboard:** ga naar Compute → Workers & Pages → de Worker `andy-thomissen-website` → Settings → Builds → Connect. Kies GitHub, autoriseer alleen de repo `andy-thomissen/andy-thomissen-website` en stel in:
    - production branch: `main`;
    - build command: `pnpm exec cf build`;
    - deploy command: `pnpm exec cf deploy --prebuilt`;
    - **non-production branch builds: aan**. Daardoor krijgt elke branch en PR een eigen preview-URL, die Cloudflare als check bij de PR plaatst.
+   - Let op: productie deployt via GitHub Actions (zie `publiceren.md`, #16). Zorg dat de Workers Builds-koppeling `main` niet ook deployt, anders gebeurt dat twee keer.
 
 ## Environment variables en secrets
 
