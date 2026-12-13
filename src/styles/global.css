@@ -136,3 +136,35 @@
     white-space: nowrap;
   }
 }
+
+/* Cross-document View Transitions (#21): een zachte overgang tussen pagina's van
+   dezelfde site. Kop en voet hebben een eigen naam en blijven zo rustig staan. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@layer hulpmiddelen {
+  /* Scroll-reveal (#21): voeg .onthul toe aan een sectie. Puur CSS; zonder
+     ondersteuning of bij reduced motion is alles gewoon meteen zichtbaar. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .onthul {
+        animation: onthul linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+    }
+  }
+  @keyframes onthul {
+    from {
+      opacity: 0;
+      translate: 0 var(--ruimte-l);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}

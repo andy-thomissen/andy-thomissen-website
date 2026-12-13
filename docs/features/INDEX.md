@@ -2,25 +2,26 @@
 
 Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het gelinkte document, het plan staat ernaast als `.plan.md`. Lees bij het oppakken of voortzetten van een story **altijd** het document van die story. Andere featuredocumenten lees je alleen als de story ernaar verwijst.
 
-| Issue | Titel                              | Status           | Document                                                                         |
-| ----- | ---------------------------------- | ---------------- | -------------------------------------------------------------------------------- |
-| #1    | Repository en projectopzet         | afgerond         | [1-repository-en-projectopzet.md](1-repository-en-projectopzet.md)               |
-| #2    | CLAUDE.md en de featurewerkwijze   | afgerond         | [2-claude-md-en-featurewerkwijze.md](2-claude-md-en-featurewerkwijze.md)         |
-| #4    | CI-kwaliteitspoort                 | afgerond         | [4-ci-kwaliteitspoort.md](4-ci-kwaliteitspoort.md)                               |
-| #3    | Cloudflare-hosting en previews     | afgerond         | [3-cloudflare-hosting-en-previews.md](3-cloudflare-hosting-en-previews.md)       |
-| #5    | Merkfundament en tone of voice     | afgerond         | [5-merkfundament-en-tone-of-voice.md](5-merkfundament-en-tone-of-voice.md)       |
-| #6    | Keyword- en contentplan            | afgerond         | [6-keyword-en-contentplan.md](6-keyword-en-contentplan.md)                       |
-| #7    | Logo                               | afgerond         | [7-logo.md](7-logo.md)                                                           |
-| #8    | Kleur, typografie en design tokens | afgerond         | [8-kleur-typografie-en-design-tokens.md](8-kleur-typografie-en-design-tokens.md) |
-| #9    | Iconset en illustraties            | afgerond         | [9-iconset-en-illustraties.md](9-iconset-en-illustraties.md)                     |
-| #10   | Brandguide-pagina                  | afgerond         | [10-brandguide-pagina.md](10-brandguide-pagina.md)                               |
-| #11   | Basislayout en i18n-routing        | afgerond         | [11-basislayout-en-i18n-routing.md](11-basislayout-en-i18n-routing.md)           |
-| #12   | Technische SEO-basis               | afgerond         | [12-technische-seo-basis.md](12-technische-seo-basis.md)                         |
-| #13   | Sanity-project en Studio           | afgerond         | [13-sanity-project-en-studio.md](13-sanity-project-en-studio.md)                 |
-| #14   | Content-schema's                   | afgerond         | [14-content-schemas.md](14-content-schemas.md)                                   |
-| #15   | Data ophalen en beelden            | afgerond         | [15-data-ophalen-en-beelden.md](15-data-ophalen-en-beelden.md)                   |
-| #16   | Publiceren = live                  | afgerond         | [16-publiceren-is-live.md](16-publiceren-is-live.md)                             |
-| #17   | Content-intake met Andy            | wacht op content | [17-content-intake.md](17-content-intake.md)                                     |
-| #18   | Componentenbibliotheek             | afgerond         | [18-componentenbibliotheek.md](18-componentenbibliotheek.md)                     |
-| #19   | Vloeiende scroll en scrollbar      | afgerond         | [19-vloeiende-scroll-en-scrollbar.md](19-vloeiende-scroll-en-scrollbar.md)       |
-| #20   | Zwevende iconen                    | afgerond         | [20-zwevende-iconen.md](20-zwevende-iconen.md)                                   |
+| Issue | Titel                                 | Status           | Document                                                                         |
+| ----- | ------------------------------------- | ---------------- | -------------------------------------------------------------------------------- |
+| #1    | Repository en projectopzet            | afgerond         | [1-repository-en-projectopzet.md](1-repository-en-projectopzet.md)               |
+| #2    | CLAUDE.md en de featurewerkwijze      | afgerond         | [2-claude-md-en-featurewerkwijze.md](2-claude-md-en-featurewerkwijze.md)         |
+| #4    | CI-kwaliteitspoort                    | afgerond         | [4-ci-kwaliteitspoort.md](4-ci-kwaliteitspoort.md)                               |
+| #3    | Cloudflare-hosting en previews        | afgerond         | [3-cloudflare-hosting-en-previews.md](3-cloudflare-hosting-en-previews.md)       |
+| #5    | Merkfundament en tone of voice        | afgerond         | [5-merkfundament-en-tone-of-voice.md](5-merkfundament-en-tone-of-voice.md)       |
+| #6    | Keyword- en contentplan               | afgerond         | [6-keyword-en-contentplan.md](6-keyword-en-contentplan.md)                       |
+| #7    | Logo                                  | afgerond         | [7-logo.md](7-logo.md)                                                           |
+| #8    | Kleur, typografie en design tokens    | afgerond         | [8-kleur-typografie-en-design-tokens.md](8-kleur-typografie-en-design-tokens.md) |
+| #9    | Iconset en illustraties               | afgerond         | [9-iconset-en-illustraties.md](9-iconset-en-illustraties.md)                     |
+| #10   | Brandguide-pagina                     | afgerond         | [10-brandguide-pagina.md](10-brandguide-pagina.md)                               |
+| #11   | Basislayout en i18n-routing           | afgerond         | [11-basislayout-en-i18n-routing.md](11-basislayout-en-i18n-routing.md)           |
+| #12   | Technische SEO-basis                  | afgerond         | [12-technische-seo-basis.md](12-technische-seo-basis.md)                         |
+| #13   | Sanity-project en Studio              | afgerond         | [13-sanity-project-en-studio.md](13-sanity-project-en-studio.md)                 |
+| #14   | Content-schema's                      | afgerond         | [14-content-schemas.md](14-content-schemas.md)                                   |
+| #15   | Data ophalen en beelden               | afgerond         | [15-data-ophalen-en-beelden.md](15-data-ophalen-en-beelden.md)                   |
+| #16   | Publiceren = live                     | afgerond         | [16-publiceren-is-live.md](16-publiceren-is-live.md)                             |
+| #17   | Content-intake met Andy               | wacht op content | [17-content-intake.md](17-content-intake.md)                                     |
+| #18   | Componentenbibliotheek                | afgerond         | [18-componentenbibliotheek.md](18-componentenbibliotheek.md)                     |
+| #19   | Vloeiende scroll en scrollbar         | afgerond         | [19-vloeiende-scroll-en-scrollbar.md](19-vloeiende-scroll-en-scrollbar.md)       |
+| #20   | Zwevende iconen                       | afgerond         | [20-zwevende-iconen.md](20-zwevende-iconen.md)                                   |
+| #21   | Pagina-overgangen en scroll-animaties | in uitvoering    | [21-overgangen-en-scroll-animaties.md](21-overgangen-en-scroll-animaties.md)     |
