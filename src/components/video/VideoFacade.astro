@@ -1,0 +1,157 @@
+---
+// Privacyvriendelijke YouTube-video. Vooraf wordt niets van YouTube of Google geladen,
+// ook geen thumbnail (die zou het IP-adres al doorgeven). Pas na een klik komt de
+// speler van youtube-nocookie.com. Zonder JavaScript is het een gewone link naar YouTube.
+import Beeld from '../beeld/Beeld.astro';
+import Icoon from '../icoon/Icoon.astro';
+import { youtubeId } from '../../lib/youtube';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+import type { BeeldBronnen, BeeldInvoer } from '../../lib/sanity/beeld';
+
+interface Props {
+  /** YouTube-link of video-ID. */
+  youtube: string;
+  titel: string;
+  taal: Taal;
+  /** Eigen posterbeeld (bijvoorbeeld de projectfoto); anders een poster in de huisstijl. */
+  poster?: BeeldBronnen | null;
+  posterBeeld?: BeeldInvoer | null;
+  sizes?: string;
+}
+const {
+  youtube,
+  titel,
+  taal,
+  poster,
+  posterBeeld,
+  sizes = '(min-width: 64rem) 60vw, 100vw',
+} = Astro.props;
+const id = youtubeId(youtube);
+const teksten = t(taal);
+const heeftPoster = Boolean(poster || posterBeeld?.asset);
+---
+
+{id && (
+  <figure class="video" data-video data-id={id} data-titel={titel}>
+    <div class="kader">
+      <a
+        class="video-knop"
+        href={`https://www.youtube.com/watch?v=${id}`}
+        aria-label={teksten.videoAfspelen(titel)}
+      >
+        {heeftPoster ? (
+          <Beeld bronnen={poster} beeld={posterBeeld} alt="" sizes={sizes} />
+        ) : (
+          <span class="huisposter" aria-hidden="true">
+            <Icoon naam="schaafkrul" grootte="40%" />
+          </span>
+        )}
+        <span class="speel" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="100%" height="100%">
+            <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+          </svg>
+        </span>
+      </a>
+    </div>
+    <figcaption>
+      <span class="video-titel">{titel}</span>
+      <span class="video-privacy">{teksten.videoPrivacy}</span>
+    </figcaption>
+  </figure>
+)}
+
+<script>
+  for (const video of document.querySelectorAll<HTMLElement>('[data-video]')) {
+    const knop = video.querySelector<HTMLAnchorElement>('.video-knop');
+    if (!knop) continue;
+    knop.addEventListener('click', (e) => {
+      // Nieuw tabblad of venster: gewoon naar YouTube.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${video.dataset.id}?autoplay=1&rel=0`;
+      iframe.title = video.dataset.titel ?? '';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      knop.replaceWith(iframe);
+      iframe.focus();
+    });
+  }
+</script>
+
+<style>
+  @layer componenten {
+    .video {
+      display: grid;
+      gap: var(--ruimte-2xs);
+    }
+    .kader {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-l);
+      overflow: hidden;
+      background: var(--kleur-vlak-subtiel);
+    }
+    .kader :global(iframe),
+    .video-knop {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      border: 0;
+    }
+    .video-knop {
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .video-knop :global(img) {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+    .huisposter {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--kleur-vlak-subtiel), var(--kleur-merk));
+      color: color-mix(in oklch, var(--kleur-vlak) 60%, transparent);
+    }
+    .speel {
+      position: relative;
+      display: grid;
+      place-items: center;
+      inline-size: calc(var(--doel-min) * 1.75);
+      aspect-ratio: 1;
+      padding: var(--ruimte-s);
+      border-radius: var(--radius-rond);
+      background: var(--kleur-knop);
+      color: var(--kleur-knop-tekst);
+      box-shadow: var(--schaduw-m);
+      transition: scale var(--duur-snel) var(--easing-uit);
+    }
+    .video-knop:hover .speel,
+    .video-knop:focus-visible .speel {
+      scale: 1.08;
+    }
+    .video-knop:focus-visible {
+      outline-offset: -4px;
+    }
+    figcaption {
+      display: grid;
+      gap: var(--ruimte-3xs);
+    }
+    .video-titel {
+      font-weight: var(--gewicht-medium);
+    }
+    .video-privacy {
+      font-size: var(--tekst-s);
+      color: var(--kleur-tekst-zacht);
+    }
+  }
+</style>
