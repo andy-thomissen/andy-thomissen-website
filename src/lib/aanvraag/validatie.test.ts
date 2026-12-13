@@ -13,7 +13,7 @@ function formulier(waarden: Record<string, string> = {}, bestanden: File[] = [])
     email: 'dev@example.com',
     toestemming: 'ja',
     t: String(NU - 60_000),
-    website: '',
+    hp: '',
     ...waarden,
   };
   for (const [k, v] of Object.entries(basis)) fd.set(k, v);
@@ -98,9 +98,27 @@ describe('valideerAanvraag', () => {
   });
 
   it('honeypot ingevuld of te snel verstuurd: spam, maar wel een "geldig" resultaat voor de bot', () => {
-    expect(valideerAanvraag(formulier({ website: 'http://spam.example' }), NU).spam).toBe(true);
+    expect(valideerAanvraag(formulier({ hp: 'http://spam.example' }), NU).spam).toBe(true);
     expect(valideerAanvraag(formulier({ t: String(NU - 1000) }), NU).spam).toBe(true);
-    expect(valideerAanvraag(formulier({ t: 'onzin' }), NU).spam).toBe(true);
+    // Een ongeldige of te oude tijd is geen spam (bijv. een tab die een dag openstond):
+    // wel verwerken, maar als verdacht markeren.
+    expect(valideerAanvraag(formulier({ t: 'onzin' }), NU).spam).toBe(false);
+    expect(valideerAanvraag(formulier({ t: 'onzin' }), NU).verdacht).toBe(true);
+    expect(valideerAanvraag(formulier({ t: String(NU - 2 * 86_400_000) }), NU).verdacht).toBe(true);
+    expect(valideerAanvraag(formulier({ t: String(NU - 3000) }), NU).spam).toBe(false);
     expect(valideerAanvraag(formulier(), NU).spam).toBe(false);
+  });
+
+  it('e-mail met komma, puntkomma of spatie is ongeldig (geen extra ontvangers)', () => {
+    for (const email of ['a@b.be,c@d.be', 'a@b.be;c@d.be', 'a b@c.be']) {
+      expect(valideerAanvraag(formulier({ email }), NU).fouten.email).toBe('ongeldig');
+    }
+  });
+  it('HEIC zonder MIME-type (Windows) wordt op extensie herkend', () => {
+    const heic = new File([new Uint8Array(10)], 'foto.HEIC', { type: '' });
+    expect(valideerAanvraag(formulier({}, [heic]), NU).aanvraag?.bijlagen).toHaveLength(1);
+  });
+  it('toestemming blijft bewaard om opnieuw te tonen', () => {
+    expect(valideerAanvraag(formulier({ email: 'fout' }), NU).waarden.toestemming).toBe('ja');
   });
 });

@@ -43,6 +43,9 @@ export type Veld =
   | 'toestemming'
   | 'bijlagen';
 
+/** Naam van het honeypotveld: neutraal, zodat browser-autofill het niet invult. */
+export const HONEYPOT = 'hp';
+
 export interface Aanvraag {
   soort: (typeof SOORTEN)[number];
   omschrijving: string;
@@ -61,10 +64,27 @@ export interface Resultaat {
   waarden: Partial<Record<Veld, string>>;
   fouten: Partial<Record<Veld, Fout>>;
   aanvraag?: Aanvraag;
+  /** Honeypot ingevuld of in minder dan 3 s verstuurd: niets versturen. */
   spam: boolean;
+  /** Ongeldige of te oude starttijd: wel verwerken, maar markeren als niet geverifieerd. */
+  verdacht: boolean;
 }
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Eén adres: geen spaties, komma's, puntkomma's of hoekhaken (geen extra ontvangers).
+const EMAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
+const EXTENSIES: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  heic: 'image/heic',
+  heif: 'image/heif',
+  pdf: 'application/pdf',
+};
+
+/** MIME-type van een bijlage; zonder type (bijv. HEIC op Windows) op de extensie. */
+const typeVan = (b: File) =>
+  b.type || EXTENSIES[b.name.split('.').pop()?.toLowerCase() ?? ''] || '';
 
 export function valideerAanvraag(fd: FormData, nu = Date.now()): Resultaat {
   const tekst = (naam: string) => {
@@ -116,14 +136,15 @@ export function valideerAanvraag(fd: FormData, nu = Date.now()): Resultaat {
   if (waarden.email && !EMAIL.test(waarden.email)) fouten.email = 'ongeldig';
   max('email');
   max('telefoon');
-  if (tekst('toestemming') !== 'ja') fouten.toestemming = 'verplicht';
+  waarden.toestemming = tekst('toestemming');
+  if (waarden.toestemming !== 'ja') fouten.toestemming = 'verplicht';
 
   // Bijlagen: een leeg bestandsveld zonder JavaScript komt binnen als lege File.
   const bijlagen = fd
     .getAll('bijlagen')
     .filter((b): b is File => b instanceof File && b.size > 0 && b.name !== '');
   if (bijlagen.length > LIMIETEN.bijlagen) fouten.bijlagen = 'te-veel';
-  else if (bijlagen.some((b) => !BIJLAGETYPES.includes(b.type))) fouten.bijlagen = 'type';
+  else if (bijlagen.some((b) => !BIJLAGETYPES.includes(typeVan(b)))) fouten.bijlagen = 'type';
   else if (
     bijlagen.some((b) => b.size > LIMIETEN.bijlageBytes) ||
     bijlagen.reduce((som, b) => som + b.size, 0) > LIMIETEN.bijlagenTotaalBytes
@@ -134,17 +155,18 @@ export function valideerAanvraag(fd: FormData, nu = Date.now()): Resultaat {
   // Spam: honeypot en tijdval.
   const gestart = Number(tekst('t'));
   const duur = nu - gestart;
-  const spam =
-    tekst('website') !== '' ||
-    !Number.isFinite(gestart) ||
-    duur < LIMIETEN.minimaleTijdMs ||
-    duur > LIMIETEN.maximaleTijdMs;
+  const tijdBekend = tekst('t') !== '' && Number.isFinite(gestart);
+  const spam = tekst(HONEYPOT) !== '' || (tijdBekend && duur < LIMIETEN.minimaleTijdMs);
+  // Liever een spamberichtje dan een gemiste klant: een onbekende of te oude starttijd
+  // (bijvoorbeeld een tab die een dag openstond) wordt verwerkt, maar gemarkeerd.
+  const verdacht = !tijdBekend || duur > LIMIETEN.maximaleTijdMs;
 
   const geldig = Object.keys(fouten).length === 0;
   return {
     waarden,
     fouten,
     spam,
+    verdacht,
     aanvraag: geldig
       ? {
           soort: waarden.soort as Aanvraag['soort'],

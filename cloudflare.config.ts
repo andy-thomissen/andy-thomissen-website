@@ -9,7 +9,7 @@ export default defineConfig({
       notFoundHandling: '404-page',
       // Het aanvraagformulier (#30) draait on-demand: deze paden gaan eerst naar de
       // Worker. Al het andere komt rechtstreeks uit de statische bestanden.
-      runWorkerFirst: ['/aanvraag/', '/en/request/'],
+      runWorkerFirst: ['/aanvraag/', '/aanvraag', '/en/request/', '/en/request'],
     },
   },
 });

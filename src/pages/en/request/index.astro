@@ -9,6 +9,8 @@ export const prerender = false;
 const afhandeling = await behandelAanvraag(Astro.request, 'en', env);
 if (afhandeling.redirect) return Astro.redirect(afhandeling.redirect, 303);
 Astro.response.status = afhandeling.status;
+// Het formulier bevat een starttijd (tijdval): nooit cachen.
+Astro.response.headers.set('Cache-Control', 'private, no-store');
 ---
 
 <AanvraagPagina taal="en" afhandeling={afhandeling} />

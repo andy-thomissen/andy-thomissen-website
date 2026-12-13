@@ -69,7 +69,7 @@ test.describe('aanvraagformulier (zonder JavaScript)', () => {
   }) => {
     await page.goto('/aanvraag/');
     await vulIn(page);
-    await page.locator('#veld-website').evaluate((el: HTMLInputElement) => (el.value = 'spam'));
+    await page.locator('#veld-hp').evaluate((el: HTMLInputElement) => (el.value = 'spam'));
     await page
       .locator('input[name="t"]')
       .evaluate((el: HTMLInputElement) => (el.value = String(Date.now() - 60_000)));
@@ -95,5 +95,25 @@ test.describe('aanvraagformulier: toegankelijkheid', () => {
     await page.getByRole('button', { name: 'Aanvraag versturen' }).click();
     await expect(page.locator('.foutoverzicht')).toBeVisible();
     await geenAxeFouten(page);
+  });
+});
+
+test.describe('aanvraagformulier: gedrag', () => {
+  test.use({ javaScriptEnabled: true });
+
+  test('na een fout: focus op het overzicht, vinkje toestemming blijft aan', async ({ page }) => {
+    await page.goto('/aanvraag/');
+    await vulIn(page, { email: 'geen-adres' });
+    await page.locator('form').evaluate((f) => f.setAttribute('novalidate', ''));
+    await page.getByRole('button', { name: 'Aanvraag versturen' }).click();
+    await expect(page.locator('#fouten')).toBeFocused();
+    await expect(page.getByLabel(/Ik ga ermee akkoord/)).toBeChecked();
+  });
+
+  test('nooit gecachet en ook bereikbaar zonder slash', async ({ page, request }) => {
+    const antwoord = await request.get('/aanvraag/');
+    expect(antwoord.headers()['cache-control']).toContain('no-store');
+    await page.goto('/aanvraag');
+    await expect(page.locator('h1')).toHaveText('Iets op maat laten maken');
   });
 });
