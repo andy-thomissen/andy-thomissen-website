@@ -10,7 +10,10 @@ describe('UI-teksten', () => {
   it('geen lege teksten', () => {
     for (const taal of TALEN) {
       for (const [sleutel, waarde] of Object.entries(TEKSTEN[taal])) {
-        const tekst = typeof waarde === 'function' ? waarde(1, 2) : waarde;
+        const tekst =
+          typeof waarde === 'function'
+            ? String((waarde as (...a: unknown[]) => string)(1, 2))
+            : waarde;
         expect(tekst.trim(), `${taal}.${sleutel}`).not.toBe('');
       }
     }

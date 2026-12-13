@@ -25,3 +25,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #19   | Vloeiende scroll en scrollbar         | afgerond         | [19-vloeiende-scroll-en-scrollbar.md](19-vloeiende-scroll-en-scrollbar.md)       |
 | #20   | Zwevende iconen                       | afgerond         | [20-zwevende-iconen.md](20-zwevende-iconen.md)                                   |
 | #21   | Pagina-overgangen en scroll-animaties | afgerond         | [21-overgangen-en-scroll-animaties.md](21-overgangen-en-scroll-animaties.md)     |
+| #22   | Privacyvriendelijke video-embed       | afgerond         | [22-video-embed.md](22-video-embed.md)                                           |

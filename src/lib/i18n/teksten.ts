@@ -21,6 +21,8 @@ const nl = {
   sluiten: 'Sluiten',
   fotoVan: (n: number, totaal: number) => `Foto ${n} van ${totaal}`,
   sterren: (n: number) => `${n} van 5 sterren`,
+  videoAfspelen: (titel: string) => `Video afspelen: ${titel}`,
+  videoPrivacy: 'Pas als u op afspelen klikt, laadt de video van YouTube (youtube-nocookie.com).',
 };
 
 export type UiTeksten = typeof nl;
@@ -45,6 +47,8 @@ const en: UiTeksten = {
   sluiten: 'Close',
   fotoVan: (n: number, totaal: number) => `Photo ${n} of ${totaal}`,
   sterren: (n: number) => `${n} out of 5 stars`,
+  videoAfspelen: (titel: string) => `Play video: ${titel}`,
+  videoPrivacy: 'The video only loads from YouTube (youtube-nocookie.com) when you click play.',
 };
 
 export const TEKSTEN: Record<Taal, UiTeksten> = { nl, en };
