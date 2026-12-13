@@ -81,8 +81,8 @@ const DIENSTEN: Dienst[] = [
     titel: tekst('Kasten en inbouwmeubelen', 'Cabinets and built-in furniture'),
     slug: slug('kasten-en-inbouwmeubelen', 'cabinets-and-built-ins'),
     kort: langeTekst(
-      'Inbouwkasten, dressings en kasten onder een schuin dak, precies op maat van de ruimte.',
-      'Built-in wardrobes, walk-in closets and cabinets under sloping ceilings, made to fit the space exactly.',
+      'Inbouwkasten en kasten, precies op maat van de ruimte.',
+      'Built-in wardrobes and cabinets, made to fit the space exactly.',
     ),
     omschrijving: null,
     verzending: false,
@@ -133,8 +133,8 @@ const DIENSTEN: Dienst[] = [
     titel: tekst('Timmerwerk', 'Carpentry'),
     slug: slug('timmerwerk', 'carpentry'),
     kort: langeTekst(
-      'Timmerwerk binnenshuis, van wandbekleding en vensterbanken tot de afwerking van een verbouwing.',
-      'Indoor carpentry, from wall panelling and window sills to the finishing of a renovation.',
+      'Timmerwerk binnenshuis, zoals wandbekleding.',
+      'Indoor carpentry, such as wall panelling.',
     ),
     omschrijving: null,
     verzending: false,
@@ -164,10 +164,10 @@ const VOORBEELD_SAMENVATTING = langeTekst(
 );
 const VOORBEELD_VERHAAL = rijk(
   [
-    'Dit is voorbeeldtekst voor het bouwverhaal. Hier vertelt Andy hoe het project tot stand kwam: de vraag van de klant, de keuze voor het hout, het maken in de werkplaats en de plaatsing.',
+    'Dit is voorbeeldtekst voor het bouwverhaal. Hier vertelt Andy hoe het project tot stand kwam: de vraag van de klant, de keuze voor het hout, het maken en de levering.',
   ],
   [
-    'This is example text for the making-of story. Here Andy will tell how the project came about: the customer’s question, the choice of wood, the work in the workshop and the installation.',
+    'This is example text for the making-of story. Here Andy will tell how the project came about: the customer’s question, the choice of wood, the making and the delivery.',
   ],
 );
 
@@ -251,8 +251,8 @@ const FAQ: FaqItem[] = [
     _id: 'voorbeeld-faq-prijs',
     vraag: tekst('Wat kost een meubel op maat?', 'How much does a bespoke piece cost?'),
     antwoord: langeTekst(
-      'Dat hangt af van de afmetingen, de houtsoort, de afwerking en de hoeveelheid werk. Na een eerste gesprek krijgt u een offerte op maat.',
-      'That depends on the size, the type of wood, the finish and the amount of work. After a first conversation you receive a tailored quote.',
+      'Dat hangt af van de afmetingen, de houtsoort, de afwerking en de hoeveelheid werk. Andy bespreekt dat graag met u.',
+      'That depends on the size, the type of wood, the finish and the amount of work. Andy is happy to discuss it with you.',
     ),
   },
   {
@@ -262,8 +262,8 @@ const FAQ: FaqItem[] = [
       'How long does it take to make a piece?',
     ),
     antwoord: langeTekst(
-      'Dat verschilt per opdracht en hangt af van de planning in de werkplaats. U hoort de verwachte termijn bij de offerte.',
-      'It differs per commission and depends on the workshop schedule. You will hear the expected lead time with the quote.',
+      'Dat verschilt per opdracht. De verwachte termijn wordt per opdracht afgesproken.',
+      'It differs per commission. The expected lead time is agreed per commission.',
     ),
   },
   {
@@ -273,16 +273,16 @@ const FAQ: FaqItem[] = [
       'Can you deliver if I live further away?',
     ),
     antwoord: langeTekst(
-      'Ja. Meubels op maat kunnen worden verzonden, ook naar Nederland en verder. De transportkosten zijn voor de klant.',
-      'Yes. Bespoke furniture can be shipped, also to the Netherlands and beyond. Transport costs are paid by the customer.',
+      'Ja. Meubels op maat kunnen worden verzonden, ook naar het buitenland. De transportkosten zijn voor de klant.',
+      'Yes. Bespoke furniture can be shipped, also abroad. Transport costs are paid by the customer.',
     ),
   },
   {
     _id: 'voorbeeld-faq-aanvraag',
     vraag: tekst('Hoe vraag ik iets op maat aan?', 'How do I request a bespoke piece?'),
     antwoord: langeTekst(
-      'Via het aanvraagformulier op deze site. Beschrijf wat u zoekt, voeg eventueel foto’s of een schets toe, en u krijgt een antwoord.',
-      'Through the request form on this site. Describe what you are looking for, add photos or a sketch if you like, and you will get a reply.',
+      'Via het aanvraagformulier op deze site. Beschrijf wat u zoekt en voeg eventueel foto’s of een schets toe.',
+      'Through the request form on this site. Describe what you are looking for and add photos or a sketch if you like.',
     ),
   },
 ];

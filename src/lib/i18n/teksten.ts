@@ -23,6 +23,7 @@ const nl = {
   videoAfspelen: (titel: string) => `Video afspelen: ${titel}`,
   videoPrivacy: 'Pas als u op afspelen klikt, laadt de video van YouTube (youtube-nocookie.com).',
   hoofdmenu: 'Hoofdmenu',
+  voetmenu: 'Meer over Atelier Thomissen',
   menu: 'Menu',
   menuSluiten: 'Menu sluiten',
   navDiensten: 'Diensten',
@@ -34,7 +35,7 @@ const nl = {
   navContact: 'Contact',
   ctaAanvraag: 'Laat iets op maat maken',
   inOpbouwMelding:
-    'Deze website is in opbouw. Beelden en teksten met het woord “voorbeeld” worden binnenkort vervangen door echt werk van Andy.',
+    'Deze website is in opbouw. Teksten, beelden en projecten zijn voorlopig voorbeelden en worden binnenkort vervangen door het echte werk en de eigen woorden van Andy.',
 };
 
 export type UiTeksten = typeof nl;
@@ -61,6 +62,7 @@ const en: UiTeksten = {
   videoAfspelen: (titel: string) => `Play video: ${titel}`,
   videoPrivacy: 'The video only loads from YouTube (youtube-nocookie.com) when you click play.',
   hoofdmenu: 'Main menu',
+  voetmenu: 'More about Atelier Thomissen',
   menu: 'Menu',
   menuSluiten: 'Close menu',
   navDiensten: 'Services',
@@ -72,7 +74,7 @@ const en: UiTeksten = {
   navContact: 'Contact',
   ctaAanvraag: 'Request a bespoke piece',
   inOpbouwMelding:
-    'This website is under construction. Images and texts marked “example” will soon be replaced by Andy’s real work.',
+    'This website is under construction. Texts, images and projects are examples for now and will soon be replaced by Andy’s real work and his own words.',
 };
 
 export const TEKSTEN: Record<Taal, UiTeksten> = { nl, en };

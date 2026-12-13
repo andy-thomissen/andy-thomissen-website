@@ -7,9 +7,9 @@ const nl = {
   beschrijving:
     'Atelier Thomissen: schrijnwerk en maatmeubelen van Andy Thomissen uit Veldwezelt (Lanaken). Tafels, kasten en interieurs op maat; verzending mogelijk.',
   kicker: 'Schrijnwerk & maatmeubelen',
-  kop: 'Meubels en interieurs op maat, uit de werkplaats in Veldwezelt',
+  kop: 'Meubels en interieurs op maat, uit Veldwezelt',
   intro:
-    'Atelier Thomissen is de werkplaats van schrijnwerker Andy Thomissen in Lanaken. Van eettafel tot inbouwkast: ontworpen en gemaakt voor uw ruimte.',
+    'Atelier Thomissen is het bedrijf van schrijnwerker Andy Thomissen uit Lanaken. Van eettafel tot inbouwkast: ontworpen en gemaakt voor uw ruimte.',
   bekijkProjecten: 'Bekijk projecten',
   dienstenKicker: 'Wat Andy maakt',
   dienstenTitel: 'Diensten',
@@ -23,20 +23,19 @@ const nl = {
   werkwijzeKicker: 'Zo werkt het',
   werkwijzeTitel: 'Van idee tot meubel',
   stappen: [
-    ['Kennismaking', 'U vertelt wat u zoekt. Andy denkt mee over vorm, hout en budget.'],
-    ['Ontwerp en offerte', 'U krijgt een voorstel en een duidelijke offerte.'],
-    ['Maken', 'Het meubel wordt gemaakt in de werkplaats in Veldwezelt.'],
+    ['Aanvraag', 'U beschrijft wat u zoekt, eventueel met foto’s of een schets.'],
+    ['Ontwerp', 'Vorm, hout en budget worden samen afgestemd.'],
+    ['Maken', 'Het meubel wordt op maat gemaakt.'],
     [
       'Levering',
-      'Andy plaatst het bij u thuis, of het wordt verzonden. De transportkosten zijn voor de klant.',
+      'In de regio levert Andy zelf; verder weg wordt het verzonden. De transportkosten zijn dan voor de klant.',
     ],
   ] as [string, string][],
   meerOverWerkwijze: 'Meer over de werkwijze',
   reviewsKicker: 'Klanten aan het woord',
   reviewsTitel: 'Reviews',
   ctaTitel: 'Iets op maat laten maken?',
-  ctaTekst:
-    'Vertel wat u zoekt, voeg eventueel foto’s of een schets toe, en u krijgt een antwoord van Andy.',
+  ctaTekst: 'Vertel wat u zoekt en voeg eventueel foto’s of een schets toe.',
 };
 
 export type HomeTeksten = typeof nl;
@@ -46,9 +45,9 @@ const en: HomeTeksten = {
   beschrijving:
     'Atelier Thomissen: joinery and bespoke furniture by Andy Thomissen from Veldwezelt (Lanaken), Belgium. Custom tables, cabinets and interiors; shipping available.',
   kicker: 'Joinery & bespoke furniture',
-  kop: 'Bespoke furniture and interiors from the workshop in Veldwezelt',
+  kop: 'Bespoke furniture and interiors from Veldwezelt, Belgium',
   intro:
-    'Atelier Thomissen is the workshop of joiner Andy Thomissen in Lanaken, Belgium. From dining table to built-in wardrobe: designed and made for your space.',
+    'Atelier Thomissen is the business of joiner Andy Thomissen from Lanaken, Belgium. From dining table to built-in wardrobe: designed and made for your space.',
   bekijkProjecten: 'View projects',
   dienstenKicker: 'What Andy makes',
   dienstenTitel: 'Services',
@@ -62,23 +61,19 @@ const en: HomeTeksten = {
   werkwijzeKicker: 'How it works',
   werkwijzeTitel: 'From idea to finished piece',
   stappen: [
-    [
-      'Getting acquainted',
-      'You tell what you are looking for. Andy thinks along about shape, wood and budget.',
-    ],
-    ['Design and quote', 'You receive a proposal and a clear quote.'],
-    ['Making', 'The piece is made in the workshop in Veldwezelt.'],
+    ['Request', 'You describe what you are looking for, with photos or a sketch if you like.'],
+    ['Design', 'Shape, wood and budget are agreed together.'],
+    ['Making', 'The piece is made to measure.'],
     [
       'Delivery',
-      'Andy installs it at your home, or it is shipped. Transport costs are paid by the customer.',
+      'In the region Andy delivers it himself; further away it is shipped, with transport costs paid by the customer.',
     ],
   ],
-  meerOverWerkwijze: 'More about how we work',
+  meerOverWerkwijze: 'More about Andy’s way of working',
   reviewsKicker: 'What customers say',
   reviewsTitel: 'Reviews',
   ctaTitel: 'Want something made to measure?',
-  ctaTekst:
-    'Tell us what you are looking for, add photos or a sketch if you like, and Andy will get back to you.',
+  ctaTekst: 'Tell Andy what you are looking for and add photos or a sketch if you like.',
 };
 
 export const HOME: Record<Taal, HomeTeksten> = { nl, en };

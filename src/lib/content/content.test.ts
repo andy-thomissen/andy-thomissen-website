@@ -148,5 +148,16 @@ describe('dienstdetail', () => {
       vraag: 'How much does a bespoke piece cost?',
       antwoord: expect.stringContaining('quote'),
     });
+import { controleerLancering } from './inhoud';
+
+describe('controleerLancering', () => {
+  it('voor de lancering mag voorbeeldinhoud', () => {
+    expect(() => controleerLancering({ voorbeeld: ['projecten'] }, true)).not.toThrow();
+  });
+  it('na de lancering faalt de build bij voorbeeldinhoud', () => {
+    expect(() => controleerLancering({ voorbeeld: ['projecten'] }, false)).toThrow(
+      /voorbeeldinhoud/,
+    );
+    expect(() => controleerLancering({ voorbeeld: [] }, false)).not.toThrow();
   });
 });
