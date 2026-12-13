@@ -20,6 +20,10 @@ export const PAGINAS = [
   '/en/faq/',
   '/contact/',
   '/en/contact/',
+  '/aanvraag/',
+  '/en/request/',
+  '/aanvraag/bedankt/',
+  '/en/request/thanks/',
 ];
 
 /** Foutpagina's (status 404): krijgen dezelfde toegankelijkheids- en breedtetests. */

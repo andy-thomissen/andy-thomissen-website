@@ -1,0 +1,333 @@
+---
+// Aanvraagformulier (NL en EN), on-demand gerenderd op de Worker. Werkt zonder
+// JavaScript: gewone POST naar dezelfde pagina. Bij fouten komt de pagina terug met
+// meldingen en de ingevulde waarden; bij succes volgt een redirect naar de bedankpagina.
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import Veld from '../ui/Veld.astro';
+import Keuzegroep from '../ui/Keuzegroep.astro';
+import Knop from '../ui/Knop.astro';
+import { alternatievenVan, pagina } from '../../lib/content/routes';
+import { BUDGETTEN, SOORTEN, TERMIJNEN, type Veld as VeldNaam } from '../../lib/aanvraag/validatie';
+import type { Afhandeling } from '../../lib/aanvraag/behandel';
+import { AANVRAAG, foutTekst } from '../../lib/i18n/aanvraag';
+import { t } from '../../lib/i18n/teksten';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  taal: Taal;
+  afhandeling: Afhandeling;
+}
+const { taal, afhandeling } = Astro.props;
+const a = AANVRAAG[taal];
+const teksten = t(taal);
+const { resultaat, nietVerzonden, actief, teGroot } = afhandeling;
+const VOLGORDE: VeldNaam[] = [
+  'soort',
+  'omschrijving',
+  'afmetingen',
+  'budget',
+  'termijn',
+  'plaats',
+  'bijlagen',
+  'naam',
+  'email',
+  'telefoon',
+  'toestemming',
+];
+
+const waarde = (v: VeldNaam) => resultaat?.waarden[v];
+const fout = (v: VeldNaam) => {
+  const f = resultaat?.fouten[v];
+  return f ? foutTekst(taal, v, f) : undefined;
+};
+const fouten = VOLGORDE.filter((v) => resultaat?.fouten[v]).map((v) => [v] as const);
+const veldId = (v: VeldNaam) =>
+  v === 'soort' || v === 'toestemming'
+    ? `keuze-${v}-${v === 'soort' ? 'meubel' : 'ja'}`
+    : `veld-${v}`;
+const labels: Record<VeldNaam, string> = {
+  soort: a.soort,
+  omschrijving: a.omschrijving,
+  afmetingen: a.afmetingen,
+  budget: a.budget,
+  termijn: a.termijn,
+  plaats: a.plaats,
+  naam: a.naam,
+  email: a.email,
+  telefoon: a.telefoon,
+  toestemming: a.toestemming,
+  bijlagen: a.bijlagen,
+};
+const gestart = Date.now();
+---
+
+<Basis
+  taal={taal}
+  titel={a.titel}
+  beschrijving={a.beschrijving}
+  alternatieven={alternatievenVan('aanvraag')}
+  ogVan={pagina('home', taal)}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: a.titel, pad: pagina('aanvraag', taal) },
+  ]}
+>
+  <div class="pagina">
+    <Paginakop titel={a.titel} kicker={a.kicker} intro={a.intro} />
+
+    {!actief && <p class="melding">{a.nietActief}</p>}
+
+    {teGroot && <p class="melding fout">{a.teGroot}</p>}
+
+    {nietVerzonden && actief && (
+      <p class="melding fout" role="alert">
+        {a.nietVerzonden}
+      </p>
+    )}
+
+    {fouten.length > 0 && (
+      <div class="foutoverzicht" tabindex="-1" id="fouten" data-focus>
+        <h2>{a.foutTitel}</h2>
+        <p>{a.bijlagenOpnieuw}</p>
+        <ul>
+          {fouten.map(([v]) => (
+            <li>
+              <a href={`#${veldId(v)}`}>
+                {labels[v]}: {fout(v)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <form method="post" enctype="multipart/form-data" class="formulier" data-aanvraag>
+      <fieldset>
+        <legend>{a.opdracht}</legend>
+        <Keuzegroep
+          naam="soort"
+          legend={a.soort}
+          taal={taal}
+          verplicht
+          opties={SOORTEN.map((s) => ({ waarde: s, label: a.soorten[s] }))}
+          gekozen={waarde('soort') ? [waarde('soort')!] : []}
+          fout={fout('soort')}
+        />
+        <Veld
+          naam="omschrijving"
+          label={a.omschrijving}
+          type="textarea"
+          verplicht
+          hint={a.omschrijvingHint}
+          fout={fout('omschrijving')}
+          waarde={waarde('omschrijving')}
+          taal={taal}
+        />
+        <Veld
+          naam="afmetingen"
+          label={a.afmetingen}
+          hint={a.afmetingenHint}
+          fout={fout('afmetingen')}
+          waarde={waarde('afmetingen')}
+          taal={taal}
+        />
+        <Veld
+          naam="budget"
+          label={a.budget}
+          type="select"
+          fout={fout('budget')}
+          waarde={waarde('budget')}
+          opties={BUDGETTEN.map((b) => ({ waarde: b, label: a.budgetten[b] }))}
+          taal={taal}
+        />
+        <Veld
+          naam="termijn"
+          label={a.termijn}
+          type="select"
+          fout={fout('termijn')}
+          waarde={waarde('termijn')}
+          opties={TERMIJNEN.map((b) => ({ waarde: b, label: a.termijnen[b] }))}
+          taal={taal}
+        />
+        <Veld
+          naam="plaats"
+          label={a.plaats}
+          verplicht
+          hint={a.plaatsHint}
+          fout={fout('plaats')}
+          waarde={waarde('plaats')}
+          autocomplete="address-level2"
+          taal={taal}
+        />
+        <div class="bestand">
+          <label for="veld-bijlagen">
+            {a.bijlagen} <span class="optioneel">{teksten.optioneel}</span>
+          </label>
+          <p class="hint" id="veld-bijlagen-hint">
+            {a.bijlagenHint}
+          </p>
+          <input
+            type="file"
+            id="veld-bijlagen"
+            name="bijlagen"
+            multiple
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf"
+            aria-describedby={
+              fout('bijlagen') ? 'veld-bijlagen-hint veld-bijlagen-fout' : 'veld-bijlagen-hint'
+            }
+            aria-invalid={fout('bijlagen') ? 'true' : undefined}
+          />
+          {fout('bijlagen') && (
+            <p class="fout" id="veld-bijlagen-fout">
+              {fout('bijlagen')}
+            </p>
+          )}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>{a.contact}</legend>
+        <Veld
+          naam="naam"
+          label={a.naam}
+          verplicht
+          autocomplete="name"
+          fout={fout('naam')}
+          waarde={waarde('naam')}
+          taal={taal}
+        />
+        <Veld
+          naam="email"
+          label={a.email}
+          type="email"
+          verplicht
+          autocomplete="email"
+          fout={fout('email')}
+          waarde={waarde('email')}
+          taal={taal}
+        />
+        <Veld
+          naam="telefoon"
+          label={a.telefoon}
+          type="tel"
+          autocomplete="tel"
+          fout={fout('telefoon')}
+          waarde={waarde('telefoon')}
+          taal={taal}
+        />
+        <Keuzegroep
+          naam="toestemming"
+          legend={a.toestemming}
+          type="checkbox"
+          verplicht
+          taal={taal}
+          opties={[{ waarde: 'ja', label: a.toestemmingLabel }]}
+          gekozen={waarde('toestemming') === 'ja' ? ['ja'] : []}
+          fout={fout('toestemming')}
+        />
+        <p>
+          <a href={pagina('privacy', taal)}>{a.privacyLink}</a>
+        </p>
+      </fieldset>
+
+      <div class="honing" aria-hidden="true" inert>
+        <label for="veld-hp">{a.honeypot}</label>
+        <input
+          type="text"
+          id="veld-hp"
+          name="hp"
+          tabindex="-1"
+          autocomplete="off"
+          data-1p-ignore
+          data-lpignore="true"
+        />
+      </div>
+      <input type="hidden" name="t" value={String(gestart)} />
+
+      <div>
+        <Knop type="submit">{a.verstuur}</Knop>
+      </div>
+    </form>
+  </div>
+</Basis>
+
+<script>
+  // Na een POST met fouten: focus op het foutoverzicht (zonder JavaScript staat het
+  // bovenaan, direct onder de kop).
+  document.querySelector<HTMLElement>('[data-focus]')?.focus();
+</script>
+
+<style>
+  @layer componenten {
+    .formulier {
+      display: grid;
+      gap: var(--ruimte-xl);
+      max-inline-size: var(--inhoud-smal);
+    }
+    fieldset {
+      display: grid;
+      gap: var(--ruimte-m);
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    fieldset > legend {
+      margin-block-end: var(--ruimte-s);
+      font-family: var(--font-display);
+      font-size: var(--tekst-2xl);
+    }
+    .melding {
+      max-inline-size: var(--inhoud-smal);
+      padding: var(--ruimte-m);
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak-subtiel);
+    }
+    .melding.fout,
+    .foutoverzicht {
+      border-inline-start: var(--rand-dik) solid var(--kleur-fout);
+    }
+    .foutoverzicht {
+      display: grid;
+      gap: var(--ruimte-xs);
+      max-inline-size: var(--inhoud-smal);
+      padding: var(--ruimte-m);
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak);
+    }
+    .foutoverzicht h2 {
+      font-size: var(--tekst-xl);
+    }
+    .bestand {
+      display: grid;
+      gap: var(--ruimte-3xs);
+    }
+    .bestand label {
+      font-weight: var(--gewicht-medium);
+    }
+    .bestand input {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      min-block-size: var(--doel-min);
+    }
+    .optioneel,
+    .hint {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-normaal);
+      color: var(--kleur-tekst-zacht);
+    }
+    .fout {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      color: var(--kleur-fout);
+    }
+    /* Honeypot: onzichtbaar voor mensen, wel ingevuld door simpele bots. */
+    .honing {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+</style>

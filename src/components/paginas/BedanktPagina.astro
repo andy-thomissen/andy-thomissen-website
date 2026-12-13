@@ -1,0 +1,28 @@
+---
+// Bevestiging na een aanvraag (NL en EN). Niet geïndexeerd.
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import Pijllink from '../ui/Pijllink.astro';
+import { pagina } from '../../lib/content/routes';
+import { AANVRAAG } from '../../lib/i18n/aanvraag';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  taal: Taal;
+}
+const { taal } = Astro.props;
+const b = AANVRAAG[taal].bedankt;
+---
+
+<Basis
+  taal={taal}
+  titel={b.titel}
+  beschrijving={b.beschrijving}
+  alternatieven={{ nl: '/aanvraag/bedankt/', en: '/en/request/thanks/' }}
+  noindex
+>
+  <div class="pagina">
+    <Paginakop titel={b.titel} intro={b.tekst} />
+    <Pijllink href={pagina('home', taal)}>{b.terug}</Pijllink>
+  </div>
+</Basis>
