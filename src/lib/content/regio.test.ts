@@ -55,4 +55,27 @@ describe('regioPaden', () => {
     expect(regioPaden([r], 'en')).toEqual([]);
     expect(regioPaden([r], 'nl')[0]!.props.alternatieven).toEqual({ nl: '/regio/lanaken/' });
   });
+
+  it('gemeenten met alleen witruimte tellen niet', () => {
+    expect(regioPaden([regio({ projecten: [], gemeenten: ['  ', ''] })], 'nl')).toEqual([]);
+  });
+  it('intro met alleen lege blokken telt als geen tekst', () => {
+    const leeg = [
+      {
+        _type: 'block' as const,
+        _key: 'x',
+        children: [{ _type: 'span' as const, _key: 's', text: ' ' }],
+      },
+    ];
+    expect(
+      regioPaden([regio({ intro: { _type: 'rijkeTekstNlEn', nl: leeg, en: leeg } })], 'nl'),
+    ).toEqual([]);
+  });
+  it('project dat in die taal geen pagina heeft telt niet als lokale inhoud (geen doorgeefluik)', () => {
+    const nlProject = { ...link, titel: { _type: 'tekstNlEn' as const, nl: 'Alleen NL' } };
+    const r = regio({ projecten: [nlProject], gemeenten: [] });
+    expect(regioPaden([r], 'nl')).toHaveLength(1);
+    expect(regioPaden([r], 'en')).toEqual([]);
+    expect(regioPaden([r], 'nl')[0]!.props.alternatieven).toEqual({ nl: '/regio/lanaken/' });
+  });
 });

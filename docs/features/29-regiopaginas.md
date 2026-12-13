@@ -35,4 +35,6 @@ Als iemand uit de regio wil ik een pagina over mijn streek met lokaal werk, zoda
 ## Keuzes
 
 - **Geen voorbeeldregio's:** een regiopagina zonder echte lokale inhoud is precies de doorgeefluik-pagina die het ontwerp verbiedt (sectie 5.7). Zolang Andy geen regio in Sanity zet, worden er dus geen regiopagina's gebouwd. Het voorstel uit de intake: "Lanaken en omgeving" en eventueel "Maastricht en omgeving".
+- **Lokale inhoud wordt per taal beoordeeld:** een gekoppeld project telt alleen mee als het in die taal een pagina heeft (uit de review).
+- **Nog geen e2e-dekking van de regiopagina zelf:** er is geen echte regio, en voorbeeldregio's zouden verzonnen inhoud zijn. De regel is unit-getest. Zodra de eerste regio bestaat, komen de regiopagina's in `tests/e2e/paginas.ts`; dat staat in de lanceringschecklist (#42).
 - **Geen overzichtspagina van regio's:** de regiopagina's worden bereikbaar vanuit de inhoud (projecten en contact) zodra ze er zijn. Een lijst met plaatsnamen zou zelf een dunne pagina zijn.
