@@ -2,6 +2,7 @@
 import { beeldBronnen, type BeeldBronnen, type BeeldInvoer } from '../sanity/beeld';
 import { voorbeeldBeeld, type Voorbeeld } from '../voorbeeld';
 import { inTaal, slugIn } from '../sanity/taal';
+import { youtubeId } from '../youtube';
 import { TALEN, type Taal } from '../i18n/talen';
 import type { IcoonNaam } from '../../components/icoon/iconen';
 import { ROUTES, detailPad } from './routes';
@@ -153,14 +154,27 @@ export function projectGalerij(project: Project, taal: Taal) {
   });
 }
 
+/** Link naar het YouTube-kanaal, alleen als het echt een YouTube-adres is. */
+export function kanaalLink(url: string | null | undefined): string | undefined {
+  if (!url) return undefined;
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return host === 'youtube.com' || host === 'm.youtube.com' ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Video's in deze taal, met link naar het bijbehorende project en de projectfoto als poster. */
 export function videoItems(videos: Video[], projecten: Project[], taal: Taal) {
   const perId = new Map(projecten.map((p) => [p._id, p]));
   return videos.flatMap((v) => {
     const titel = inTaal(v.titel, taal);
-    if (!titel) return [];
+    // Zonder titel in deze taal of zonder geldige YouTube-link: geen (lege) kaart.
+    if (!titel || !youtubeId(v.youtube)) return [];
     const project = v.project ? perId.get(v.project._id) : undefined;
     const projectHref = project ? detailPad('projecten', project, taal) : undefined;
+    const projectTitel = project && projectHref ? inTaal(project.titel, taal) : undefined;
     return [
       {
         id: v._id,
@@ -169,7 +183,7 @@ export function videoItems(videos: Video[], projecten: Project[], taal: Taal) {
         beschrijving: inTaal(v.beschrijving, taal),
         uploaddatum: v.uploaddatum,
         projectHref,
-        projectTitel: projectHref ? inTaal(project!.titel, taal) : undefined,
+        projectTitel,
         poster: project ? beeldVan(project.fotos[0] as MetVoorbeeld | undefined) : null,
       },
     ];

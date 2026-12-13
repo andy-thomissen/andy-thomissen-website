@@ -18,6 +18,8 @@ interface Props {
   poster?: BeeldBronnen | null;
   posterBeeld?: BeeldInvoer | null;
   sizes?: string;
+  /** Titel onder de video tonen (uit als de pagina zelf al een kop met de titel heeft). */
+  toonTitel?: boolean;
 }
 const {
   youtube,
@@ -26,6 +28,7 @@ const {
   poster,
   posterBeeld,
   sizes = '(min-width: 64rem) 60vw, 100vw',
+  toonTitel = true,
 } = Astro.props;
 const id = youtubeId(youtube);
 const teksten = t(taal);
@@ -55,7 +58,7 @@ const heeftPoster = Boolean(poster || posterBeeld?.asset);
       </a>
     </div>
     <figcaption>
-      <span class="video-titel">{titel}</span>
+      {toonTitel && <span class="video-titel">{titel}</span>}
       <span class="video-privacy">{teksten.videoPrivacy}</span>
     </figcaption>
   </figure>

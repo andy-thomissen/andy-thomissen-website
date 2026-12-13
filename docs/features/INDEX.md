@@ -29,4 +29,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #23   | Home                                  | afgerond         | [23-home.md](23-home.md)                                                         |
 | #24   | Diensten (overzicht en detail)        | afgerond         | [24-diensten.md](24-diensten.md)                                                 |
 | #25   | Projecten (overzicht en detail)       | afgerond         | [25-projecten.md](25-projecten.md)                                               |
-| #26   | Video's en projecten koppelen         | in uitvoering    | [26-videos-en-projecten.md](26-videos-en-projecten.md)                           |
+| #26   | Video's en projecten koppelen         | afgerond         | [26-videos-en-projecten.md](26-videos-en-projecten.md)                           |

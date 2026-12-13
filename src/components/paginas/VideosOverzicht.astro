@@ -7,7 +7,7 @@ import CtaBlok from '../ui/CtaBlok.astro';
 import Pijllink from '../ui/Pijllink.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
-import { videoItems } from '../../lib/content/weergave';
+import { kanaalLink, videoItems } from '../../lib/content/weergave';
 import { VIDEOS } from '../../lib/i18n/videos';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
@@ -20,7 +20,7 @@ const v = VIDEOS[taal];
 const teksten = t(taal);
 const data = await inhoud();
 const videos = videoItems(data.videos, data.projecten, taal);
-const kanaal = data.instellingen.youtubeKanaal;
+const kanaal = kanaalLink(data.instellingen.youtubeKanaal);
 ---
 
 <Basis
@@ -46,6 +46,7 @@ const kanaal = data.instellingen.youtubeKanaal;
                 titel={video.titel}
                 taal={taal}
                 poster={video.poster}
+                toonTitel={false}
                 sizes="(min-width: 64rem) 36rem, 100vw"
               />
               <div class="tekst">
