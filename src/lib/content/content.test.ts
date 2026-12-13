@@ -186,7 +186,7 @@ describe('projecten', () => {
   });
   it('gerelateerd: zelfde dienst eerst, zonder zichzelf, hooguit drie', () => {
     const [tafel] = VOORBEELD.projecten;
-    const ids = gerelateerdeProjecten(tafel!, VOORBEELD.projecten).map((p) => p._id);
+    const ids = gerelateerdeProjecten(tafel!, VOORBEELD.projecten, 'nl').map((p) => p._id);
     expect(ids[0]).toBe('voorbeeld-project-dressoir');
     expect(ids).not.toContain(tafel!._id);
     expect(ids.length).toBeLessThanOrEqual(3);
@@ -202,5 +202,31 @@ describe('projecten', () => {
       alt: 'Example image of a dining table',
       bronnen: { src: '/voorbeeld/tafel.svg' },
     });
+  });
+});
+
+describe('gerelateerde projecten per taal', () => {
+  it('eerst op taal filteren, dan pas inkorten (altijd drie als er genoeg zijn)', () => {
+    const [tafel, kast, dressoir, trap] = VOORBEELD.projecten;
+    const alleenNl = {
+      ...dressoir!,
+      _id: 'nl-only',
+      titel: { _type: 'tekstNlEn' as const, nl: 'Alleen NL' },
+    };
+    const extra = { ...trap!, _id: 'extra' };
+    const lijst = [tafel!, alleenNl, kast!, trap!, extra];
+    const en = gerelateerdeProjecten(tafel!, lijst, 'en').map((p) => p._id);
+    expect(en).not.toContain('nl-only');
+    expect(en).toHaveLength(3);
+  });
+  it('filterpagina in één taal: alleen die taal in de alternatieven', () => {
+    const dienst = VOORBEELD.diensten[3]!;
+    const project = {
+      ...VOORBEELD.projecten[3]!,
+      titel: { _type: 'tekstNlEn' as const, nl: 'Alleen NL' },
+    };
+    const [pad] = filterPaden([dienst], [project], 'nl');
+    expect(Object.keys(pad!.props.alternatieven)).toEqual(['nl']);
+    expect(filterPaden([dienst], [project], 'en')).toEqual([]);
   });
 });

@@ -57,7 +57,7 @@ const datum =
       }
     : undefined;
 const videoTitel = doc.video ? (inTaal(doc.video.titel, taal) ?? titel) : undefined;
-const gerelateerd = projectKaarten(gerelateerdeProjecten(doc, data.projecten), taal);
+const gerelateerd = projectKaarten(gerelateerdeProjecten(doc, data.projecten, taal), taal);
 const seoTitel = inTaal(doc.seo?.titel, taal) ?? titel;
 const seoBeschrijving =
   inTaal(doc.seo?.beschrijving, taal) ?? samenvatting ?? overzicht.beschrijving;
@@ -79,9 +79,7 @@ const heeftGegevens = materialen.length > 0 || doc.afmetingen || doc.plaats || d
     <Paginakop titel={titel} kicker={overzicht.titel}>
       {samenvatting && (
         <div class="in-het-kort">
-          <p class="label" aria-hidden="true">
-            {p.inHetKort}
-          </p>
+          <p class="label">{p.inHetKort}</p>
           <p>{samenvatting}</p>
         </div>
       )}

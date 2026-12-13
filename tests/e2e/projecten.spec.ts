@@ -15,6 +15,7 @@ for (const [taal, overzicht] of [
       const alle = await page.locator('.kaartraster .kaart').count();
       const filterLinks = await links(page, 'nav.filter li + li a');
       expect(filterLinks.length).toBeGreaterThan(0);
+      let minder = 0;
       for (const href of filterLinks) {
         const antwoord = await page.goto(href);
         expect(antwoord?.status(), href).toBe(200);
@@ -25,8 +26,11 @@ for (const [taal, overzicht] of [
         const aantal = await page.locator('.kaartraster .kaart').count();
         expect(aantal).toBeGreaterThan(0);
         expect(aantal).toBeLessThanOrEqual(alle);
+        if (aantal < alle) minder++;
         await expect(page.locator('.kruimelpad li')).toHaveCount(3);
       }
+      // Een filter dat alles toont, filtert niet: minstens één filter toont minder.
+      expect(minder).toBeGreaterThan(0);
       await context.close();
     });
 

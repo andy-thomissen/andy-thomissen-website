@@ -46,7 +46,7 @@ const nl = {
     video: 'Video',
     gerelateerd: 'Andere projecten',
     ctaTitel: 'Zoiets ook laten maken?',
-    ctaTekst: 'Vertel wat u voor ogen hebt; elk meubel wordt op maat gemaakt.',
+    ctaTekst: 'Vertel wat u voor ogen hebt; Andy denkt graag met u mee.',
     alleProjecten: 'Alle projecten',
   },
 };
@@ -98,7 +98,7 @@ const en: PaginaTeksten = {
     video: 'Video',
     gerelateerd: 'Other projects',
     ctaTitel: 'Want something like this?',
-    ctaTekst: 'Tell Andy what you have in mind; every piece is made to measure.',
+    ctaTekst: 'Tell Andy what you have in mind; he is happy to think along with you.',
     alleProjecten: 'All projects',
   },
 };

@@ -122,10 +122,19 @@ export function filterPaden(diensten: Dienst[], projecten: Project[], taal: Taal
   });
 }
 
-/** Andere projecten: eerst met een gedeelde dienst, dan de nieuwste; hooguit drie. */
-export function gerelateerdeProjecten(project: Project, projecten: Project[]): Project[] {
+/**
+ * Andere projecten die in deze taal bestaan: eerst met een gedeelde dienst, dan de
+ * nieuwste; hooguit drie. (Eerst op taal filteren, dan pas inkorten.)
+ */
+export function gerelateerdeProjecten(
+  project: Project,
+  projecten: Project[],
+  taal: Taal,
+): Project[] {
   const eigen = new Set(project.diensten.map((d) => d._id));
-  const anderen = projecten.filter((p) => p._id !== project._id);
+  const anderen = projecten.filter(
+    (p) => p._id !== project._id && detailPad('projecten', p, taal) !== undefined,
+  );
   const verwant = anderen.filter((p) => p.diensten.some((d) => eigen.has(d._id)));
   const rest = anderen.filter((p) => !verwant.includes(p));
   return [...verwant, ...rest].slice(0, 3);
