@@ -42,11 +42,13 @@ const LINKS: [Route, string][] = [
   @layer componenten {
     .voet {
       view-transition-name: voet;
-      padding: var(--ruimte-xl) var(--kantlijn);
+      padding-block: var(--ruimte-xl);
     }
     .binnen {
+      /* Zelfde kolom als de inhoud (.pagina). */
       max-inline-size: var(--inhoud-breed);
       margin-inline: auto;
+      padding-inline: var(--kantlijn);
       display: grid;
       gap: var(--ruimte-2xs);
     }

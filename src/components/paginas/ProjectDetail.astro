@@ -1,0 +1,252 @@
+---
+// Detailpagina van één project (NL en EN).
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import Sectiekop from '../ui/Sectiekop.astro';
+import Galerij from '../ui/Galerij.astro';
+import ProjectKaart from '../ui/ProjectKaart.astro';
+import CtaBlok from '../ui/CtaBlok.astro';
+import Pijllink from '../ui/Pijllink.astro';
+import VideoFacade from '../video/VideoFacade.astro';
+import { inhoud, type Project } from '../../lib/content/inhoud';
+import { detailPad, pagina } from '../../lib/content/routes';
+import {
+  gerelateerdeProjecten,
+  isVoorbeeld,
+  projectGalerij,
+  projectKaarten,
+} from '../../lib/content/weergave';
+import { rijkeTekstHtml } from '../../lib/content/rijke-tekst';
+import { inTaal } from '../../lib/sanity/taal';
+import { PAGINAS } from '../../lib/i18n/paginas';
+import { t } from '../../lib/i18n/teksten';
+import { HTML_LANG, type Taal } from '../../lib/i18n/talen';
+import type { Alternatieven } from '../../lib/i18n/alternatieven';
+
+interface Props {
+  doc: Project;
+  taal: Taal;
+  alternatieven: Alternatieven;
+}
+const { doc, taal, alternatieven } = Astro.props;
+const p = PAGINAS[taal].project;
+const overzicht = PAGINAS[taal].projecten;
+const teksten = t(taal);
+const data = await inhoud();
+
+const titel = inTaal(doc.titel, taal)!;
+const samenvatting = inTaal(doc.samenvatting, taal);
+const verhaal = rijkeTekstHtml(doc.verhaal?.[taal]);
+const galerij = projectGalerij(doc, taal);
+const materialen = (doc.materialen ?? []).flatMap((m) => inTaal(m, taal) ?? []);
+const diensten = doc.diensten.flatMap((d) => {
+  const href = detailPad('diensten', d, taal);
+  const naam = inTaal(d.titel, taal);
+  return href && naam ? [{ href, naam }] : [];
+});
+// Opleverdatum alleen bij echte projecten (geen verzonnen data bij voorbeelden).
+const datum =
+  !isVoorbeeld(doc) && doc.datum
+    ? {
+        iso: doc.datum,
+        tekst: new Intl.DateTimeFormat(HTML_LANG[taal], {
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }).format(new Date(`${doc.datum}T00:00:00Z`)),
+      }
+    : undefined;
+const videoTitel = doc.video ? (inTaal(doc.video.titel, taal) ?? titel) : undefined;
+const gerelateerd = projectKaarten(gerelateerdeProjecten(doc, data.projecten), taal);
+const seoTitel = inTaal(doc.seo?.titel, taal) ?? titel;
+const seoBeschrijving =
+  inTaal(doc.seo?.beschrijving, taal) ?? samenvatting ?? overzicht.beschrijving;
+const heeftGegevens = materialen.length > 0 || doc.afmetingen || doc.plaats || datum;
+---
+
+<Basis
+  taal={taal}
+  titel={seoTitel}
+  beschrijving={seoBeschrijving}
+  alternatieven={alternatieven}
+  kruimels={[
+    { naam: teksten.start, pad: pagina('home', taal) },
+    { naam: overzicht.titel, pad: pagina('projecten', taal) },
+    { naam: titel, pad: alternatieven[taal]! },
+  ]}
+>
+  <article class="pagina">
+    <Paginakop titel={titel} kicker={overzicht.titel}>
+      {samenvatting && (
+        <div class="in-het-kort">
+          <p class="label" aria-hidden="true">
+            {p.inHetKort}
+          </p>
+          <p>{samenvatting}</p>
+        </div>
+      )}
+    </Paginakop>
+
+    {galerij.length > 0 && (
+      <section aria-label={p.fotos}>
+        <Galerij items={galerij} taal={taal} sizes="(min-width: 48rem) 30vw, 50vw" />
+      </section>
+    )}
+
+    <div class="kolommen">
+      {verhaal && (
+        <section class="proza" aria-labelledby="verhaal">
+          <h2 id="verhaal">{p.verhaal}</h2>
+          <Fragment set:html={verhaal} />
+        </section>
+      )}
+      {(heeftGegevens || diensten.length > 0) && (
+        <aside class="gegevens" aria-labelledby="gegevens">
+          <h2 id="gegevens">{p.gegevens}</h2>
+          <dl>
+            {diensten.length > 0 && (
+              <div>
+                <dt>{p.diensten}</dt>
+                <dd>
+                  {diensten.map((d, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={d.href}>{d.naam}</a>
+                    </>
+                  ))}
+                </dd>
+              </div>
+            )}
+            {materialen.length > 0 && (
+              <div>
+                <dt>{p.materialen}</dt>
+                <dd>{materialen.join(', ')}</dd>
+              </div>
+            )}
+            {doc.afmetingen && (
+              <div>
+                <dt>{p.afmetingen}</dt>
+                <dd>{doc.afmetingen}</dd>
+              </div>
+            )}
+            {doc.plaats && (
+              <div>
+                <dt>{p.plaats}</dt>
+                <dd>{doc.plaats}</dd>
+              </div>
+            )}
+            {datum && (
+              <div>
+                <dt>{p.opgeleverd}</dt>
+                <dd>
+                  <time datetime={datum.iso}>{datum.tekst}</time>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </aside>
+      )}
+    </div>
+
+    {doc.video && videoTitel && (
+      <section aria-labelledby="video">
+        <Sectiekop id="video" titel={p.video} />
+        <div class="video">
+          <VideoFacade
+            youtube={doc.video.youtube}
+            titel={videoTitel}
+            taal={taal}
+            poster={galerij[0]?.bronnen}
+          />
+        </div>
+      </section>
+    )}
+
+    {gerelateerd.length > 0 && (
+      <section class="onthul" aria-labelledby="gerelateerd">
+        <Sectiekop id="gerelateerd" titel={p.gerelateerd} />
+        <ul class="kaartraster" role="list">
+          {gerelateerd.map((k) => (
+            <li>
+              <ProjectKaart
+                href={k.href}
+                titel={k.titel}
+                samenvatting={k.samenvatting}
+                meta={k.meta}
+                bronnen={k.bronnen}
+                alt={k.alt}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <CtaBlok
+      id="cta"
+      titel={p.ctaTitel}
+      knop={{ href: pagina('aanvraag', taal), label: teksten.ctaAanvraag }}
+    >
+      <p>{p.ctaTekst}</p>
+    </CtaBlok>
+
+    <Pijllink href={pagina('projecten', taal)}>{p.alleProjecten}</Pijllink>
+  </article>
+</Basis>
+
+<style>
+  @layer componenten {
+    .in-het-kort {
+      display: grid;
+      gap: var(--ruimte-2xs);
+      max-inline-size: var(--inhoud-smal);
+      padding: var(--ruimte-m);
+      border-inline-start: var(--rand-dik) solid var(--kleur-merk);
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak);
+      font-size: var(--tekst-l);
+    }
+    .in-het-kort .label {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      letter-spacing: var(--letterspatie-kapitaal);
+      text-transform: uppercase;
+      color: var(--kleur-tekst-zacht);
+    }
+    .kolommen {
+      display: grid;
+      gap: var(--ruimte-xl);
+    }
+    @media (min-width: 60rem) {
+      .kolommen {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+    .gegevens {
+      display: grid;
+      gap: var(--ruimte-s);
+      padding: var(--ruimte-m);
+      border: var(--rand-dun) solid var(--kleur-rand);
+      border-radius: var(--radius-l);
+      background: var(--kleur-vlak);
+    }
+    .gegevens h2 {
+      font-size: var(--tekst-xl);
+    }
+    dl {
+      display: grid;
+      gap: var(--ruimte-s);
+    }
+    dt {
+      font-size: var(--tekst-s);
+      font-weight: var(--gewicht-medium);
+      letter-spacing: var(--letterspatie-kapitaal);
+      text-transform: uppercase;
+      color: var(--kleur-tekst-zacht);
+    }
+    .video {
+      max-inline-size: var(--inhoud-smal);
+    }
+  }
+</style>

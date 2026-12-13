@@ -1,0 +1,14 @@
+---
+import ProjectenOverzicht from '../../../../components/paginas/ProjectenOverzicht.astro';
+import { inhoud } from '../../../../lib/content/inhoud';
+import { filterPaden } from '../../../../lib/content/weergave';
+
+export async function getStaticPaths() {
+  const data = await inhoud();
+  return filterPaden(data.diensten, data.projecten, 'en');
+}
+
+const filter = Astro.props;
+---
+
+<ProjectenOverzicht taal="en" filter={filter} />
