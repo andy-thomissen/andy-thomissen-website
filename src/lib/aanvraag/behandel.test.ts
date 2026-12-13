@@ -168,3 +168,132 @@ describe('behandelAanvraag met mailconfiguratie (#31)', () => {
     ).toBe('k');
   });
 });
+
+describe('bevestiging aan de aanvrager na verificatie van het domein (#40)', () => {
+  const basisEnv = {
+    RESEND_API_KEY: 'sleutel',
+    AANVRAAG_ONTVANGER: 'andy@example.com',
+    TURNSTILE_SECRET: 'geheim',
+  };
+  const AFZENDER = 'Atelier Thomissen <aanvraag@example.com>';
+  const maak = (antwoordAndy = 200) => {
+    const mails: {
+      from: string;
+      to: string[];
+      subject: string;
+      text: string;
+      reply_to?: string;
+    }[] = [];
+    const fetcher = async (url: string, init: RequestInit) => {
+      if (url.includes('turnstile')) {
+        const fd = init.body as FormData;
+        return new Response(JSON.stringify({ success: fd.get('response') === 'goed' }));
+      }
+      const body = JSON.parse(String(init.body));
+      mails.push(body);
+      const aanAndy = body.to[0] === 'andy@example.com';
+      return new Response('{"id":"1"}', { status: aanAndy ? antwoordAndy : 200 });
+    };
+    return { mails, deps: { fetcher, begrenzer: new Snelheidsbegrenzer(5, 600_000) } };
+  };
+
+  it('zonder afzender: alleen de mail aan Andy, vanaf het testadres van Resend', async () => {
+    const { mails, deps } = maak();
+    await behandelAanvraag(post({ 'cf-turnstile-response': 'goed' }), 'nl', basisEnv, NU, deps);
+    expect(mails).toHaveLength(1);
+    expect(mails[0]!.from).toContain('onboarding@resend.dev');
+  });
+  it('met afzender en geverifieerd: mail aan Andy vanaf het eigen domein, plus bevestiging', async () => {
+    const { mails, deps } = maak();
+    const env = { ...basisEnv, AANVRAAG_AFZENDER: AFZENDER };
+    const r = await behandelAanvraag(
+      post({ 'cf-turnstile-response': 'goed' }),
+      'nl',
+      env,
+      NU,
+      deps,
+    );
+    expect(r.status).toBe(303);
+    expect(mails).toHaveLength(2);
+    expect(mails[0]!.from).toBe(AFZENDER);
+    expect(mails[1]).toMatchObject({ from: AFZENDER, to: ['dev@example.com'] });
+    expect(mails[1]!.subject).toContain('aanvraag');
+    // Geen enkele ingevulde tekst herhalen, ook de naam niet: anders kan iemand via het
+    // formulier een eigen boodschap naar een vreemd adres laten sturen.
+    expect(mails[1]!.text).not.toContain('Voorbeeldnaam');
+    expect(mails[1]!.text).not.toContain('eettafel');
+  });
+  it('bevestiging in de taal van het formulier', async () => {
+    const { mails, deps } = maak();
+    const env = { ...basisEnv, AANVRAAG_AFZENDER: AFZENDER };
+    await behandelAanvraag(post({ 'cf-turnstile-response': 'goed' }), 'en', env, NU, deps);
+    expect(mails[1]!.subject).toMatch(/request/i);
+  });
+  it('niet geverifieerd of verdacht: geen bevestiging (geen relais naar vreemde adressen)', async () => {
+    const env = { ...basisEnv, AANVRAAG_AFZENDER: AFZENDER };
+    const gevallen: Record<string, string>[] = [
+      {},
+      { 'cf-turnstile-response': 'fout' },
+      { 'cf-turnstile-response': 'goed', t: String(NU - 3 * 86_400_000) },
+    ];
+    for (const extra of gevallen) {
+      const { mails, deps } = maak();
+      expect((await behandelAanvraag(post(extra), 'nl', env, NU, deps)).status).toBe(303);
+      expect(mails).toHaveLength(1);
+    }
+  });
+  it('mail aan Andy mislukt: geen bevestiging, en 422', async () => {
+    const { mails, deps } = maak(500);
+    const env = { ...basisEnv, AANVRAAG_AFZENDER: AFZENDER };
+    const r = await behandelAanvraag(
+      post({ 'cf-turnstile-response': 'goed' }),
+      'nl',
+      env,
+      NU,
+      deps,
+    );
+    expect(r.status).toBe(422);
+    expect(mails).toHaveLength(1);
+  });
+  it('bevestiging mislukt: de aanvraag is toch gelukt', async () => {
+    const mails: unknown[] = [];
+    const fetcher = async (url: string, init: RequestInit) => {
+      if (url.includes('turnstile')) return new Response('{"success":true}');
+      const body = JSON.parse(String(init.body));
+      mails.push(body);
+      return new Response('{}', { status: body.to[0] === 'andy@example.com' ? 200 : 500 });
+    };
+    const env = { ...basisEnv, AANVRAAG_AFZENDER: AFZENDER };
+    const r = await behandelAanvraag(post({ 'cf-turnstile-response': 'goed' }), 'nl', env, NU, {
+      fetcher,
+      begrenzer: new Snelheidsbegrenzer(5, 600_000),
+    });
+    expect(r.status).toBe(303);
+    expect(mails).toHaveLength(2);
+  });
+  it('een ongeldige afzender wordt genegeerd', async () => {
+    const { mails, deps } = maak();
+    const env = { ...basisEnv, AANVRAAG_AFZENDER: 'geen adres\r\nBcc: x@y.z' };
+    await behandelAanvraag(post({ 'cf-turnstile-response': 'goed' }), 'nl', env, NU, deps);
+    expect(mails).toHaveLength(1);
+    expect(mails[0]!.from).toContain('onboarding@resend.dev');
+  });
+  it('een naam met een link komt niet in de bevestiging', async () => {
+    const { mails, deps } = maak();
+    const env = { ...basisEnv, AANVRAAG_AFZENDER: AFZENDER };
+    await behandelAanvraag(
+      post({ 'cf-turnstile-response': 'goed', naam: 'Bezoek http://evil.example nu' }),
+      'nl',
+      env,
+      NU,
+      deps,
+    );
+    expect(mails[1]!.text).not.toContain('evil.example');
+  });
+  it('een kaal adres als afzender werkt ook', async () => {
+    const { mails, deps } = maak();
+    const env = { ...basisEnv, AANVRAAG_AFZENDER: 'aanvraag@example.com' };
+    await behandelAanvraag(post({ 'cf-turnstile-response': 'goed' }), 'nl', env, NU, deps);
+    expect(mails.map((m) => m.from)).toEqual(['aanvraag@example.com', 'aanvraag@example.com']);
+  });
+});

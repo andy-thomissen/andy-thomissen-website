@@ -43,3 +43,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #37   | Performancebudget bewaken                  | afgerond              | [37-performancebudget.md](37-performancebudget.md)                               |
 | #38   | Handleiding voor Andy                      | afgerond              | [38-handleiding-voor-andy.md](38-handleiding-voor-andy.md)                       |
 | #39   | Kanaal-kruisbestuiving                     | afgerond              | [39-kanaal-kruisbestuiving.md](39-kanaal-kruisbestuiving.md)                     |
+| #40   | Naam en domein                             | wacht op Andy         | [40-naam-en-domein.md](40-naam-en-domein.md)                                     |
