@@ -18,6 +18,22 @@ for (const [pad, titel] of [
   });
 }
 
+test('leeftijd: staat in de HTML en wordt ververst door de server', async ({ page, request }) => {
+  const antwoord = await request.get('/leeftijd.json');
+  expect(antwoord.status()).toBe(200);
+  const gegevens = await antwoord.json();
+  // Alleen het getal: de geboortedatum mag nooit naar buiten.
+  expect(Object.keys(gegevens)).toEqual(['leeftijd']);
+  const html = await (await request.get('/over-andy/')).text();
+  expect(html).toContain(`<span data-leeftijd>${gegevens.leeftijd}</span>`);
+  expect(html).not.toContain('{leeftijd}');
+  await page.route('**/leeftijd.json', (r) => r.fulfill({ json: { leeftijd: 77 } }));
+  for (const pad of ['/over-andy/', '/en/about/']) {
+    await page.goto(pad);
+    await expect(page.locator('[data-leeftijd]')).toHaveText('77');
+  }
+});
+
 test('geen Nederlandse tekst op de Engelse Over-pagina', async ({ page }) => {
   await page.goto('/en/about/');
   await expect(page.locator('main')).not.toContainText('Dit is voorbeeldtekst');

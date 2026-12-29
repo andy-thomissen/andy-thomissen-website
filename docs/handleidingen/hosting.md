@@ -24,14 +24,15 @@ Zonder **entry file** start de server niet. `.nvmrc` staat op dezelfde Node-vers
 
 In hPanel bij dezelfde website → **Environment variables**. Zet nooit geheimen in Git. Na een wijziging is een nieuwe build of herstart nodig.
 
-| Naam                     | Waarvoor                                      | Uitleg        |
-| ------------------------ | --------------------------------------------- | ------------- |
-| `RESEND_API_KEY`         | mail versturen (geheim)                       | `aanvraag.md` |
-| `AANVRAAG_ONTVANGER`     | waar de aanvragen aankomen                    | `aanvraag.md` |
-| `AANVRAAG_AFZENDER`      | eigen afzender, na verificatie van het domein | `aanvraag.md` |
-| `TURNSTILE_SITE_KEY`     | spambescherming (openbaar)                    | `aanvraag.md` |
-| `TURNSTILE_SECRET`       | spambescherming (geheim)                      | `aanvraag.md` |
-| `PUBLIC_CF_BEACON_TOKEN` | statistieken (openbaar, optioneel)            | hieronder     |
+| Naam                     | Waarvoor                                                      | Uitleg                |
+| ------------------------ | ------------------------------------------------------------- | --------------------- |
+| `RESEND_API_KEY`         | mail versturen (geheim)                                       | `aanvraag.md`         |
+| `GEBOORTEDATUM`          | leeftijd op Over Andy (jjjj-mm-dd); nooit in de openbare code | `src/lib/leeftijd.ts` |
+| `AANVRAAG_ONTVANGER`     | waar de aanvragen aankomen                                    | `aanvraag.md`         |
+| `AANVRAAG_AFZENDER`      | eigen afzender, na verificatie van het domein                 | `aanvraag.md`         |
+| `TURNSTILE_SITE_KEY`     | spambescherming (openbaar)                                    | `aanvraag.md`         |
+| `TURNSTILE_SECRET`       | spambescherming (geheim)                                      | `aanvraag.md`         |
+| `PUBLIC_CF_BEACON_TOKEN` | statistieken (openbaar, optioneel)                            | hieronder             |
 
 ## Achter de proxy
 

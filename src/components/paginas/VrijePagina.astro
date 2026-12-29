@@ -9,6 +9,7 @@ import { inhoud } from '../../lib/content/inhoud';
 import { ROUTES, pagina, type Route } from '../../lib/content/routes';
 import { beeldVan } from '../../lib/content/weergave';
 import { vrijePagina } from '../../lib/content/vrije-pagina';
+import { leeftijdAndy, metLeeftijd } from '../../lib/leeftijd';
 import { inTaal } from '../../lib/sanity/taal';
 import { persoon } from '../../lib/seo/structured';
 import { HOME } from '../../lib/i18n/home';
@@ -72,7 +73,7 @@ const alternatieven: Alternatieven = Object.fromEntries(talen.map((t) => [t, ROU
       />
     )}
 
-    {inhoudHtml && <div class="proza" set:html={inhoudHtml} />}
+    {inhoudHtml && <div class="proza" set:html={metLeeftijd(inhoudHtml, leeftijdAndy())} />}
 
     {melding && <p class="melding">{meldingTekst}</p>}
 
@@ -110,6 +111,21 @@ const alternatieven: Alternatieven = Object.fromEntries(talen.map((t) => [t, ROU
     </CtaBlok>
   </article>
 </Basis>
+
+<script>
+  // De leeftijd in de HTML is die van de laatste build. De server geeft de actuele.
+  const plekken = document.querySelectorAll('[data-leeftijd]');
+  if (plekken.length > 0) {
+    fetch('/leeftijd.json')
+      .then((r) => (r.ok ? r.json() : undefined))
+      .then((data?: { leeftijd?: unknown }) => {
+        const leeftijd = data?.leeftijd;
+        if (!Number.isInteger(leeftijd)) return;
+        for (const plek of plekken) plek.textContent = String(leeftijd);
+      })
+      .catch(() => {});
+  }
+</script>
 
 <style>
   @layer componenten {
