@@ -6,19 +6,27 @@ interface Props {
 }
 const { formaat } = Astro.props;
 const maat = formaat === 'klein' ? 132 : 640;
+// Het grote beeldmerk staat boven de vouw en laadt dus direct. Onder 60rem is het verborgen
+// (Home.astro): daar krijgt de browser een leeg beeld en haalt hij het bestand niet op (#103).
+const LEEG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 ---
 
-<img
-  src={`/brand/logo/beeldmerk-${maat}.webp`}
-  width={maat}
-  height={maat}
-  alt=""
-  decoding="async"
-  loading={formaat === 'klein' ? 'eager' : 'lazy'}
-/>
+<picture>
+  {formaat === 'groot' && <source media="not all and (min-width: 60rem)" srcset={LEEG} />}
+  <img
+    src={`/brand/logo/beeldmerk-${maat}.webp`}
+    width={maat}
+    height={maat}
+    alt=""
+    decoding="async"
+  />
+</picture>
 
 <style>
   @layer componenten {
+    picture {
+      display: contents;
+    }
     img {
       display: block;
       inline-size: 100%;
