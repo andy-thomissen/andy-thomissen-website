@@ -49,9 +49,9 @@ for (const [breedte, verwacht] of [
 ] as const) {
   test(`groot logo op ${breedte}px: ${verwacht ? 'direct geladen' : 'niet opgehaald'}`, async ({
     page,
-    isMobile,
-  }) => {
-    test.skip(isMobile, 'apparaatonafhankelijk');
+  }, testInfo) => {
+    // Eén keer per browsermotor: Chromium (desktop) en WebKit (iPhone).
+    test.skip(!['desktop', 'mobiel-iphone'].includes(testInfo.project.name), 'zelfde motor');
     await page.setViewportSize({ width: breedte, height: 800 });
     let opgehaald = 0;
     page.on('request', (r) => {
@@ -64,6 +64,7 @@ for (const [breedte, verwacht] of [
     if (verwacht) {
       expect(await merk.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(640);
       await expect(merk).toBeVisible();
+      await expect(merk).not.toHaveAttribute('loading', 'lazy');
     } else {
       await expect(merk).toBeHidden();
     }
