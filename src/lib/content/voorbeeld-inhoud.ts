@@ -296,7 +296,7 @@ const PAGINAS: Pagina[] = [
       'Ik ben Andy Thomissen, schrijnwerker in Veldwezelt. Onder de naam Atelier Thomissen maak ik meubels en interieurs op maat.',
       'I’m Andy Thomissen, a joiner in Veldwezelt, Belgium. Under the name Atelier Thomissen I make bespoke furniture and interiors.',
     ),
-    // Het echte verhaal van Andy (#27), geen voorbeeldtekst. {leeftijd}: zie lib/leeftijd.ts.
+    // Verhaal op basis van aangeleverde feiten (#27); Andy leest het nog na. {leeftijd}: zie lib/leeftijd.ts.
     inhoud: rijk(
       [
         'Een ruwe plank op de werkbank, een potlood in de hand en een idee dat langzaam vorm krijgt: daar doe ik het voor. Ik ben {leeftijd} jaar en heb veel ervaring met houtbewerking, in kleine en in grote projecten.',

@@ -48,7 +48,7 @@ const en: OverTeksten = {
       'If you live further away, a bespoke piece can be shipped. Transport costs are paid by the customer.',
   },
   ctaTitel: 'Want something made to measure?',
-  ctaTekst: 'Tell Andy what you are looking for and add photos or a sketch if you like.',
+  ctaTekst: 'Describe what you are looking for and add photos or a sketch if you like.',
 };
 
 export const OVER: Record<Taal, OverTeksten> = { nl, en };

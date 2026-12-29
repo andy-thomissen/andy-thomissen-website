@@ -21,6 +21,8 @@ for (const [pad, titel] of [
 test('leeftijd: staat in de HTML en wordt ververst door de server', async ({ page, request }) => {
   const antwoord = await request.get('/leeftijd.json');
   expect(antwoord.status()).toBe(200);
+  // Deze header zet alleen de route zelf: het is dus geen bestand van de laatste build.
+  expect(antwoord.headers()['x-robots-tag']).toBe('noindex');
   const gegevens = await antwoord.json();
   // Alleen het getal: de geboortedatum mag nooit naar buiten.
   expect(Object.keys(gegevens)).toEqual(['leeftijd']);
