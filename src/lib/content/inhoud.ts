@@ -79,6 +79,15 @@ export async function laadInhoud(haal: Haal): Promise<Inhoud> {
     return vb;
   };
 
+  // Over Andy staat voorlopig in de code (#27): ook als er al andere pagina's in Sanity staan,
+  // blijft dat verhaal staan tot Andy zelf een pagina over-andy publiceert.
+  const metOverAndy = (lijst: Pagina[]): Pagina[] => {
+    const isOver = (p: Pagina) => p.slug?.nl?.current === 'over-andy';
+    if (lijst.some(isOver)) return lijst;
+    if (!voorbeeld.includes('paginas')) voorbeeld.push('paginas');
+    return [...lijst, ...VOORBEELD.paginas.filter(isOver)];
+  };
+
   const echteInstellingen = instellingen?.bedrijfsnaam ? (instellingen as Instellingen) : null;
   if (!echteInstellingen) voorbeeld.push('instellingen');
 
@@ -90,7 +99,7 @@ export async function laadInhoud(haal: Haal): Promise<Inhoud> {
     faq: ofVoorbeeld(faq, 'faq', VOORBEELD.faq),
     reviews: reviews ?? [],
     regios: regios ?? [],
-    paginas: ofVoorbeeld(paginas, 'paginas', VOORBEELD.paginas),
+    paginas: metOverAndy(ofVoorbeeld(paginas, 'paginas', VOORBEELD.paginas)),
     voorbeeld,
   };
 }

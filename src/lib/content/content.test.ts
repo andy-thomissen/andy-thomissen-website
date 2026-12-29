@@ -73,6 +73,22 @@ describe('laadInhoud', () => {
     expect(uit.instellingen.youtubeKanaal).toBeNull();
     expect(uit.projecten.map((p) => p.video)).toEqual([null]);
   });
+  it('Over Andy blijft staan naast andere pagina’s, tot er een eigen pagina is', async () => {
+    const over = VOORBEELD.paginas[0]!;
+    const metSlug = (id: string, current: string) => ({
+      ...over,
+      _id: id,
+      slug: { ...over.slug, nl: { _type: 'slug' as const, current } },
+    });
+    const laad = (paginas: unknown[]) =>
+      laadInhoud(async (q) => (q.includes('_type == "pagina"') ? paginas : []));
+    const naast = await laad([metSlug('w', 'werkwijze')]);
+    expect(naast.paginas.map((p) => p._id)).toEqual(['w', over._id]);
+    expect(naast.voorbeeld).toContain('paginas');
+    const eigen = await laad([metSlug('echt', 'over-andy')]);
+    expect(eigen.paginas.map((p) => p._id)).toEqual(['echt']);
+    expect(eigen.voorbeeld).not.toContain('paginas');
+  });
   it('bedrijfsgegevens: uit Sanity, anders het bekende adres', async () => {
     const leeg = await laadInhoud(async () => []);
     expect(leeg.instellingen.adres?.straat).toBe('Kiezelweg 216');

@@ -293,15 +293,24 @@ const PAGINAS: Pagina[] = [
     titel: tekst('Over Andy', 'About Andy'),
     slug: slug('over-andy', 'about'),
     kort: langeTekst(
-      'Andy Thomissen is schrijnwerker in Veldwezelt (Lanaken). Onder de naam Atelier Thomissen maakt hij meubels en interieurs op maat.',
-      'Andy Thomissen is a joiner in Veldwezelt (Lanaken), Belgium. Under the name Atelier Thomissen he makes bespoke furniture and interiors.',
+      'Ik ben Andy Thomissen, schrijnwerker in Veldwezelt. Onder de naam Atelier Thomissen maak ik meubels en interieurs op maat.',
+      'I’m Andy Thomissen, a joiner in Veldwezelt, Belgium. Under the name Atelier Thomissen I make bespoke furniture and interiors.',
     ),
+    // Verhaal op basis van aangeleverde feiten (#27); Andy leest het nog na. {leeftijd}: zie lib/leeftijd.ts.
     inhoud: rijk(
       [
-        'Dit is voorbeeldtekst. Hier komt het eigen verhaal van Andy: hoe hij het vak leerde, waarom hij voor zichzelf begon en wat hij het liefst maakt.',
+        'Een ruwe plank op de werkbank, een potlood in de hand en een idee dat langzaam vorm krijgt: daar doe ik het voor. Ik ben {leeftijd} jaar en heb veel ervaring met houtbewerking, in kleine en in grote projecten.',
+        'Vroeger werkte ik als aannemer in de bouw. Zo heb ik huizen van binnenuit leren kennen, met muren die niet helemaal recht staan en vloeren die een beetje aflopen. Die kennis neem ik mee naar elk meubel. Een kast past pas echt als ze klopt met de ruimte eromheen.',
+        'Van beroep ben ik technieker. Daardoor wil ik eerst begrijpen hoe iets in elkaar zit, en pas daarna begin ik eraan. Met hout werk ik net zo: eerst goed meten en nadenken, dan pas zagen.',
+        'Met Atelier Thomissen ben ik als schrijnwerker voor mezelf begonnen. Hier komt alles samen: het inzicht van de bouw, de precisie van de techniek en het plezier van werken met hout. U praat rechtstreeks met mij, en ik maak ook wat we samen bedenken.',
+        'Hebt u een schets, een foto of alleen een lege hoek waar iets moet komen? Vertel het me gerust. Ik denk graag met u mee.',
       ],
       [
-        'This is example text. Andy’s own story will appear here: how he learned the craft, why he started his own business and what he likes to make most.',
+        'A rough plank on the workbench, a pencil in my hand and an idea slowly taking shape: that is what I do it for. I’m {leeftijd} years old and have a lot of experience in woodworking, on projects both small and large.',
+        'I used to work as a contractor in the building trade. That is how I got to know houses from the inside, with walls that aren’t quite straight and floors that slope a little. I bring that knowledge to every piece. A cabinet only really fits when it works with the room around it.',
+        'I’m a technician by profession. It makes me want to understand how something fits together before I start on it. I work with wood in the same way: measure and think first, and only then pick up the saw.',
+        'With Atelier Thomissen I’ve set up on my own as a joiner. Everything comes together here: the insight from the building trade, the precision of technical work and the pleasure of working with wood. You talk directly to me, and I also make what we come up with together.',
+        'Do you have a sketch, a photo or just an empty corner that needs something? Feel free to tell me about it. I’m happy to think along with you.',
       ],
     ),
     afbeelding: beeld(

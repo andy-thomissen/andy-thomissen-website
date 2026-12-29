@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/27
 - Epic: paginas
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, sectie 5.3 en 5.4
-- Status: wacht op het verhaal van Andy
+- Status: wacht op foto's van Andy en bevestiging van de werkwijze
 
 ## User story
 
@@ -11,7 +11,7 @@ Als bezoeker wil ik weten wie Andy is en hoe een opdracht verloopt, zodat ik ver
 
 ## Acceptatiecriteria
 
-- [ ] Pagina 'Over Andy' met echt verhaal en foto's (wacht op Andy; nu voorbeeldinhoud)
+- [ ] Pagina 'Over Andy' met echt verhaal en foto's (het verhaal staat er; de foto's komen nog)
 - [ ] Pagina 'Werkwijze': van aanvraag tot oplevering/verzending (structuur klaar; de stappen moet Andy bevestigen)
 - [x] NL en EN
 
@@ -33,3 +33,5 @@ Als bezoeker wil ik weten wie Andy is en hoe een opdracht verloopt, zodat ik ver
 - **Afwijking van de regel "geen pagina zonder vertaling"** (`sanity/taal.ts`): de route `/en/about/` bestaat altijd, omdat het menu ernaar linkt. Zonder Engelse tekst is ze noindex en niet in hreflang, dus voor zoekmachines bestaat ze niet.
 - **Werkwijze zonder eigen tekst:** neutrale stappen, gemarkeerd als "voorlopige beschrijving". Andy moet ze nog bevestigen (#17). De verzendregel staat er dan één keer, in de stap "Levering".
 - **Vaste routes** in plaats van routes uit het webadres in Sanity: de menu- en voetlinks blijven zo altijd geldig.
+- **Het verhaal van Over Andy staat voorlopig in de code** (`voorbeeld-inhoud.ts`, 2026-12-29), op basis van gegevens van de gebruiker. Publiceert Andy een pagina `over-andy` in de Studio, dan gaat die voor; andere pagina's hebben er geen invloed op. De sfeerdetails zijn ingevuld: Andy leest de tekst na. Vóór de lancering moet de tekst daarheen.
+- **De leeftijd** staat in de tekst als `{leeftijd}` (ook bruikbaar in de Studio, alleen in de hoofdtekst van Over Andy en Werkwijze) en wordt per bezoek ververst via `/leeftijd.json`. De repository is openbaar: de exacte geboortedatum staat daarom alleen als `GEBOORTEDATUM` op de server, met een afgeronde datum in de code als terugval.
