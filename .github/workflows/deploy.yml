@@ -46,7 +46,7 @@ jobs:
           fi
           ../hostinger up --source git --domain atelierthomissen.be --type nodejs --app-type astro \
             --node-version 24 --package-manager pnpm --build-script build \
-            --output-directory dist --entry-file dist/server/entry.mjs --yes --format json
+            --output-directory dist --entry-file server/entry.mjs --yes --format json
         working-directory: site
         env:
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
