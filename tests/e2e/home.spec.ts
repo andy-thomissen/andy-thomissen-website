@@ -40,6 +40,36 @@ for (const [taal, pad, cta] of [
   });
 }
 
+// Het grote logo laadt direct waar het zichtbaar is, en nooit waar het verborgen is.
+for (const [breedte, verwacht] of [
+  [1280, 1],
+  [960, 1],
+  [959, 0],
+  [390, 0],
+] as const) {
+  test(`groot logo op ${breedte}px: ${verwacht ? 'direct geladen' : 'niet opgehaald'}`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'apparaatonafhankelijk');
+    await page.setViewportSize({ width: breedte, height: 800 });
+    let opgehaald = 0;
+    page.on('request', (r) => {
+      if (r.url().includes('beeldmerk-640')) opgehaald++;
+    });
+    // `load` wacht op alle beelden die niet lazy zijn.
+    await page.goto('/', { waitUntil: 'load' });
+    expect(opgehaald).toBe(verwacht);
+    const merk = page.locator('.hero-merk img');
+    if (verwacht) {
+      expect(await merk.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(640);
+      await expect(merk).toBeVisible();
+    } else {
+      await expect(merk).toBeHidden();
+    }
+  });
+}
+
 test.describe('hoofdmenu', () => {
   test('breed: menu staat in de kop', async ({ page, isMobile }) => {
     test.skip(isMobile, 'breed scherm');
