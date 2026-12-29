@@ -1,12 +1,19 @@
 ---
+// Inhoud van de 404-pagina, per taal.
 import Basis from '../../layouts/Basis.astro';
 import { t } from '../../lib/i18n/teksten';
-const teksten = t('en');
-const home = '/en/';
+import type { Taal } from '../../lib/i18n/talen';
+
+interface Props {
+  taal: Taal;
+}
+const { taal } = Astro.props;
+const teksten = t(taal);
+const home = taal === 'en' ? '/en/' : '/';
 ---
 
 <Basis
-  taal="en"
+  taal={taal}
   titel={teksten.nietGevondenTitel}
   beschrijving={teksten.nietGevondenTekst}
   alternatieven={{}}

@@ -1,7 +1,7 @@
 // Na de build: leest alle gebouwde HTML-pagina's en maakt
 //  - sitemap-nl.xml, sitemap-en.xml en sitemap-index.xml (zonder noindex-pagina's);
 //  - per pagina een Open Graph-afbeelding (1200x630) in de huisstijl.
-// Draait in Node (astro:build:done), omdat prerendering op workerd geen sharp kan gebruiken.
+// Draait in Node (astro:build:done): op dat moment staan alle pagina's er.
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';

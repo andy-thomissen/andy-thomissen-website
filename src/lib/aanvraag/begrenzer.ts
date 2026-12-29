@@ -1,7 +1,6 @@
-// Eenvoudige snelheidsbegrenzing per IP-adres, in het geheugen van de Worker-isolate.
-// Niet waterdicht (elke isolate heeft een eigen geheugen), wel een rem op simpele
-// herhaalde spam. Een Cloudflare-regel in het dashboard kan dit aanvullen
-// (zie docs/handleidingen/aanvraag.md).
+// Eenvoudige snelheidsbegrenzing per IP-adres, in het geheugen van het serverproces.
+// Niet waterdicht (elk proces heeft een eigen geheugen, leeg na een herstart), wel een rem op simpele
+// herhaalde spam (zie docs/handleidingen/aanvraag.md).
 export class Snelheidsbegrenzer {
   private readonly verzoeken = new Map<string, number[]>();
 

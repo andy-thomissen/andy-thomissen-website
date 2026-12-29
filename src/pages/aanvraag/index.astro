@@ -1,12 +1,11 @@
 ---
-// On-demand: het formulier verwerkt een POST op de Worker.
-import { env } from 'cloudflare:workers';
+// On-demand: het formulier verwerkt een POST op de server.
 import AanvraagPagina from '../../components/paginas/AanvraagPagina.astro';
 import { behandelAanvraag } from '../../lib/aanvraag/behandel';
 
 export const prerender = false;
 
-const afhandeling = await behandelAanvraag(Astro.request, 'nl', env);
+const afhandeling = await behandelAanvraag(Astro.request, 'nl', process.env);
 if (afhandeling.redirect) return Astro.redirect(afhandeling.redirect, 303);
 Astro.response.status = afhandeling.status;
 // Het formulier bevat een starttijd (tijdval): nooit cachen.

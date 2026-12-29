@@ -8,7 +8,7 @@ Hier ziet u hoe Google de site vindt: op welke zoekwoorden, welke pagina's, en o
 
 1. Ga naar https://search.google.com/search-console en log in met het Google-account van het bedrijf.
 2. Kies **Domein** (niet "URL-voorvoegsel") en vul `atelierthomissen.be` in.
-3. Google toont een TXT-record. Cloudflare kan dat meestal automatisch toevoegen (Google biedt die knop aan); anders: Cloudflare → DNS → Add record → type TXT, naam `@`, waarde zoals Google toont.
+3. Google toont een TXT-record. Voeg dat toe in hPanel → Domains → DNS: type TXT, naam `@`, waarde zoals Google toont.
 4. Klik op **Verifiëren**.
 5. Menu **Sitemaps** → vul `sitemap-index.xml` in → **Indienen**.
 6. Optioneel: **URL-inspectie** → de homepage → **Indexering aanvragen**.

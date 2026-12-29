@@ -1,4 +1,4 @@
-// Verwerking van een geldige aanvraag. Zonder mailconfiguratie (secrets in Cloudflare)
+// Verwerking van een geldige aanvraag. Zonder mailconfiguratie (omgevingsvariabelen bij Hostinger)
 // is het formulier "niet actief": dan wordt eerlijk gemeld dat er niets verstuurd is.
 import type { Aanvraag } from './validatie';
 import { verstuurBevestiging, verstuurViaResend, type Fetcher } from './mail';

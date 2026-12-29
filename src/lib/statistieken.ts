@@ -1,6 +1,6 @@
 // Cookieloze statistieken met Cloudflare Web Analytics (#36). Het beacon laadt alleen als
-// er bij de build een sitetoken is (GitHub-variabele CF_BEACON_TOKEN, zie
-// docs/handleidingen/hosting-cloudflare.md). Zonder token: geen statistieken, en de
+// er bij de build een sitetoken is (PUBLIC_CF_BEACON_TOKEN bij Hostinger, zie
+// docs/handleidingen/hosting.md). Zonder token: geen statistieken, en de
 // privacyverklaring noemt ze dan ook niet.
 
 /**

@@ -1,52 +1,40 @@
-# Naar het eigen domein (atelierthomissen.be)
+# Het eigen domein (atelierthomissen.be)
 
-Stappenplan voor #40. De site draait nu op `andy-thomissen-website.andy-thomissen.workers.dev`. Alles hieronder gebeurt één keer. Volg de volgorde: elke stap bouwt op de vorige.
+Stappenplan voor #40. Alles hieronder gebeurt één keer.
 
-## 1. Naam bevestigen (Andy)
+## 1. Domein registreren (Andy)
 
-De merknaam is **Atelier Thomissen** ("schrijnwerk & maatmeubelen"), vastgelegd in het merkfundament (#5, `docs/brand/merk.md`). Andy bevestigt die naam vóór het domein gekocht wordt; een andere naam betekent ook een ander domein, logo en teksten.
+- **`atelierthomissen.be`** in het Hostinger-account van Atelier Thomissen, **op naam van Andy** (of zijn onderneming).
+- Controleer in hPanel → **Domains** dat het domein **Active** is. Staat er een betaling, registratie of verificatie open, rond die dan eerst af. Een domein dat alleen aan het hostingpakket gekoppeld is, is nog niet geregistreerd.
+- Laat de nameservers op die van Hostinger staan. Het domein hoeft niet naar Cloudflare.
 
-## 2. Domein kopen (Andy)
+## 2. De site op het domein
 
-- **`atelierthomissen.be`**, eventueel ook `atelierthomissen.com` (om het te beschermen; het verwijst dan door).
-- **Op naam van Andy** (of zijn onderneming), met zijn eigen account bij de registrar. Niet op naam van een bouwer of bureau.
-- Bij een Belgische registrar, of bij Cloudflare Registrar als die `.be` aanbiedt (dat was niet zeker bij het schrijven; controleer het). Er is een kleine jaarlijkse kost; vergelijk de prijzen voor de verlenging, niet alleen het eerste jaar.
+1. Zet de build-instellingen en omgevingsvariabelen (`hosting.md`).
+2. hPanel → **SSL**: certificaat actief, en **Force HTTPS** aan.
+3. hPanel → **Redirects**: `www.atelierthomissen.be` naar `https://atelierthomissen.be` (301).
 
-## 3. Domein naar Cloudflare (gratis)
+Het adres staat in de code in `SITE_URL` (`src/lib/site.ts`) en in `.github/workflows/deploy.yml`. Een test bewaakt dat beide gelijk zijn. Canonical-links, sitemaps, `robots.txt`, `llms.txt`, Open Graph en structured data gebruiken allemaal `SITE_URL`.
 
-1. Cloudflare-dashboard → **Add a domain** → `atelierthomissen.be`, gratis plan.
-2. Cloudflare toont twee nameservers. Zet die bij de registrar in plaats van de standaard-nameservers.
-3. Wacht tot Cloudflare het domein "Active" noemt (meestal binnen enkele uren).
+## 3. Diensten bijwerken
 
-## 4. De site op het domein
+- **Turnstile:** `atelierthomissen.be` als hostname van de widget (`aanvraag.md`, stap 2). Zonder werkende Turnstile (site key én geheim gezet) gaat er nooit een bevestigingsmail uit.
+- **Resend:** domein verifiëren en `AANVRAAG_AFZENDER` zetten (`aanvraag.md`, "Na het eigen domein").
+- **Sanity:** de webhook blijft hetzelfde; wel is het secret `HOSTINGER_API_TOKEN` nodig (`publiceren.md`).
 
-1. Workers & Pages → `andy-thomissen-website` → **Settings → Domains & Routes → Add → Custom domain**: `atelierthomissen.be`. Herhaal voor `www.atelierthomissen.be`.
-2. **www naar zonder www:** Rules → Redirect Rules → sjabloon "Redirect from WWW to root" (301).
-3. **Block AI bots uit:** Security → Bots. Moet uit staan, anders zien ChatGPT, Claude en Perplexity de site niet (zie `hosting-cloudflare.md`).
+## 4. Controleren
 
-## 5. Code aanpassen (Claude of ontwikkelaar)
+- `https://atelierthomissen.be/` opent, `http://` en `www.` verwijzen door.
+- Een testaanvraag: komt de mail aan, en krijgt de aanvrager een bevestiging? Een foutmelding 403 "Cross-site" betekent dat de proxy het protocol niet doorgeeft (`x-forwarded-proto`).
 
-In één PR:
+## 5. Cloudflare opruimen
 
-- `src/lib/site.ts`: `SITE_URL = 'https://atelierthomissen.be'`.
-- `.github/workflows/deploy.yml`: `SITE_URL: https://atelierthomissen.be/`. Een test bewaakt dat beide gelijk zijn.
-- De voorbeeldlinks in `docs/content/youtube.md` kloppen dan vanzelf.
+Pas als stap 4 klopt:
 
-Canonical-links, sitemaps, `robots.txt`, `llms.txt`, Open Graph en structured data gebruiken allemaal `SITE_URL` en schuiven dus mee.
+1. Cloudflare → Workers & Pages → `andy-thomissen-website` → **Settings → Domains & Routes** → workers.dev uitzetten. Later kan de hele Worker weg.
+2. Cloudflare → My Profile → API Tokens: het deploy-token intrekken.
+3. GitHub → Settings → Secrets and variables → Actions: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` en (indien aanwezig) de variabele `CF_BEACON_TOKEN` verwijderen.
 
-## 6. Diensten bijwerken
+**Houd het Cloudflare-account zelf:** Turnstile en Web Analytics draaien daar. De site stond op noindex, dus er gaat geen vindbaarheid verloren.
 
-- **Turnstile:** voeg `atelierthomissen.be` toe als hostname van de widget (`aanvraag.md`, stap 2). Zonder werkende Turnstile (site key én geheim gezet) gaat er nooit een bevestigingsmail uit.
-- **Resend:** domein verifiëren en `AANVRAAG_AFZENDER` zetten. Daarmee gaat ook de bevestigingsmail aan de aanvrager aan (`aanvraag.md`, "Na het eigen domein").
-- **Web Analytics:** voeg het domein toe en zet het nieuwe token in `CF_BEACON_TOKEN` (`hosting-cloudflare.md`).
-- **Sanity:** de webhook en de Studio blijven werken; niets te doen.
-
-## 7. Het tijdelijke adres
-
-De site stond vóór de lancering op noindex: het workers.dev-adres is dus niet in Google beland en er gaat geen vindbaarheid verloren. Zet na stap 5 en 6 het workers.dev-adres uit (Worker → Settings → Domains & Routes → workers.dev → Disable), zodat de site maar op één adres bestaat.
-
-## 8. Controleren
-
-- `https://atelierthomissen.be/` en `https://www.atelierthomissen.be/` (moet doorverwijzen) openen.
-- Een testaanvraag versturen: komt de mail aan, en krijgt de aanvrager een bevestiging?
-- Daarna: aanmelden bij Google en Bing (#41) en de lanceringschecklist (#42).
+Daarna: aanmelden bij Google en Bing (#41) en de lanceringschecklist (#42).

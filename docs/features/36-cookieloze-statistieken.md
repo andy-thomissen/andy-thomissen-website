@@ -23,7 +23,7 @@ Als Andy wil ik zien hoe mijn site gebruikt wordt zonder cookiebanner, zodat bez
 - De privacyverklaring (#35) noemt Cloudflare Web Analytics, met rechtsgrond, alleen als die aanstaat (`privacySecties`, getest).
 - `deploy.yml` geeft de GitHub-variabele `CF_BEACON_TOKEN` door aan de build.
 - E2e: zonder token geen beacon, geen verzoek naar Cloudflare Insights, geen cookies.
-- Een stappenplan in `docs/handleidingen/hosting-cloudflare.md`.
+- Een stappenplan in `docs/handleidingen/hosting.md`.
 
 ## Keuzes
 

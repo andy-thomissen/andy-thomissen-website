@@ -4,6 +4,7 @@ import { LIMIETEN, valideerAanvraag, type Resultaat } from './validatie';
 import { mailConfig, verwerkAanvraag } from './verwerk';
 import { controleerTurnstile } from './turnstile';
 import { Snelheidsbegrenzer } from './begrenzer';
+import { bezoekersIp } from './ip';
 import type { Fetcher } from './mail';
 import type { Taal } from '../i18n/talen';
 
@@ -27,7 +28,7 @@ export interface Afhandeling {
   turnstileSiteKey?: string;
 }
 
-/** Gedeeld per Worker-isolate: hooguit 5 aanvragen per 10 minuten per IP-adres. */
+/** Gedeeld per serverproces: hooguit 5 aanvragen per 10 minuten per IP-adres. */
 const BEGRENZER = new Snelheidsbegrenzer(5, 10 * 60 * 1000);
 
 interface Afhankelijkheden {
@@ -71,7 +72,7 @@ export async function behandelAanvraag(
     if (resultaat.spam) {
       return { redirect: BEDANKT[taal], status: 303, nietVerzonden: false, ...basis };
     }
-    const ip = request.headers.get('cf-connecting-ip') ?? undefined;
+    const ip = bezoekersIp(request.headers);
     if (!deps.begrenzer.toegestaan(ip, nu)) {
       return { status: 429, resultaat, nietVerzonden: false, ...basis, teVeel: true };
     }

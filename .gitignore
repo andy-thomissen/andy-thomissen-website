@@ -35,7 +35,10 @@ playwright-report/
 # Lighthouse CI
 .lighthouseci/
 
-# Cloudflare build-output
+# Hostinger-CLI
+.hostinger/
+
+# geheimen, en resten van de vroegere Cloudflare-build
 .cloudflare/
 .dev.vars*
 .secrets*

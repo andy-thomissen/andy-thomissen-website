@@ -11,7 +11,7 @@ const POORT = 4323;
 const VOOR_LANCERING = /^export const VOOR_LANCERING = true;?$/m.test(
   fs.readFileSync(path.join(__dirname, 'src/lib/site.ts'), 'utf8'),
 );
-const ASSETS = path.join(__dirname, '.cloudflare/output/v1/workers/default/assets');
+const ASSETS = path.join(__dirname, 'dist/client');
 
 /** De eerste gebouwde detailpagina onder een overzicht, of niets. */
 function eersteDetail(overzicht, uitgesloten = []) {

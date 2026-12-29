@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/40
 - Epic: lancering
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`
-- Status: wacht op Andy
+- Status: in uitvoering
 
 ## User story
 
@@ -13,7 +13,7 @@ Als Andy wil ik mijn definitieve bedrijfsnaam en domein vastleggen, zodat ik nie
 
 - [ ] Besluit over de bedrijfsnaam (input uit merkfundament): voorstel "Atelier Thomissen" staat in #5; Andy bevestigt
 - [ ] Domein gekocht (.be, eventueel .com) op naam van Andy
-- [ ] Gekoppeld aan Cloudflare, redirects vanaf het tijdelijke adres
+- [ ] Site live bij Hostinger op het eigen domein; het tijdelijke workers.dev-adres uit (was: gekoppeld aan Cloudflare)
 - [ ] Verzenddomein geverifieerd bij de mailprovider; bevestigingsmail aan aanvrager aan (de code staat klaar, zie hieronder)
 
 ## Scope
@@ -35,6 +35,14 @@ Als Andy wil ik mijn definitieve bedrijfsnaam en domein vastleggen, zodat ik nie
 **Niet:** het domein kopen en de accounts instellen. Dat doet Andy: het kost geld en gebeurt op zijn naam.
 
 ## Keuzes
+
+- **Hosting van Cloudflare naar Hostinger (afwijking van het ontwerp, besluit van de gebruiker op 2026-12-29).** Er is al een hostingpakket met het domein bij Hostinger. Gevolgen:
+  - `@astrojs/node` (standalone) in plaats van `@astrojs/cloudflare`; de Cloudflare-build kan bij Hostinger niet draaien;
+  - alle pakketten worden meegebundeld (`noExternal`), zodat de server ook zonder `node_modules` start;
+  - de Engelse 404 is een on-demand route, want de Node-server kent maar één `404.html`;
+  - de instellingen van het formulier zijn omgevingsvariabelen bij Hostinger;
+  - Hostinger bouwt zelf bij elke push naar `main`. `deploy.yml` start alleen nog een build na publiceren in Sanity, met de Hostinger-CLI (vaste versie met controlesom);
+  - Cloudflare blijft in gebruik voor Turnstile en eventueel Web Analytics.
 
 - **Redirect van het tijdelijke adres:** niet in code. Het workers.dev-adres stond op noindex, dus er is geen vindbaarheid om over te zetten. Na de verhuizing gaat het uit in het dashboard, zodat de site op één adres bestaat.
 - **Bevestiging alleen na verificatie:** liever een echte aanvrager zonder bevestiging (bijvoorbeeld als Turnstile even faalt) dan een formulier dat spam naar willekeurige adressen kan sturen. Andy krijgt de aanvraag in elk geval.

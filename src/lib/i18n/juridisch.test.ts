@@ -32,6 +32,13 @@ describe('juridische teksten', () => {
       expect(t).toContain(woord);
     }
   });
+  it('noemt Hostinger als host, en Cloudflare alleen nog voor Turnstile', () => {
+    for (const taal of ['nl', 'en'] as const) {
+      const t = JSON.stringify(JURIDISCH[taal].privacy);
+      expect(t).toMatch(/Hostinger: hosting/);
+      expect(t).not.toMatch(/Cloudflare: hosting/);
+    }
+  });
   it('NL in de u-vorm, nooit je/jij', () => {
     expect(JSON.stringify(JURIDISCH.nl)).not.toMatch(/\b(je|jij|jouw)\b/i);
   });

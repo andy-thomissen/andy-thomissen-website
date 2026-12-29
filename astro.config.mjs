@@ -1,13 +1,15 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
-import taal404 from './integraties/taal-404.mjs';
+import node from '@astrojs/node';
 import seo from './integraties/seo.mjs';
 import { SITE_URL } from './src/lib/site.ts';
+import { LIMIETEN } from './src/lib/aanvraag/validatie.ts';
+
+const HOST = new URL(SITE_URL).hostname;
 
 // https://astro.build/config
 // Pagina's zijn standaard statisch (prerendered). Alleen routes met
-// `export const prerender = false` draaien on-demand op de Worker.
+// `export const prerender = false` draaien on-demand op de Node-server (Hostinger).
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always',
@@ -16,8 +18,18 @@ export default defineConfig({
     defaultLocale: 'nl',
     routing: { prefixDefaultLocale: false },
   },
-  adapter: cloudflare(),
-  integrations: [taal404({ talen: ['en'] }), seo({ site: SITE_URL })],
+  // De server start met dist/server/entry.mjs. Grotere uploads dan het formulier toestaat
+  // (plus ruimte voor de tekstvelden) breekt hij af.
+  adapter: node({
+    mode: 'standalone',
+    bodySizeLimit: LIMIETEN.bijlagenTotaalBytes + 2 * 1024 * 1024,
+  }),
+  // Achter de proxy van Hostinger: vertrouw de doorgestuurde host en https alleen voor het
+  // eigen domein. Nodig voor de controle op de herkomst van formulieren.
+  security: { allowedDomains: [{ hostname: HOST }, { hostname: `www.${HOST}` }] },
+  // Alle pakketten meebundelen: de server draait dan ook zonder node_modules.
+  vite: { ssr: { noExternal: true } },
+  integrations: [seo({ site: SITE_URL })],
   // Fonts worden zelf gehost vanuit npm-pakketten (geen Google Fonts, geen tracking).
   // Astro genereert passende fallbacks (size-adjust) tegen layoutverschuiving.
   fonts: [

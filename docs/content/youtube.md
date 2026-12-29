@@ -16,7 +16,7 @@ Het kanaal en de website versterken elkaar: kijkers worden klant via de site, en
 ## Bij elke nieuwe video
 
 - [ ] **Eerste regels van de beschrijving:** één zin over wat u maakt, en dan de link naar de projectpagina. Die regels ziet men zonder op "meer" te klikken.
-- [ ] **Link naar het project:** `https://atelierthomissen.be/projecten/<webadres>/` (tot de lancering: het workers.dev-adres).
+- [ ] **Link naar het project:** `https://atelierthomissen.be/projecten/<webadres>/`.
 - [ ] **Link naar de aanvraag:** "Zelf iets op maat laten maken? https://atelierthomissen.be/aanvraag/".
 - [ ] **Plaats en hout noemen:** "eiken", "notenhout", "Lanaken". Dat helpt mensen die zo zoeken.
 - [ ] **In de Studio:** maak de video aan en koppel hem aan het project (zie [de handleiding](../handleiding-cms.md#een-video-koppelen)). Dan staat de video op de projectpagina, met de link naar het kanaal eronder.
