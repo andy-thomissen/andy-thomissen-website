@@ -49,3 +49,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #98   | Nieuw logo: houtschaaf                     | afgerond              | [98-logo-houtschaaf.md](98-logo-houtschaaf.md)                                   |
 | #99   | Video's en YouTube uitzetten               | afgerond              | [99-videos-uit.md](99-videos-uit.md)                                             |
 | #103  | Groot logo op de homepage meteen laden     | afgerond              | [103-logo-direct-laden.md](103-logo-direct-laden.md)                             |
+| #106  | Vindbaarheid: titels, teksten en vragen    | afgerond              | [106-vindbaarheid.md](106-vindbaarheid.md)                                       |

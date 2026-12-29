@@ -53,6 +53,8 @@ export function bedrijf(instellingen: Instellingen, gemeenten: string[]): Schema
     name: instellingen.bedrijfsnaam || SITE_NAME,
     // Eén vaste URL voor dit @id (de taalversies staan op WebSite).
     url: url('/'),
+    description:
+      'Schrijnwerker en meubelmaker in Veldwezelt (Lanaken): meubels, inbouwkasten, trappen en interieurs op maat.',
     logo: url('/icon-512.png'),
     image: url('/og/index.png'),
     founder: ANDY_REF,
@@ -98,6 +100,13 @@ export function persoon(): Schema {
     name: 'Andy Thomissen',
     // Eén vaste waarde voor dit @id (geen tegenstrijdige waarden per taal).
     jobTitle: 'Schrijnwerker',
+    knowsAbout: [
+      'Schrijnwerk',
+      'Meubels op maat',
+      'Inbouwkasten',
+      'Interieurbouw',
+      'Houten trappen',
+    ],
     worksFor: BEDRIJF_REF,
   };
 }

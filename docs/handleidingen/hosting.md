@@ -44,6 +44,8 @@ De server luistert standaard op `localhost`. Geeft de site 502 of 503 terwijl de
 
 GPTBot, ClaudeBot, PerplexityBot en vergelijkbare crawlers moeten de site kunnen lezen. Dat is nodig voor GEO. Controleer in hPanel dat een eventuele botblokkering (bijvoorbeeld bij de CDN- of beveiligingsinstellingen) **uit** staat.
 
+**Meting op 2026-12-29, vanaf een gewone internetverbinding met een nagebootste naam:** Googlebot, Bingbot en Applebot kregen een 403 van de CDN van Hostinger, GPTBot een 429. De andere geteste AI-crawlers (onder meer OAI-SearchBot, ClaudeBot en PerplexityBot) kregen een 200. Dat bewijst niet dat de echte crawlers geblokkeerd zijn. Volgens de uitleg van Hostinger controleert de CDN zoekrobots op hun IP-adres; vermoedelijk is een nagebootste Googlebot daarom geweigerd. De 429 voor GPTBot is niet verklaard. Controleer het na de lancering met de live test in Google Search Console en Bing Webmaster Tools. GPTBot is daar niet te testen: kijk in hPanel, bij het overzicht van AI-crawlers van de CDN, of die wordt toegelaten. Mislukt een test, bekijk dan de geblokkeerde bots bij de CDN-instellingen in hPanel, en vraag anders Hostinger-support om hulp.
+
 ## Statistieken (Cloudflare Web Analytics)
 
 Cookieloze bezoekersstatistieken, gratis. Ze staan pas aan als er een sitetoken is.

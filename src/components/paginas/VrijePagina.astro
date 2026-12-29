@@ -49,7 +49,7 @@ const alternatieven: Alternatieven = Object.fromEntries(talen.map((t) => [t, ROU
 
 <Basis
   taal={taal}
-  titel={titel}
+  titel={inTaal(doc?.seo?.titel, taal) ?? titel}
   beschrijving={inTaal(doc?.seo?.beschrijving, taal) ?? vast.beschrijving}
   alternatieven={alternatieven}
   noindex={melding || undefined}

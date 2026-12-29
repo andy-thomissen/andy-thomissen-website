@@ -40,6 +40,13 @@ const rijk = (nl: string[], en: string[]) => ({
   en: blokken(en),
 });
 
+/** Titel en beschrijving voor zoekmachines (#106); de zichtbare titel blijft kort. */
+const seo = (titel: [string, string], beschrijving: [string, string]) => ({
+  _type: 'seo' as const,
+  titel: tekst(...titel),
+  beschrijving: langeTekst(...beschrijving),
+});
+
 /** Een voorbeeldbeeld in de vorm van een Sanity-afbeelding (zonder asset). */
 const beeld = (voorbeeld: Voorbeeld, altNl: string, altEn: string) => ({
   asset: null,
@@ -61,12 +68,14 @@ const DIENSTEN: Dienst[] = [
     ),
     omschrijving: rijk(
       [
-        'Een meubel op maat begint bij uw ruimte en uw manier van leven. Samen bekijken we wat u nodig hebt, welk hout past en hoe het meubel gebruikt zal worden.',
-        'Dit is voorbeeldtekst. Hier komt de eigen uitleg van Andy over zijn meubels op maat.',
+        'Een meubel op maat begint bij uw ruimte en bij hoe u leeft. Met hoeveel zit u aan tafel? Hoe breed is de muur, en waar valt het licht? Pas daarna kiezen we samen de vorm, het hout en de afwerking.',
+        'Ik maak tafels, dressoirs, bureaus en losse kasten. In Nederland heet zo iemand een meubelmaker, bij ons in Belgisch Limburg een schrijnwerker. U krijgt een stuk dat niet uit een catalogus komt, met de maten die u nodig hebt.',
+        'Hebt u al een schets of een foto van iets wat u mooi vindt? Stuur die mee met uw aanvraag. Een paar ruwe maten zijn genoeg om te beginnen.',
       ],
       [
-        'A bespoke piece starts with your space and the way you live. Together we look at what you need, which wood suits it and how the piece will be used.',
-        'This is example text. Andy’s own description of his bespoke furniture will appear here.',
+        'A bespoke piece starts with your space and the way you live. How many people sit at the table? How wide is the wall, and where does the light come in? Only then do we choose the shape, the wood and the finish together.',
+        'I make tables, sideboards, desks and freestanding cabinets. You get a piece that doesn’t come from a catalogue, in the dimensions you need.',
+        'Do you already have a sketch, or a photo of something you like? Send it along with your request. A few rough measurements are enough to get started.',
       ],
     ),
     verzending: true,
@@ -74,7 +83,13 @@ const DIENSTEN: Dienst[] = [
     afbeelding: beeld('tafel', 'Voorbeeldbeeld van een tafel', 'Example image of a table'),
     projecten: null,
     faq: null,
-    seo: null,
+    seo: seo(
+      ['Meubels en tafels op maat laten maken', 'Bespoke furniture and custom tables'],
+      [
+        'Een tafel, dressoir, bureau of kast op maat laten maken? Schrijnwerker Andy Thomissen uit Lanaken ontwerpt en maakt uw meubel. Verzending is mogelijk.',
+        'Have a table, sideboard, desk or cabinet made to measure? Joiner Andy Thomissen from Lanaken, Belgium, designs and makes it. Shipping is available.',
+      ],
+    ),
   },
   {
     _id: 'voorbeeld-dienst-kasten',
@@ -84,13 +99,30 @@ const DIENSTEN: Dienst[] = [
       'Inbouwkasten en kasten, precies op maat van de ruimte.',
       'Built-in wardrobes and cabinets, made to fit the space exactly.',
     ),
-    omschrijving: null,
+    omschrijving: rijk(
+      [
+        'Een inbouwkast gebruikt de ruimte die een gewone kast laat liggen: tot tegen het plafond, onder een schuin dak of in een nis naast de schouw. Zo krijgt u meer bergruimte zonder dat de kamer kleiner lijkt.',
+        'Muren staan zelden helemaal recht. Daarom meet ik eerst goed op en maak ik de kast voor die ene plek. Ook de binnenkant stemmen we af op wat erin moet: hangruimte, legplanken, laden of een plek voor de stofzuiger.',
+        'Denk aan een dressing in de slaapkamer, een boekenkast, een kast in de hal of een wand vol bergruimte in de woonkamer.',
+      ],
+      [
+        'A built-in cabinet uses the space an ordinary one leaves empty: right up to the ceiling, under a sloping roof or in an alcove beside the chimney. You gain storage without making the room feel smaller.',
+        'Walls are rarely perfectly straight. That is why I measure carefully first and make the cabinet for that one spot. We also match the inside to what goes in it: hanging space, shelves, drawers or room for the vacuum cleaner.',
+        'Think of a dressing room, a bookcase, a hallway cabinet or a full wall of storage in the living room.',
+      ],
+    ),
     verzending: false,
     icoon: 'kast',
     afbeelding: beeld('kast', 'Voorbeeldbeeld van een kast', 'Example image of a cabinet'),
     projecten: null,
     faq: null,
-    seo: null,
+    seo: seo(
+      ['Kast op maat en inbouwkasten', 'Fitted wardrobes and custom cabinets'],
+      [
+        'Een kast op maat, ook onder een schuin dak of in een lastige hoek. Schrijnwerker Andy Thomissen uit Lanaken maakt inbouwkasten en dressings die passen.',
+        'A cabinet made to measure, also under a sloping roof or in an awkward corner. Andy Thomissen from Lanaken, Belgium, makes fitted wardrobes.',
+      ],
+    ),
   },
   {
     _id: 'voorbeeld-dienst-interieur',
@@ -100,7 +132,18 @@ const DIENSTEN: Dienst[] = [
       'Badkamermeubels, tv-meubels, boekenkasten en wandbekleding in hout, als één geheel met uw interieur.',
       'Bathroom units, TV units, bookcases and wooden wall panelling that blend in with your interior.',
     ),
-    omschrijving: null,
+    omschrijving: rijk(
+      [
+        'Bij interieurbouw gaat het om het geheel. Een tv-meubel, een boekenkast en een houten wand worden samen ontworpen, zodat lijnen doorlopen en de kleur van het hout overal klopt.',
+        'Ik maak onder meer badkamermeubels, tv-meubels, boekenkasten en wandbekleding. Kabels, stopcontacten en leidingen neem ik van in het begin mee in het ontwerp, want achteraf vallen die altijd op de verkeerde plek.',
+        'Wilt u één kamer aanpakken of meerdere tegelijk? Beschrijf kort wat u wilt veranderen en stuur een paar foto’s van de ruimte mee. Dan kunnen we gericht overleggen.',
+      ],
+      [
+        'Interior joinery is about the whole. A TV unit, a bookcase and a wooden wall are designed together, so that lines run through and the colour of the wood matches everywhere.',
+        'I make bathroom units, TV units, bookcases and wall panelling, among other things. I include cables, sockets and pipes in the design from the start, because afterwards they always end up in the wrong place.',
+        'Would you like to change one room, or several at once? Briefly describe what you have in mind and add a few photos of the space, so we can discuss it properly.',
+      ],
+    ),
     verzending: false,
     icoon: 'winkelhaak',
     afbeelding: beeld(
@@ -110,7 +153,13 @@ const DIENSTEN: Dienst[] = [
     ),
     projecten: null,
     faq: null,
-    seo: null,
+    seo: seo(
+      ['Interieurbouw en maatwerk in hout', 'Interior joinery and custom woodwork'],
+      [
+        'Interieurbouw op maat: badkamermeubels, tv-meubels, boekenkasten en wandbekleding in hout, door schrijnwerker Andy Thomissen uit Lanaken.',
+        'Bespoke interiors: bathroom units, TV units, bookcases and wooden wall panelling by joiner Andy Thomissen from Lanaken, Belgium.',
+      ],
+    ),
   },
   {
     _id: 'voorbeeld-dienst-trappen',
@@ -120,13 +169,30 @@ const DIENSTEN: Dienst[] = [
       'Houten trappen op maat en het bekleden of vernieuwen van een bestaande trap.',
       'Bespoke wooden staircases and cladding or renewing an existing staircase.',
     ),
-    omschrijving: null,
+    omschrijving: rijk(
+      [
+        'Een trap gebruikt u elke dag, dus die moet vooral goed lopen. De hoogte en de diepte van de treden bepalen of een trap prettig aanvoelt. Dat reken ik uit voordat er iets gezaagd wordt.',
+        'Een nieuwe trap is niet altijd nodig. Is de bestaande trap nog stevig, dan kan ze vaak met hout bekleed worden. Dat geeft minder breekwerk en ze ziet er weer uit als nieuw.',
+        'Twijfelt u tussen vernieuwen en bekleden? Stuur een paar foto’s van de trap mee, ook van de zijkant en van beschadigde plekken. Zo kan ik beter inschatten wat er mogelijk is.',
+      ],
+      [
+        'You use a staircase every day, so above all it has to be comfortable to walk on. The height and depth of the steps decide whether it feels right. I work that out before anything is cut.',
+        'A new staircase isn’t always necessary. If the existing one is still solid, it can often be clad in wood. That means less demolition, and it looks like new again.',
+        'Not sure whether to renew or to clad? Send a few photos of the staircase, including the side and any damaged spots. That helps me judge what is possible.',
+      ],
+    ),
     verzending: false,
     icoon: 'trap',
     afbeelding: beeld('trap', 'Voorbeeldbeeld van een trap', 'Example image of a staircase'),
     projecten: null,
     faq: null,
-    seo: null,
+    seo: seo(
+      ['Houten trap op maat of trap bekleden', 'Wooden staircases and stair cladding'],
+      [
+        'Een houten trap op maat, of uw bestaande trap bekleden of vernieuwen met hout. Door schrijnwerker Andy Thomissen uit Veldwezelt (Lanaken).',
+        'A wooden staircase made to measure, or your existing stairs clad or renewed in wood. By joiner Andy Thomissen from Lanaken, Belgium.',
+      ],
+    ),
   },
   {
     _id: 'voorbeeld-dienst-timmerwerk',
@@ -136,7 +202,18 @@ const DIENSTEN: Dienst[] = [
       'Timmerwerk binnenshuis, zoals wandbekleding.',
       'Indoor carpentry, such as wall panelling.',
     ),
-    omschrijving: null,
+    omschrijving: rijk(
+      [
+        'Niet elke klus is een meubel. Soms moet er een wand bekleed worden, of ontbreekt net die houten afwerking waardoor een kamer nooit helemaal klaar lijkt. Ook daarvoor kunt u bij mij terecht.',
+        'Ik werkte vroeger als aannemer in de bouw. Daardoor kijk ik ook naar wat er achter het hout zit: is de muur droog, is de ondergrond vlak, en waar lopen de leidingen?',
+        'Beschrijf in uw aanvraag wat er moet gebeuren en hoe groot het oppervlak ongeveer is. Met een paar foto’s erbij weet ik meteen waar het over gaat.',
+      ],
+      [
+        'Not every job is a piece of furniture. Sometimes a wall needs panelling, or a room never looks quite finished because the wooden trim is missing. You can come to me for that too.',
+        'I used to work as a contractor in the building trade. That is why I also look at what is behind the wood: is the wall dry, is the surface level, and where do the pipes run?',
+        'In your request, describe what needs to be done and roughly how large the area is. With a few photos I know straight away what it is about.',
+      ],
+    ),
     verzending: false,
     icoon: 'schaaf',
     afbeelding: beeld(
@@ -146,7 +223,13 @@ const DIENSTEN: Dienst[] = [
     ),
     projecten: null,
     faq: null,
-    seo: null,
+    seo: seo(
+      ['Timmerman voor binnenwerk in Lanaken', 'Carpenter for indoor work in Lanaken'],
+      [
+        'Timmerwerk binnenshuis, zoals wandbekleding en houten afwerking. Door Andy Thomissen, schrijnwerker en timmerman in Veldwezelt (Lanaken).',
+        'Indoor carpentry such as wall panelling and wooden finishing. By Andy Thomissen, joiner and carpenter in Veldwezelt (Lanaken), Belgium.',
+      ],
+    ),
   },
 ];
 
@@ -285,6 +368,44 @@ const FAQ: FaqItem[] = [
       'Through the request form on this site. Describe what you are looking for and add photos or a sketch if you like.',
     ),
   },
+  {
+    _id: 'voorbeeld-faq-schrijnwerker',
+    vraag: tekst(
+      'Wat is het verschil tussen een schrijnwerker en een meubelmaker?',
+      'What is the difference between a joiner and a furniture maker?',
+    ),
+    antwoord: langeTekst(
+      'Een meubelmaker maakt vooral losse meubels, zoals tafels en kasten. Een schrijnwerker doet dat vaak ook, en maakt daarnaast vast houtwerk in huis, zoals inbouwkasten en trappen. In Vlaanderen is schrijnwerker het gewone woord; in Nederland zegt men eerder meubelmaker, interieurbouwer of timmerman. Andy Thomissen maakt zowel meubels als vast houtwerk.',
+      'A furniture maker mainly makes freestanding pieces, such as tables and cabinets. A joiner often does that too, and also makes fixed woodwork in the home, such as built-in cabinets and staircases. Andy Thomissen makes both.',
+    ),
+  },
+  {
+    _id: 'voorbeeld-faq-houtsoort',
+    vraag: tekst('Welke houtsoort past bij een tafel?', 'Which type of wood suits a table?'),
+    antwoord: langeTekst(
+      'Voor een tafel die elke dag gebruikt wordt, is een harde houtsoort een goede keuze, zoals eik, es of notelaar. Eik heeft een duidelijke nerf, es is lichter van kleur en notelaar is donker en warm. Kies daarna vooral wat bij uw vloer en andere meubels past.',
+      'For a table that is used every day, a hardwood such as oak, ash or walnut is a good choice. Oak has a pronounced grain, ash is lighter in colour and walnut is dark and warm. After that, choose what goes with your floor and other furniture.',
+    ),
+  },
+  {
+    _id: 'voorbeeld-faq-fineer',
+    vraag: tekst(
+      'Wat is het verschil tussen massief hout en fineer?',
+      'What is the difference between solid wood and veneer?',
+    ),
+    antwoord: langeTekst(
+      'Massief hout is door en door hetzelfde hout. U kunt het meerdere keren opschuren, maar het zet uit en krimpt met de luchtvochtigheid. Fineer is een dunne laag echt hout op een plaat. Dat blijft vlakker, wat handig is bij grote kastdeuren en wanden, maar u kunt het maar beperkt schuren.',
+      'Solid wood is the same wood all the way through. You can sand it several times, but it expands and shrinks with humidity. Veneer is a thin layer of real wood on a board. It stays flatter, which is useful for large cabinet doors and walls, but it can only be sanded lightly.',
+    ),
+  },
+  {
+    _id: 'voorbeeld-faq-onderhoud',
+    vraag: tekst('Hoe onderhoud ik een houten tafel?', 'How do I look after a wooden table?'),
+    antwoord: langeTekst(
+      'Neem de tafel af met een licht vochtige doek en droog ze meteen na. Laat geen water staan en gebruik onderzetters voor warme pannen. Een tafel die met olie is afgewerkt, heeft af en toe een nieuw laagje olie nodig; doe dat zodra het hout dof of droog aanvoelt.',
+      'Wipe the table with a slightly damp cloth and dry it straight away. Don’t leave water standing and use coasters under hot pans. A table with an oil finish needs a fresh coat now and then; apply one when the wood starts to look dull or feel dry.',
+    ),
+  },
 ];
 
 const PAGINAS: Pagina[] = [
@@ -318,7 +439,13 @@ const PAGINAS: Pagina[] = [
       'Voorbeeldbeeld van de werkplaats',
       'Example image of the workshop',
     ),
-    seo: null,
+    seo: seo(
+      ['Andy Thomissen, schrijnwerker in Lanaken', 'Andy Thomissen, joiner in Belgium'],
+      [
+        'Andy Thomissen is schrijnwerker en meubelmaker in Veldwezelt (Lanaken). Lees hoe het werk als aannemer in de bouw bij Atelier Thomissen van pas komt.',
+        'Andy Thomissen is a joiner and furniture maker in Veldwezelt (Lanaken), Belgium. Read how a background in the building trade helps at Atelier Thomissen.',
+      ],
+    ),
   },
 ];
 

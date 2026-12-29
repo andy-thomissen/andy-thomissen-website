@@ -4,8 +4,9 @@ import type { Taal } from './talen';
 const nl = {
   faq: {
     titel: 'Veelgestelde vragen',
+    seoTitel: 'Vragen over meubels en kasten op maat',
     beschrijving:
-      'Antwoorden op veelgestelde vragen over meubels en interieurs op maat bij Atelier Thomissen.',
+      'Korte antwoorden op vragen over meubels op maat: prijs, houtsoort, massief hout of fineer, onderhoud en verzending.',
     kicker: 'Vragen',
     intro: 'Korte antwoorden op vragen die vaak gesteld worden.',
     nietGevonden: 'Staat uw vraag er niet bij?',
@@ -14,6 +15,7 @@ const nl = {
   },
   contact: {
     titel: 'Contact',
+    seoTitel: 'Contact: schrijnwerker in Lanaken',
     beschrijving:
       'Contactgegevens van Atelier Thomissen, schrijnwerker in Veldwezelt (Lanaken): adres, werkgebied en aanvraagformulier.',
     kicker: 'Atelier Thomissen',
@@ -42,8 +44,9 @@ export type ContactTeksten = typeof nl;
 const en: ContactTeksten = {
   faq: {
     titel: 'Frequently asked questions',
+    seoTitel: 'Questions about bespoke furniture',
     beschrijving:
-      'Answers to frequently asked questions about bespoke furniture and interiors at Atelier Thomissen.',
+      'Short answers to questions about bespoke furniture: price, types of wood, solid wood or veneer, maintenance and shipping.',
     kicker: 'Questions',
     intro: 'Short answers to questions that come up often.',
     nietGevonden: 'Can’t find your question?',
@@ -52,6 +55,7 @@ const en: ContactTeksten = {
   },
   contact: {
     titel: 'Contact',
+    seoTitel: 'Contact: joiner in Lanaken, Belgium',
     beschrijving:
       'Contact details of Atelier Thomissen, joiner in Veldwezelt (Lanaken), Belgium: address, service area and request form.',
     kicker: 'Atelier Thomissen',

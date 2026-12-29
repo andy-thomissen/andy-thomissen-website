@@ -4,8 +4,9 @@ import type { Taal } from './talen';
 const nl = {
   diensten: {
     titel: 'Diensten',
+    seoTitel: 'Schrijnwerk en maatwerk in Lanaken',
     beschrijving:
-      'De diensten van Atelier Thomissen, schrijnwerker in Lanaken: meubels op maat, kasten en inbouwmeubelen, interieurbouw en meer.',
+      'Wat schrijnwerker Andy Thomissen uit Lanaken voor u maakt: meubels op maat, inbouwkasten, interieurbouw, houten trappen en timmerwerk binnen.',
     kicker: 'Wat Andy maakt',
     intro:
       'Van een losse tafel tot een complete inbouwkast: alles wordt ontworpen en gemaakt voor uw ruimte. Kies een dienst voor meer uitleg, voorbeelden en veelgestelde vragen.',
@@ -22,8 +23,9 @@ const nl = {
   },
   projecten: {
     titel: 'Projecten',
+    seoTitel: 'Meubels en interieurs op maat: projecten',
     beschrijving:
-      'Projecten van Atelier Thomissen: meubels en interieurs op maat, met foto’s en het verhaal erachter.',
+      'Projecten van Atelier Thomissen, schrijnwerker in Lanaken: meubels en interieurs op maat, met foto’s en het verhaal erachter.',
     kicker: 'Uit de werkplaats',
     intro: 'Een greep uit het werk van Andy, met foto’s en het verhaal erachter.',
     filterLabel: 'Toon projecten per dienst',
@@ -56,8 +58,9 @@ export type PaginaTeksten = typeof nl;
 const en: PaginaTeksten = {
   diensten: {
     titel: 'Services',
+    seoTitel: 'Joinery services in Lanaken, Belgium',
     beschrijving:
-      'The services of Atelier Thomissen, joiner in Lanaken, Belgium: bespoke furniture, cabinets and built-ins, interior joinery and more.',
+      'What joiner Andy Thomissen from Lanaken, Belgium, makes for you: bespoke furniture, fitted wardrobes, interiors, wooden staircases and carpentry.',
     kicker: 'What Andy makes',
     intro:
       'From a single table to a complete built-in wardrobe: everything is designed and made for your space. Choose a service for more explanation, examples and frequently asked questions.',
@@ -74,8 +77,9 @@ const en: PaginaTeksten = {
   },
   projecten: {
     titel: 'Projects',
+    seoTitel: 'Bespoke furniture and interior projects',
     beschrijving:
-      'Projects by Atelier Thomissen: bespoke furniture and interiors, with photos and the story behind them.',
+      'Projects by Atelier Thomissen, joiner in Lanaken, Belgium: bespoke furniture and interiors, with photos and the story behind them.',
     kicker: 'From the workshop',
     intro: 'A selection of Andy’s work, with photos and the story behind it.',
     filterLabel: 'Show projects by service',

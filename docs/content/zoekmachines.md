@@ -11,7 +11,7 @@ Hier ziet u hoe Google de site vindt: op welke zoekwoorden, welke pagina's, en o
 3. Google toont een TXT-record. Voeg dat toe in hPanel → Domains → DNS: type TXT, naam `@`, waarde zoals Google toont.
 4. Klik op **Verifiëren**.
 5. Menu **Sitemaps** → vul `sitemap-index.xml` in → **Indienen**.
-6. Optioneel: **URL-inspectie** → de homepage → **Indexering aanvragen**.
+6. **URL-inspectie** → de homepage → **Live-URL testen**. Dit is ook de controle of Hostinger de echte Googlebot doorlaat (zie `docs/handleidingen/hosting.md`). Lukt dat, kies dan **Indexering aanvragen**.
 
 ## 2. Bing Webmaster Tools
 
