@@ -26,7 +26,7 @@ const nl: Juridisch = {
   privacy: {
     titel: 'Privacyverklaring',
     beschrijving: 'Hoe Atelier Thomissen omgaat met uw persoonsgegevens.',
-    concept: 'Concept van 13 december 2026. Deze tekst wordt nog nagelezen en kan wijzigen.',
+    concept: 'Concept van 29 december 2026. Deze tekst wordt nog nagelezen en kan wijzigen.',
     secties: [
       {
         kop: 'Wie is verantwoordelijk?',
@@ -112,7 +112,7 @@ const en: Juridisch = {
   privacy: {
     titel: 'Privacy statement',
     beschrijving: 'How Atelier Thomissen handles your personal data.',
-    concept: 'Draft of 13 December 2026. This text is still being reviewed and may change.',
+    concept: 'Draft of 29 December 2026. This text is still being reviewed and may change.',
     secties: [
       {
         kop: 'Who is responsible?',

@@ -21,7 +21,7 @@ Het kanaal en de website versterken elkaar: kijkers worden klant via de site, en
 - [ ] **Link naar het project:** `https://atelierthomissen.be/projecten/<webadres>/`.
 - [ ] **Link naar de aanvraag:** "Zelf iets op maat laten maken? https://atelierthomissen.be/aanvraag/".
 - [ ] **Plaats en hout noemen:** "eiken", "notenhout", "Lanaken". Dat helpt mensen die zo zoeken.
-- [ ] **In de Studio:** maak de video aan en koppel hem aan het project (zie [de handleiding](../handleiding-cms.md#een-video-koppelen)). Dan staat de video op de projectpagina, met de link naar het kanaal eronder.
+- [ ] **In de Studio:** maak de video aan en koppel hem aan het project (de uitleg staat in de Git-geschiedenis van `docs/handleiding-cms.md`). Dan staat de video op de projectpagina, met de link naar het kanaal eronder.
 - [ ] **Vastgezette reactie** (optioneel): dezelfde link naar het project.
 
 ## Voorbeeld van een beschrijving

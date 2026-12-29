@@ -3,6 +3,9 @@ import type { StructureResolver } from 'sanity/structure';
 
 export const SINGLETONS = ['siteInstellingen'];
 
+/** Niet aan te maken via het globale "nieuw"-menu. Video's staan voorlopig uit (#99). */
+export const NIET_IN_NIEUW_MENU = [...SINGLETONS, 'video'];
+
 // Video's staan voorlopig uit (#99); het documenttype blijft bestaan.
 const LIJSTEN: [string, string][] = [
   ['project', 'Projecten'],

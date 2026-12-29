@@ -25,7 +25,12 @@ Als Andy wil ik voorlopig geen video's en geen YouTube-kanaal op de website, zod
 
 ## Weer aanzetten
 
-1. `VIDEOS_AAN = true` in `src/lib/site.ts`.
-2. Zet terug uit de Git-geschiedenis van deze story: `src/pages/videos/index.astro`, `src/pages/en/videos/index.astro`, `tests/e2e/videos.spec.ts`, `tests/e2e/kanaal.spec.ts` en de paden in `tests/e2e/paginas.ts` en `lighthouserc.cjs`.
-3. Zet YouTube (Google) terug in de privacyverklaring (`src/lib/i18n/juridisch.ts`).
-4. Haal `hidden` weg in de Studio-schema's en zet Video's terug in `studio/structuur.ts`.
+1. Zet `VIDEOS_AAN` op `true` in `src/lib/site.ts`.
+2. Zet terug uit de Git-geschiedenis van deze story:
+   - `src/pages/videos/index.astro` en `src/pages/en/videos/index.astro`;
+   - `tests/e2e/videos.spec.ts`, `tests/e2e/kanaal.spec.ts` en de paden in `tests/e2e/paginas.ts` en `lighthouserc.cjs`;
+   - de YouTube-downloads in `src/pages/brand/index.astro` en het aantal (10) in `tests/e2e/brandguide.spec.ts`.
+3. Verwijder `tests/e2e/videos-uit.spec.ts`.
+4. Privacyverklaring (`src/lib/i18n/juridisch.ts`, NL en EN): YouTube terug bij de verwerkers, Google terug in de zin over Amerikaanse bedrijven, en de datum bijwerken.
+5. Studio: `hidden` weg in `project.ts` en `siteInstellingen.ts`, Video's terug in `studio/structuur.ts` en `video` uit `NIET_IN_NIEUW_MENU`. Daarna de Studio deployen.
+6. Documentatie: `handleiding-cms.md`, `intake.md`, `lancering.md`, `entiteit.md`, de melding boven `youtube.md` en de privacyregel in `CLAUDE.md`.
