@@ -46,3 +46,5 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #40   | Naam en domein                             | in uitvoering         | [40-naam-en-domein.md](40-naam-en-domein.md)                                     |
 | #41   | Zoekmachines en profielen aanmelden        | wacht op Andy         | [41-zoekmachines-en-profielen.md](41-zoekmachines-en-profielen.md)               |
 | #42   | Lanceringschecklist                        | wacht op Andy         | [42-lanceringschecklist.md](42-lanceringschecklist.md)                           |
+| #98   | Nieuw logo: houtschaaf                     | afgerond              | [98-logo-houtschaaf.md](98-logo-houtschaaf.md)                                   |
+| #99   | Video's en YouTube uitzetten               | afgerond              | [99-videos-uit.md](99-videos-uit.md)                                             |

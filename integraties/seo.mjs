@@ -47,11 +47,11 @@ function ogSvg(titel) {
   const meet = (tekst) => tekstPad(FRAUNCES, tekst, grootte, { spatiering: -0.01 }).breedte;
   const regels = titelRegels(titel, B - 2 * marge, 3, meet);
   const regelHoogte = 88;
-  const merkH = 90;
+  const merkH = 130;
   let inhoud =
     `<rect width="${B}" height="${H}" fill="${KLEUREN.antraciet}"/>` +
     houtnerf(B + 80, H, '#ffffff0d') +
-    merkGroep({ x: marge, y: marge, hoogte: merkH, kleurA: KLEUREN.creme, kleurT: KLEUREN.hout });
+    merkGroep({ x: marge, y: marge - 20, hoogte: merkH });
   const startY = H - marge - 70 - (regels.length - 1) * regelHoogte;
   regels.forEach((regel, i) => {
     const { d } = tekstPad(FRAUNCES, regel, grootte, { spatiering: -0.01 });

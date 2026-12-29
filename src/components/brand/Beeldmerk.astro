@@ -1,0 +1,28 @@
+---
+// Beeldmerk (houtschaaf, #98) als decoratieve afbeelding: de naam staat er altijd als tekst
+// bij. De bestanden komen uit `pnpm brand:genereer`.
+interface Props {
+  formaat: 'klein' | 'groot';
+}
+const { formaat } = Astro.props;
+const maat = formaat === 'klein' ? 132 : 640;
+---
+
+<img
+  src={`/brand/logo/beeldmerk-${maat}.webp`}
+  width={maat}
+  height={maat}
+  alt=""
+  decoding="async"
+  loading={formaat === 'klein' ? 'eager' : 'lazy'}
+/>
+
+<style>
+  @layer componenten {
+    img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+  }
+</style>

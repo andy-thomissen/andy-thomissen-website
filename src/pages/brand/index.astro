@@ -50,13 +50,11 @@ const DOWNLOADS = [
   ['Logo horizontaal, voor lichte achtergrond', '/brand/logo/logo-horizontaal.svg'],
   ['Logo horizontaal, voor donkere achtergrond', '/brand/logo/logo-horizontaal-licht.svg'],
   ['Logo gestapeld', '/brand/logo/logo-gestapeld.svg'],
-  ['Beeldmerk tweekleurig', '/brand/logo/beeldmerk.svg'],
+  ['Beeldmerk in kleur (SVG)', '/brand/logo/beeldmerk.svg'],
   ['Beeldmerk eenkleurig op licht', '/brand/logo/beeldmerk-mono-donker.svg'],
   ['Beeldmerk eenkleurig op donker', '/brand/logo/beeldmerk-mono-licht.svg'],
-  ['Beeldmerk met kader (brandmerk)', '/brand/logo/beeldmerk-kader.svg'],
+  ['Beeldmerk in kleur (PNG, 1024 px, transparant)', '/brand/logo/beeldmerk-1024.png'],
   ['App-icoon 512 px', '/icon-512.png'],
-  ['YouTube-profielfoto', '/brand/youtube/profiel-800.png'],
-  ['YouTube-banner', '/brand/youtube/banner-2560x1440.png'],
 ] as const;
 
 const TYPESCHAAL = ['5xl', '4xl', '3xl', '2xl', 'xl', 'l', 'm', 's', 'xs'] as const;
@@ -78,9 +76,9 @@ const iconen = Object.keys(ICONEN) as IcoonNaam[];
     <header class="kop">
       <h1>Brandguide</h1>
       <p>
-        Alle merkregels van {SITE_NAME} op één plek: voor de website, YouTube, drukwerk en iedereen
-        die met het merk werkt. De kleuren en maten hieronder komen rechtstreeks uit de design
-        tokens van de site.
+        Alle merkregels van {SITE_NAME} op één plek: voor de website, drukwerk en iedereen die met
+        het merk werkt. De kleuren en maten hieronder komen rechtstreeks uit de design tokens van de
+        site.
       </p>
     </header>
 
@@ -113,8 +111,8 @@ const iconen = Object.keys(ICONEN) as IcoonNaam[];
     <section aria-labelledby="logo">
       <h2 id="logo">Logo</h2>
       <p>
-        Het beeldmerk is een zwaluwstaartverbinding: de A is de pen, de T de staart. Hun schuine
-        kanten grijpen in elkaar.
+        Het beeldmerk is een houtschaaf in een donkergroene cirkel met twee gouden ringen: het
+        gereedschap waarmee Andy werkt.
       </p>
       <div class="logo-raster">
         <figure class="logo-vlak">
@@ -148,11 +146,11 @@ const iconen = Object.keys(ICONEN) as IcoonNaam[];
       </div>
       <h3>Regels</h3>
       <ul>
-        <li>Laat rond het logo minimaal de breedte van de T-balk vrij (vrije ruimte).</li>
+        <li>Laat rond het logo minimaal een kwart van de cirkel vrij (vrije ruimte).</li>
         <li>Beeldmerk niet kleiner dan 16 px, horizontaal logo niet smaller dan 140 px.</li>
         <li>
-          Niet vervormen, draaien of de A en T los van elkaar gebruiken. Geen andere kleuren, geen
-          schaduwen of effecten.
+          Niet vervormen, draaien of de schaaf zonder de cirkel gebruiken. Geen andere kleuren, geen
+          extra schaduwen of effecten. Voor stempel, gravure of één kleur: de eenkleurige versie.
         </li>
         <li>Laat vóór drukwerk, belettering of merkregistratie een merkcheck doen bij het BOIP.</li>
       </ul>

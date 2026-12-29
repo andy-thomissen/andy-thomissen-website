@@ -1,9 +1,22 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { ROUTES, pagina, detailPad } from './routes';
-import { laadInhoud } from './inhoud';
+import { inhoud as siteInhoud, laadInhoud, zonderVideos } from './inhoud';
 import { beeldVan } from './weergave';
 import { VOORBEELD } from './voorbeeld-inhoud';
+import { VIDEOS_AAN } from '../site';
 import { isVertaald } from '../sanity/taal';
+
+// Sanity met een video en een kanaal, om te bewaken dat inhoud() ze eruit filtert (#99).
+vi.mock('../sanity/client', () => ({
+  sanity: {
+    fetch: async (query: string) =>
+      query.includes('_type == "video"]')
+        ? [{ _id: 'v', titel: null, youtube: 'dQw4w9WgXcQ' }]
+        : query.includes('siteInstellingen')
+          ? { bedrijfsnaam: 'X', youtubeKanaal: 'https://www.youtube.com/@x' }
+          : [],
+  },
+}));
 
 describe('routes', () => {
   it('vaste pagina’s per taal', () => {
@@ -41,6 +54,24 @@ describe('laadInhoud', () => {
     const inhoud = await laadInhoud(async () => []);
     expect(inhoud.reviews).toEqual([]);
     expect(inhoud.videos).toEqual([]);
+  });
+  it('inhoud() volgt de schakelaar VIDEOS_AAN', async () => {
+    const site = await siteInhoud();
+    expect(site.videos).toHaveLength(VIDEOS_AAN ? 1 : 0);
+    expect(Boolean(site.instellingen.youtubeKanaal)).toBe(VIDEOS_AAN);
+  });
+  it('zonderVideos: geen video of kanaal, ook niet als Sanity ze nog heeft', async () => {
+    const video = { _id: 'v', titel: null, youtube: 'dQw4w9WgXcQ' } as never;
+    const basis = await laadInhoud(async () => []);
+    const uit = zonderVideos({
+      ...basis,
+      videos: [video],
+      instellingen: { ...VOORBEELD.instellingen, youtubeKanaal: 'https://www.youtube.com/@x' },
+      projecten: [{ ...VOORBEELD.projecten[0]!, video }],
+    });
+    expect(uit.videos).toEqual([]);
+    expect(uit.instellingen.youtubeKanaal).toBeNull();
+    expect(uit.projecten.map((p) => p.video)).toEqual([null]);
   });
   it('bedrijfsgegevens: uit Sanity, anders het bekende adres', async () => {
     const leeg = await laadInhoud(async () => []);

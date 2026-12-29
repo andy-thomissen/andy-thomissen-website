@@ -1,6 +1,6 @@
 # Handleiding: de website bijwerken
 
-Voor Andy. Zo voegt u een project met foto's en een video toe, en zo komt het op de website. Alles gebeurt in de **Studio**: https://atelier-thomissen.sanity.studio. Log in met uw Sanity-account.
+Voor Andy. Zo voegt u een project met foto's toe, en zo komt het op de website. Alles gebeurt in de **Studio**: https://atelier-thomissen.sanity.studio. Log in met uw Sanity-account.
 
 ## In het kort
 
@@ -38,20 +38,6 @@ Wat u bewaart zonder te publiceren, is een **concept**: dat ziet niemand behalve
 - Open een foto en klik op het **potlood** (bewerken). Daar kiest u het belangrijkste deel van de foto (de "hotspot"). Dat deel blijft dan altijd in beeld als de foto bijgesneden wordt.
 - **Alt-tekst** (verplicht): beschrijf in één zin wat er op de foto te zien is, voor wie de foto niet kan zien. Bijvoorbeeld: "Eiken eettafel met zichtbare vlinderverbindingen in het blad". Niet: "foto 1" of "mooie tafel". Google gebruikt deze tekst ook.
 - **Bijschrift**: optioneel, staat onder de foto.
-
-## Een video koppelen
-
-![Een video toevoegen in de Studio](handleiding-cms/video.png)
-
-1. Kies links **Video’s** en maak een nieuwe video aan.
-2. **Titel:** de titel van de video.
-3. **YouTube-link of video-ID:** plak de link van YouTube (bijvoorbeeld `https://youtu.be/...`).
-4. **Geplaatst op YouTube op:** de datum van de video op YouTube.
-5. **Beschrijving** en **duur:** optioneel, maar helpen Google de video te begrijpen.
-6. Klik op **Publiceren**.
-7. Open daarna het project en kies de video bij **Bijbehorende video**. Publiceer het project opnieuw.
-
-De video staat dan op de projectpagina en op de pagina Video's. Bezoekers zien eerst een afspeelknop (op de projectpagina met de hoofdfoto erachter). YouTube laadt pas als ze daarop klikken. Zo plaatst de site vooraf geen cookies van YouTube.
 
 ## Vertaling (Engels)
 

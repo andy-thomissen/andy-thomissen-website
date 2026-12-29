@@ -85,7 +85,8 @@ export const siteInstellingen = defineType({
       title: 'Bereikbaarheid / openingstijden (optioneel)',
       type: 'langeTekstNlEn',
     }),
-    defineField({ name: 'youtubeKanaal', title: 'YouTube-kanaal', type: 'url' }),
+    // Video's en het kanaal staan voorlopig uit (#99).
+    defineField({ name: 'youtubeKanaal', title: 'YouTube-kanaal', type: 'url', hidden: true }),
     defineField({
       name: 'socials',
       title: 'Andere profielen (Instagram, Facebook, Google Bedrijfsprofiel …)',

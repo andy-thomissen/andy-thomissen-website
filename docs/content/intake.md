@@ -13,21 +13,20 @@ Teksten op de site staan in de **u-vorm**. Toon: vakkundig, eerlijk en zonder gr
 
 ## 1. Bedrijfsgegevens (Studio: Bedrijfsgegevens)
 
-| Gegeven                         | Nodig voor                                            | Status                                  |
-| ------------------------------- | ----------------------------------------------------- | --------------------------------------- |
-| Ondernemingsnummer (KBO)        | Colofon, structured data. Verplicht vóór lancering.   | open                                    |
-| Telefoonnummer                  | Contact, structured data                              | open                                    |
-| Zakelijk e-mailadres            | Contact. Liefst op het eigen domein (na #40).         | open                                    |
-| Adres                           | Contact, Google, structured data                      | bekend: Kiezelweg 216, 3620 Veldwezelt  |
-| Werkgebied voor werk op locatie | Regiopagina's, structured data                        | open: welke gemeenten of hoeveel km?    |
-| Bereikbaarheid / openingstijden | Contact (optioneel)                                   | open: bv. "op afspraak"                 |
-| YouTube-kanaal                  | Video's, `sameAs` in structured data                  | open: link                              |
-| Andere profielen                | `sameAs`: Instagram, Facebook, Google Bedrijfsprofiel | open: alleen profielen die echt bestaan |
-| Locatie op de kaart             | Optioneel. Alleen als Andy het adres wil tonen.       | open: ja of nee                         |
+| Gegeven                         | Nodig voor                                            | Status                                                            |
+| ------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------- |
+| Ondernemingsnummer (KBO)        | Colofon, structured data. Verplicht vóór lancering.   | staat op het visitekaartje; Andy bevestigt en vult het in         |
+| Telefoonnummer                  | Contact, structured data                              | staat op het visitekaartje; Andy bevestigt dat het op de site mag |
+| Zakelijk e-mailadres            | Contact. Liefst op het eigen domein (na #40).         | open                                                              |
+| Adres                           | Contact, Google, structured data                      | bekend: Kiezelweg 216, 3620 Veldwezelt                            |
+| Werkgebied voor werk op locatie | Regiopagina's, structured data                        | open: welke gemeenten of hoeveel km?                              |
+| Bereikbaarheid / openingstijden | Contact (optioneel)                                   | open: bv. "op afspraak"                                           |
+| Andere profielen                | `sameAs`: Instagram, Facebook, Google Bedrijfsprofiel | open: alleen profielen die echt bestaan                           |
+| Locatie op de kaart             | Optioneel. Alleen als Andy het adres wil tonen.       | open: ja of nee                                                   |
 
 ## 2. Diensten (Studio: Diensten)
 
-**Open vraag eerst:** doet Andy ook buitenschrijnwerk (ramen, deuren, gevelbekleding)? Zie `docs/seo/contentplan.md`, hoofdstuk 2. Het antwoord bepaalt welke diensten er komen.
+**Te bevestigen:** het visitekaartje noemt "binnen- en buitenschrijnwerk en ambachtelijk maatwerk, nieuw en restauratie". Klopt het dat buitenschrijnwerk (ramen, deuren) en restauratie als diensten op de site komen? Zie ook `docs/seo/contentplan.md`, hoofdstuk 2.
 
 Voorstel, op basis van het contentplan. Andy schrapt of vult aan:
 
@@ -36,6 +35,8 @@ Voorstel, op basis van het contentplan. Andy schrapt of vult aan:
 - [ ] Interieurbouw (badkamermeubel, tv-meubel, boekenkast, wandbekleding)
 - [ ] Trappen (alleen als Andy die maakt of renoveert)
 - [ ] Timmerwerk binnen
+- [ ] Buitenschrijnwerk (ramen, deuren)
+- [ ] Restauratie
 
 Per dienst:
 
@@ -57,7 +58,6 @@ Voor de lancering zijn er minstens drie à vijf echte projecten nodig. Per proje
 - [ ] Materialen, eventueel afmetingen
 - [ ] Plaats: alleen de gemeente, nooit het adres van de klant, en alleen met toestemming
 - [ ] Opleverdatum (maand en jaar volstaat)
-- [ ] Bijbehorende YouTube-video, als die er is
 
 ### Fotorichtlijnen
 
@@ -72,7 +72,7 @@ Voor de lancering zijn er minstens drie à vijf echte projecten nodig. Per proje
 - [ ] **Werkwijze:** de stappen van eerste contact tot plaatsing, bijvoorbeeld kennismaking, opmeten, ontwerp en offerte, maken, leveren of plaatsen. Daarbij:
   - de gebruikelijke levertijd, als bandbreedte of "afhankelijk van";
   - hoe verzending werkt: de transportkosten zijn voor de klant; tot waar levert hij zelf?
-- [ ] Foto's van de werkplaats en het gereedschap (passen bij de huisstijl met handgereedschap)
+- [ ] Vijf à tien foto's van de werkplaats, het gereedschap en Andy aan het werk (passen bij de huisstijl met handgereedschap)
 
 ## 5. Veelgestelde vragen (Studio: Veelgestelde vragen)
 
@@ -89,11 +89,7 @@ Alleen vragen die Andy echt krijgt of verwacht, met zijn eigen antwoord. Begin m
 
 Alleen echte reviews, met de naam zoals de klant die wil tonen, de bron (bijvoorbeeld Google), de datum en **toestemming van de klant**. Zonder reviews blijft dat blok gewoon weg. Er komen geen voorbeeld- of nepreviews.
 
-## 7. Video's (Studio: Video's)
-
-- [ ] De YouTube-links van video's die al online staan, met een korte beschrijving en bij welk project ze horen.
-
-## 8. Regio's (Studio: Regio's)
+## 7. Regio's (Studio: Regio's)
 
 Een regiopagina komt er alleen met eigen inhoud: projecten in die regio en een tekst die echt over die regio gaat. Voorstel: "Lanaken en omgeving" en eventueel "Maastricht en omgeving". Nodig:
 

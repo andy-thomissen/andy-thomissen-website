@@ -104,13 +104,29 @@ export function controleerLancering(inhoud: Pick<Inhoud, 'voorbeeld'>, voorLance
   }
 }
 
+/** Zonder video's (VIDEOS_AAN): ook wat er nog in Sanity staat, komt niet op de site. */
+export function zonderVideos(inhoud: Inhoud): Inhoud {
+  return {
+    ...inhoud,
+    videos: [],
+    instellingen: { ...inhoud.instellingen, youtubeKanaal: null },
+    projecten: inhoud.projecten.map((p) => ({ ...p, video: null })),
+  };
+}
+
+/** Haalt de content op zoals de site die toont, met de schakelaar voor video's toegepast. */
+export async function laadSiteInhoud(haal: Haal, videosAan: boolean): Promise<Inhoud> {
+  const geladen = await laadInhoud(haal);
+  return videosAan ? geladen : zonderVideos(geladen);
+}
+
 let cache: Promise<Inhoud> | undefined;
 
 /** De content van deze build (één keer opgehaald, gedeeld door alle pagina's). */
 export function inhoud(): Promise<Inhoud> {
   cache ??= Promise.all([import('../sanity/client'), import('../site')])
-    .then(async ([{ sanity }, { VOOR_LANCERING }]) => {
-      const geladen = await laadInhoud((query) => sanity.fetch(query));
+    .then(async ([{ sanity }, { VOOR_LANCERING, VIDEOS_AAN }]) => {
+      const geladen = await laadSiteInhoud((query) => sanity.fetch(query), VIDEOS_AAN);
       controleerLancering(geladen, VOOR_LANCERING);
       return geladen;
     })

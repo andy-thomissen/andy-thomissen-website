@@ -14,8 +14,6 @@ export const PAGINAS = [
   '/en/how-we-work/',
   '/projecten/',
   '/en/projects/',
-  '/videos/',
-  '/en/videos/',
   '/veelgestelde-vragen/',
   '/en/faq/',
   '/contact/',

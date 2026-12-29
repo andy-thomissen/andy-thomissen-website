@@ -1,4 +1,4 @@
-// Genereert de volledige logoset van Atelier Thomissen (concept 4: AT-zwaluwstaart).
+// Genereert de volledige logoset van Atelier Thomissen (houtschaaf in een cirkel, #98).
 // Letters worden met opentype.js omgezet naar paden, zodat de SVG's zonder fonts werken.
 // PNG's en de favicon worden met sharp gerasterd.
 //
@@ -8,8 +8,9 @@ import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 import {
   KLEUREN,
-  MERK,
+  EMBLEEM,
   merkGroep,
+  icoonGroep,
   r,
   FRAUNCES,
   INTER,
@@ -24,42 +25,34 @@ const ROOT = process.cwd();
 const PUBLIC = join(ROOT, 'public');
 
 // ---------- Logo's ----------
-function beeldmerk({ kleurA, kleurT, kader = false, kaderKleur = kleurA, achtergrond }) {
-  const grootte = 100;
-  const pad = kader ? 22 : 8;
-  const h = grootte - pad * 2;
-  const b = (h * MERK.b) / MERK.h;
-  let inhoud = '';
-  if (achtergrond) inhoud += `<rect width="100" height="100" rx="22" fill="${achtergrond}"/>`;
-  if (kader) {
-    inhoud += `<rect x="4" y="4" width="92" height="92" rx="14" fill="none" stroke="${kaderKleur}" stroke-width="4"/>`;
-  }
-  inhoud += merkGroep({ x: (grootte - b) / 2, y: pad, hoogte: h, kleurA, kleurT });
-  return svg({ breedte: grootte, hoogte: grootte, inhoud });
+function beeldmerk(kleur) {
+  return svg({
+    breedte: 100,
+    hoogte: 100,
+    inhoud: merkGroep({ x: 0, y: 0, hoogte: 100, kleur }),
+  });
 }
 
-function logoHorizontaal({ kleurA, kleurT, kleurTekst, kleurOndertitel }) {
-  const merkH = 80;
-  const merkB = (merkH * MERK.b) / MERK.h;
+function logoHorizontaal({ kleurTekst, kleurOndertitel }) {
+  const merkH = 104;
   const naam = tekstPad(FRAUNCES, NAAM, 52, { spatiering: -0.005 });
   const onder = tekstPad(INTER, ONDERTITEL, 13.5, { spatiering: 0.2 });
-  const tekstX = merkB + 26;
+  const tekstX = merkH + 24;
   const breedte = tekstX + Math.max(naam.breedte, onder.breedte);
   const inhoud =
-    merkGroep({ x: 0, y: 0, hoogte: merkH, kleurA, kleurT }) +
-    `<path fill="${kleurTekst}" transform="translate(${r(tekstX)} 47)" d="${naam.d}"/>` +
-    `<path fill="${kleurOndertitel}" transform="translate(${r(tekstX + 2)} 76)" d="${onder.d}"/>`;
+    merkGroep({ x: 0, y: 0, hoogte: merkH }) +
+    `<path fill="${kleurTekst}" transform="translate(${r(tekstX)} 59)" d="${naam.d}"/>` +
+    `<path fill="${kleurOndertitel}" transform="translate(${r(tekstX + 2)} 88)" d="${onder.d}"/>`;
   return svg({ breedte, hoogte: merkH, inhoud });
 }
 
-function logoGestapeld({ kleurA, kleurT, kleurTekst, kleurOndertitel }) {
-  const merkH = 110;
-  const merkB = (merkH * MERK.b) / MERK.h;
+function logoGestapeld({ kleurTekst, kleurOndertitel }) {
+  const merkH = 190;
   const naam = tekstPad(FRAUNCES, NAAM, 54, { spatiering: -0.005 });
   const onder = tekstPad(INTER, ONDERTITEL, 14, { spatiering: 0.2 });
-  const breedte = Math.max(naam.breedte, onder.breedte, merkB);
+  const breedte = Math.max(naam.breedte, onder.breedte, merkH);
   const inhoud =
-    merkGroep({ x: (breedte - merkB) / 2, y: 0, hoogte: merkH, kleurA, kleurT }) +
+    merkGroep({ x: (breedte - merkH) / 2, y: 0, hoogte: merkH }) +
     `<path fill="${kleurTekst}" transform="translate(${r((breedte - naam.breedte) / 2)} ${merkH + 62})" d="${naam.d}"/>` +
     `<path fill="${kleurOndertitel}" transform="translate(${r((breedte - onder.breedte) / 2)} ${merkH + 96})" d="${onder.d}"/>`;
   return svg({ breedte, hoogte: merkH + 102, inhoud });
@@ -70,62 +63,29 @@ function youtubeBanner() {
   const B = 2560;
   const H = 1440;
   // Veilige zone (zichtbaar op alle apparaten): 1546 x 423, gecentreerd.
-  const merkH = 230;
-  const merkB = (merkH * MERK.b) / MERK.h;
+  const merkH = 330;
   const naam = tekstPad(FRAUNCES, NAAM, 132, { spatiering: -0.005 });
   const onder = tekstPad(INTER, ONDERTITEL, 34, { spatiering: 0.2 });
   const tekstB = Math.max(naam.breedte, onder.breedte);
-  const totaal = merkB + 60 + tekstB;
+  const totaal = merkH + 60 + tekstB;
   const x0 = (B - totaal) / 2;
   const y0 = (H - merkH) / 2;
   const nerf = houtnerf(B, H, '#ffffff0d');
   const inhoud =
     `<rect width="${B}" height="${H}" fill="${KLEUREN.antraciet}"/>` +
     nerf +
-    merkGroep({ x: x0, y: y0, hoogte: merkH, kleurA: KLEUREN.creme, kleurT: KLEUREN.hout }) +
-    `<path fill="${KLEUREN.creme}" transform="translate(${r(x0 + merkB + 60)} ${r(y0 + 132)})" d="${naam.d}"/>` +
-    `<path fill="${KLEUREN.hout}" transform="translate(${r(x0 + merkB + 64)} ${r(y0 + 214)})" d="${onder.d}"/>`;
+    merkGroep({ x: x0, y: y0, hoogte: merkH }) +
+    `<path fill="${KLEUREN.creme}" transform="translate(${r(x0 + merkH + 60)} ${r(y0 + 182)})" d="${naam.d}"/>` +
+    `<path fill="${KLEUREN.hout}" transform="translate(${r(x0 + merkH + 64)} ${r(y0 + 264)})" d="${onder.d}"/>`;
   return svg({ breedte: B, hoogte: H, inhoud });
 }
 
-function youtubeProfiel() {
-  // Profielfoto wordt rond bijgesneden: merk binnen het middelste deel houden.
-  const g = 800;
-  const merkH = 380;
-  const merkB = (merkH * MERK.b) / MERK.h;
+/** Vierkant vlak in het groen van het embleem, met het beeldmerk gecentreerd. */
+function opGroen(maat, hoogte) {
   const inhoud =
-    `<rect width="${g}" height="${g}" fill="${KLEUREN.antraciet}"/>` +
-    merkGroep({
-      x: (g - merkB) / 2,
-      y: (g - merkH) / 2,
-      hoogte: merkH,
-      kleurA: KLEUREN.creme,
-      kleurT: KLEUREN.hout,
-    });
-  return svg({ breedte: g, hoogte: g, inhoud });
-}
-
-// ---------- Favicons ----------
-function icoonSvg({ volvlak = false, vierkant = false } = {}) {
-  // volvlak: achtergrond tot de rand (maskable), merk binnen de veilige zone (80%).
-  const merkH = volvlak ? 50 : 62;
-  const merkB = (merkH * MERK.b) / MERK.h;
-  // vierkant/volvlak: geen afgeronde hoeken, want iOS en Android maskeren zelf
-  // en kleuren transparante hoeken anders zwart in.
-  const achtergrond =
-    volvlak || vierkant
-      ? `<rect width="100" height="100" fill="${KLEUREN.creme}"/>`
-      : `<rect width="100" height="100" rx="22" fill="${KLEUREN.creme}"/>`;
-  const inhoud =
-    achtergrond +
-    merkGroep({
-      x: (100 - merkB) / 2,
-      y: (100 - merkH) / 2,
-      hoogte: merkH,
-      kleurA: KLEUREN.antraciet,
-      kleurT: KLEUREN.hout,
-    });
-  return svg({ breedte: 100, hoogte: 100, inhoud });
+    `<rect width="${maat}" height="${maat}" fill="${EMBLEEM.groen}"/>` +
+    merkGroep({ x: (maat - hoogte) / 2, y: (maat - hoogte) / 2, hoogte });
+  return svg({ breedte: maat, hoogte: maat, inhoud });
 }
 
 async function png(svgTekst, breedte, hoogte, pad) {
@@ -168,40 +128,38 @@ function schrijf(pad, inhoud) {
 // ---------- Uitvoeren ----------
 const { antraciet, hout, creme } = KLEUREN;
 
-schrijf('brand/logo/beeldmerk.svg', beeldmerk({ kleurA: antraciet, kleurT: hout }));
-schrijf(
-  'brand/logo/beeldmerk-mono-donker.svg',
-  beeldmerk({ kleurA: antraciet, kleurT: antraciet }),
-);
-schrijf('brand/logo/beeldmerk-mono-licht.svg', beeldmerk({ kleurA: creme, kleurT: creme }));
-schrijf(
-  'brand/logo/beeldmerk-kader.svg',
-  beeldmerk({ kleurA: antraciet, kleurT: hout, kader: true, kaderKleur: antraciet }),
-);
+schrijf('brand/logo/beeldmerk.svg', beeldmerk());
+schrijf('brand/logo/beeldmerk-mono-donker.svg', beeldmerk(antraciet));
+schrijf('brand/logo/beeldmerk-mono-licht.svg', beeldmerk(creme));
+await png(beeldmerk(), 1024, 1024, 'brand/logo/beeldmerk-1024.png');
+// Voor de website zelf: de kop (44 px, tot 3x) en de homepage (320 px, tot 2x).
+for (const maat of [132, 640]) {
+  schrijf(
+    `brand/logo/beeldmerk-${maat}.webp`,
+    await sharp(Buffer.from(beeldmerk()), { density: 600 })
+      .resize(maat, maat)
+      .webp({ quality: 88, effort: 6 })
+      .toBuffer(),
+  );
+}
 schrijf(
   'brand/logo/logo-horizontaal.svg',
-  logoHorizontaal({
-    kleurA: antraciet,
-    kleurT: hout,
-    kleurTekst: antraciet,
-    kleurOndertitel: antraciet,
-  }),
+  logoHorizontaal({ kleurTekst: antraciet, kleurOndertitel: antraciet }),
 );
 schrijf(
   'brand/logo/logo-horizontaal-licht.svg',
-  logoHorizontaal({ kleurA: creme, kleurT: hout, kleurTekst: creme, kleurOndertitel: hout }),
+  logoHorizontaal({ kleurTekst: creme, kleurOndertitel: hout }),
 );
 schrijf(
   'brand/logo/logo-gestapeld.svg',
-  logoGestapeld({
-    kleurA: antraciet,
-    kleurT: hout,
-    kleurTekst: antraciet,
-    kleurOndertitel: antraciet,
-  }),
+  logoGestapeld({ kleurTekst: antraciet, kleurOndertitel: antraciet }),
 );
 
-const favicon = icoonSvg();
+const favicon = svg({
+  breedte: 100,
+  hoogte: 100,
+  inhoud: icoonGroep({ x: 0, y: 0, hoogte: 100 }),
+});
 schrijf('favicon.svg', favicon);
 const icoPngs = [];
 for (const maat of [16, 32, 48]) {
@@ -212,12 +170,14 @@ for (const maat of [16, 32, 48]) {
   icoPngs.push({ maat, data });
 }
 schrijf('favicon.ico', ico(icoPngs));
-await png(icoonSvg({ vierkant: true }), 180, 180, 'apple-touch-icon.png');
-await png(favicon, 192, 192, 'icon-192.png');
-await png(favicon, 512, 512, 'icon-512.png');
-await png(icoonSvg({ volvlak: true }), 512, 512, 'icon-maskable-512.png');
+// iOS en Android maskeren zelf: dekkend tot de rand, embleem binnen de veilige zone.
+await png(opGroen(100, 90), 180, 180, 'apple-touch-icon.png');
+await png(beeldmerk(), 192, 192, 'icon-192.png');
+await png(beeldmerk(), 512, 512, 'icon-512.png');
+await png(opGroen(100, 78), 512, 512, 'icon-maskable-512.png');
 
-const profiel = youtubeProfiel();
+// De profielfoto wordt rond bijgesneden.
+const profiel = opGroen(800, 760);
 schrijf('brand/youtube/profiel-800.svg', profiel);
 await png(profiel, 800, 800, 'brand/youtube/profiel-800.png');
 const banner = youtubeBanner();

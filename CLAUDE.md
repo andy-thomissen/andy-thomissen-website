@@ -2,7 +2,7 @@
 
 ## Project
 
-Website voor Andy Thomissen, zelfstandig schrijnwerker (meubelmaker, interieurbouwer, timmerman) in Veldwezelt (Lanaken, Belgisch Limburg). De site moet hem lokaal en via Google en AI-assistenten vindbaar maken (SEO en GEO), zijn YouTube-projecten tonen en maatwerkaanvragen binnenhalen, ook van klanten verder weg (meubels worden verscheept; transportkosten voor de klant).
+Website voor Andy Thomissen, zelfstandig schrijnwerker (meubelmaker, interieurbouwer, timmerman) in Veldwezelt (Lanaken, Belgisch Limburg). De site moet hem lokaal en via Google en AI-assistenten vindbaar maken (SEO en GEO), zijn projecten tonen en maatwerkaanvragen binnenhalen, ook van klanten verder weg (meubels worden verscheept; transportkosten voor de klant).
 
 Volledig ontwerp, de bindende bron bij twijfel: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`. De backlog staat op GitHub Project 1 (`andy-thomissen`), met de issues van milestone "Fase 1 – Lancering" in volgorde van oppakken (laagste issuenummer eerst). Issues met het label `fase-2` worden **niet** gebouwd.
 
@@ -77,7 +77,7 @@ De actieve story is het issuenummer in de huidige branch `feature/<issue#>-<slug
   - CLS < 0,1;
   - INP < 200 ms.
 - **Geen verzonnen content.** Geen nep-reviews, projecten, cijfers of feiten. Placeholders zijn herkenbaar als placeholder.
-- **Privacy:** geen tracking of cookies van derden vooraf. YouTube via een facade (`youtube-nocookie`), statistieken cookieloos.
+- **Privacy:** geen tracking of cookies van derden vooraf. video's en YouTube staan voorlopig uit (`VIDEOS_AAN`, #99); komen ze terug, dan via een facade (`youtube-nocookie`), statistieken cookieloos.
 - **Moderne HTML/CSS:**
   - design tokens als custom properties;
   - OKLCH;

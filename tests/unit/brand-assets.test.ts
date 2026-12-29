@@ -16,7 +16,6 @@ const SVGS = [
   'brand/logo/beeldmerk.svg',
   'brand/logo/beeldmerk-mono-donker.svg',
   'brand/logo/beeldmerk-mono-licht.svg',
-  'brand/logo/beeldmerk-kader.svg',
   'brand/logo/logo-horizontaal.svg',
   'brand/logo/logo-horizontaal-licht.svg',
   'brand/logo/logo-gestapeld.svg',
@@ -26,6 +25,7 @@ const SVGS = [
 const PNGS: Record<string, [number, number]> = {
   'apple-touch-icon.png': [180, 180],
   'icon-192.png': [192, 192],
+  'brand/logo/beeldmerk-1024.png': [1024, 1024],
   'icon-512.png': [512, 512],
   'icon-maskable-512.png': [512, 512],
   'brand/youtube/profiel-800.png': [800, 800],
@@ -74,21 +74,16 @@ describe('logoset', () => {
     ]);
   });
 
-  it('logobestanden gebruiken exact de paden van het beeldmerkcomponent', () => {
-    const component = readFileSync(
-      join(process.cwd(), 'src/components/brand/MerkAtZwaluwstaart.astro'),
-      'utf-8',
-    );
-    const paden = [...component.matchAll(/d="([^"]+)"/g)].map((m) => m[1]);
-    expect(paden).toHaveLength(2);
-    for (const bestand of [
-      'brand/logo/beeldmerk.svg',
-      'favicon.svg',
-      'brand/logo/logo-horizontaal.svg',
-    ]) {
-      const svg = lees(bestand).toString('utf-8');
-      for (const d of paden) expect(svg, `${bestand} wijkt af van het component`).toContain(d);
-    }
+  it('de kleurversies bevatten de houtschaaf, de eenkleurige zijn puur vector', () => {
+    const heeftSchaaf = (pad: string) =>
+      lees(pad).toString('utf-8').includes('xlink:href="data:image/png;base64,');
+    for (const pad of SVGS) expect(heeftSchaaf(pad), pad).toBe(!/mono|favicon/.test(pad));
+  });
+
+  it('wat elke bezoeker laadt blijft licht', () => {
+    expect(lees('favicon.svg').length).toBeLessThan(5_000);
+    expect(lees('brand/logo/beeldmerk-132.webp').length).toBeLessThan(12_000);
+    expect(lees('brand/logo/beeldmerk-640.webp').length).toBeLessThan(80_000);
   });
 
   it('SVG-bestanden gebruiken aria-label in plaats van een gedeelde id', () => {

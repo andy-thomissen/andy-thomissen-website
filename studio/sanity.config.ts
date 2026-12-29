@@ -5,7 +5,7 @@ import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { nlNLLocale } from '@sanity/locale-nl-nl';
 import { schemaTypes } from './schemaTypes';
-import { SINGLETONS, structuur } from './structuur';
+import { NIET_IN_NIEUW_MENU, SINGLETONS, structuur } from './structuur';
 
 export default defineConfig({
   name: 'default',
@@ -21,11 +21,11 @@ export default defineConfig({
   },
 
   document: {
-    // Bedrijfsgegevens niet in het globale "nieuw"-menu. Het sjabloon (met beginwaarden
+    // Bedrijfsgegevens en video's (#99) niet in het globale "nieuw"-menu. Het sjabloon (met beginwaarden
     // zoals het adres) blijft bestaan voor het vaste document in het menu.
     newDocumentOptions: (opties, { creationContext }) =>
       creationContext.type === 'global'
-        ? opties.filter(({ templateId }) => !SINGLETONS.includes(templateId))
+        ? opties.filter(({ templateId }) => !NIET_IN_NIEUW_MENU.includes(templateId))
         : opties,
     // Enkelvoudige documenten: niet dupliceren of verwijderen.
     actions: (acties, { schemaType }) =>
