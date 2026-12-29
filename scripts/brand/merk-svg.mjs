@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import opentype from 'opentype.js';
-import sharp from 'sharp';
 
 const require = createRequire(import.meta.url);
 
@@ -51,11 +50,6 @@ const SCHAAF_BESTAND = fileURLToPath(new URL('./schaaf.png', import.meta.url));
 const SCHAAF = { x: 8.698, y: 19.506, b: 85.692, h: 63.304 };
 const base64 = (buffer) => `data:image/png;base64,${buffer.toString('base64')}`;
 const schaafGroot = base64(readFileSync(SCHAAF_BESTAND));
-// Kleine versie voor de favicon, die elke bezoeker laadt.
-const schaafKlein = base64(
-  await sharp(SCHAAF_BESTAND).resize(128).png({ palette: true, effort: 10 }).toBuffer(),
-);
-
 const ring = (straal, dikte) => {
   const lijn = (r_, b, kleur) =>
     `<circle cx="50" cy="50" r="${r(r_)}" fill="none" stroke="${kleur}" stroke-width="${b}"/>`;
@@ -75,17 +69,29 @@ const MONO = [
   'M11.40 68.72C11.40 66.79 13.04 66.02 16.61 65.63C15.45 67.76 13.52 71.13 15.94 73.35C18.35 74.99 25.59 74.51 27.52 73.06C28.96 70.17 28.00 67.76 27.61 66.02C31.86 64.38 33.31 62.93 34.75 61.19C37.17 63.90 39.58 65.63 41.51 66.79C45.37 63.90 48.26 60.04 52.61 58.88C57.91 58.11 61.77 58.11 65.63 60.23C71.42 62.16 80.11 60.04 86.86 56.37C89.76 57.14 91.69 58.11 91.69 59.55C91.88 60.81 91.21 61.39 89.76 61.77C67.56 67.95 43.44 74.70 22.21 80.11C20.47 80.30 19.80 79.82 18.83 78.37C15.94 74.99 13.52 72.10 11.40 68.72Z',
 ];
 
+// Kleuren van knop, handvat, beitel, klep en zool in het vereenvoudigde icoon.
+const ICOON_KLEUREN = ['#d9772b', '#d9772b', '#e6ebee', '#e8c15a', '#b9b3a8'];
+
+/** Vereenvoudigd, vlak gekleurd beeldmerk voor iconen: ook op 16 px een schaaf. */
+export function icoonGroep({ x, y, hoogte }) {
+  const inhoud =
+    `<circle cx="50" cy="50" r="47" fill="${EMBLEEM.groen}" stroke="${EMBLEEM.goud}" stroke-width="6"/>` +
+    MONO.map((d, i) => `<path fill="${ICOON_KLEUREN[i]}" d="${d}"/>`).join('');
+  return `<g transform="translate(${r(x)} ${r(y)}) scale(${r(hoogte / 100, 5)})">${inhoud}</g>`;
+}
+
 /**
  * Beeldmerk als SVG-groep van `hoogte` x `hoogte`, linksboven op (x, y). Met `kleur` de
- * eenkleurige versie; `klein` gebruikt de lichte afbeelding (voor iconen).
+ * eenkleurige versie.
  */
-export function merkGroep({ x, y, hoogte, kleur, klein = false }) {
+export function merkGroep({ x, y, hoogte, kleur }) {
+  // xlink:href: ook oudere ontwerp- en kantoorprogramma's kennen dat (href alleen niet).
   const inhoud = kleur
     ? `<circle cx="50" cy="50" r="48.6" fill="none" stroke="${kleur}" stroke-width="2.4"/>` +
       `<circle cx="50" cy="50" r="45.3" fill="none" stroke="${kleur}" stroke-width="1.2"/>` +
       `<g fill="${kleur}">${MONO.map((d) => `<path d="${d}"/>`).join('')}</g>`
     : `<circle cx="50" cy="50" r="49.9" fill="${EMBLEEM.groen}"/>${ring(48.9, 2)}${ring(46, 1.8)}` +
-      `<image href="${klein ? schaafKlein : schaafGroot}" x="${SCHAAF.x}" y="${SCHAAF.y}" width="${SCHAAF.b}" height="${SCHAAF.h}"/>`;
+      `<image xlink:href="${schaafGroot}" x="${SCHAAF.x}" y="${SCHAAF.y}" width="${SCHAAF.b}" height="${SCHAAF.h}"/>`;
   return `<g transform="translate(${r(x)} ${r(y)}) scale(${r(hoogte / 100, 5)})">${inhoud}</g>`;
 }
 
@@ -118,7 +124,7 @@ export const NAAM = 'Atelier Thomissen';
 export const ONDERTITEL = 'SCHRIJNWERK & MAATMEUBELEN';
 
 export function svg({ breedte, hoogte, inhoud, titel = NAAM }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r(breedte)} ${r(hoogte)}" width="${r(breedte)}" height="${r(hoogte)}" role="img" aria-label="${titel}"><title>${titel}</title>${inhoud}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${r(breedte)} ${r(hoogte)}" width="${r(breedte)}" height="${r(hoogte)}" role="img" aria-label="${titel}"><title>${titel}</title>${inhoud}</svg>\n`;
 }
 
 export function houtnerf(breedte, hoogte, kleur) {
