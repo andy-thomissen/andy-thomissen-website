@@ -18,7 +18,7 @@ Bij de website → **Deployments / Node.js → Build settings**:
 | Output directory | `dist`                                                 |
 | Entry file       | `dist/server/entry.mjs`                                |
 
-Zonder **entry file** start de server niet. Elke push naar `main` start vanzelf een nieuwe build.
+Zonder **entry file** start de server niet. `.nvmrc` staat op dezelfde Node-versie, zodat CI test wat live draait. Elke push naar `main` start vanzelf een nieuwe build.
 
 ## Omgevingsvariabelen
 
@@ -34,6 +34,8 @@ In hPanel bij dezelfde website → **Environment variables**. Zet nooit geheimen
 | `PUBLIC_CF_BEACON_TOKEN` | statistieken (openbaar, optioneel)            | hieronder     |
 
 ## Achter de proxy
+
+De server luistert standaard op `localhost`. Geeft de site 502 of 503 terwijl de build slaagt, zet dan de omgevingsvariabele `HOST` op `0.0.0.0`.
 
 `astro.config.mjs` vertrouwt de doorgestuurde host en het protocol alleen voor `atelierthomissen.be` en `www.atelierthomissen.be` (`security.allowedDomains`). Astro weigert formulieren die van een andere website komen. De snelheidsbegrenzer leest het adres van de bezoeker uit `x-forwarded-for`.
 

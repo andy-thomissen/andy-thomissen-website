@@ -18,7 +18,7 @@ Log in op hPanel met het account van Atelier Thomissen en maak op https://hpanel
 
 GitHub → repository → **Settings → Secrets and variables → Actions → New repository secret**: naam `HOSTINGER_API_TOKEN`, met het token als waarde.
 
-Test daarna met **Actions → Deploy → Run workflow**.
+Het GitHub-account moet in hPanel gekoppeld zijn (**Account integrations**). Test daarna met **Actions → Deploy → Run workflow**.
 
 ### 3. GitHub-token voor Sanity
 

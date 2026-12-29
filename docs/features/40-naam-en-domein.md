@@ -20,7 +20,7 @@ Als Andy wil ik mijn definitieve bedrijfsnaam en domein vastleggen, zodat ik nie
 
 **Wel (wat zonder Andy kan):**
 
-- **Bevestigingsmail aan de aanvrager** (getest). Ze staat aan zodra de Cloudflare-variabele `AANVRAAG_AFZENDER` een geldige afzender op het geverifieerde domein bevat. Tot dan verandert er niets. Wat ze doet:
+- **Bevestigingsmail aan de aanvrager** (getest). Ze staat aan zodra de omgevingsvariabele `AANVRAAG_AFZENDER` een geldige afzender op het geverifieerde domein bevat. Tot dan verandert er niets. Wat ze doet:
   - de mail aan Andy komt van die afzender;
   - de aanvrager krijgt een korte bevestiging in de taal van het formulier;
   - die bevestiging gaat alleen uit na een geslaagde Turnstile-controle en als de aanvraag niet verdacht is, zodat het formulier geen relais naar vreemde adressen wordt;
@@ -28,7 +28,7 @@ Als Andy wil ik mijn definitieve bedrijfsnaam en domein vastleggen, zodat ik nie
   - ze wacht hooguit 8 s op Resend, korter dan de mail aan Andy;
   - zonder werkende Turnstile gaat er nooit een bevestiging uit; dat staat in de handleidingen;
   - een mislukte bevestiging maakt de aanvraag niet ongedaan.
-- `docs/handleidingen/domein.md`: het stappenplan van naam tot controle (kopen, Cloudflare, custom domain, www-redirect, code, workers.dev uit, Turnstile, Resend, Web Analytics).
+- `docs/handleidingen/domein.md`: het stappenplan van naam tot controle (registreren, site op het domein, diensten bijwerken, controleren, Cloudflare opruimen).
 - `docs/handleidingen/aanvraag.md`: de setup van de afzender.
 - De privacyverklaring noemt de mogelijke ontvangstbevestiging via Resend.
 
@@ -39,7 +39,7 @@ Als Andy wil ik mijn definitieve bedrijfsnaam en domein vastleggen, zodat ik nie
 - **Hosting van Cloudflare naar Hostinger (afwijking van het ontwerp, besluit van de gebruiker op 2026-12-29).** Er is al een hostingpakket met het domein bij Hostinger. Gevolgen:
   - `@astrojs/node` (standalone) in plaats van `@astrojs/cloudflare`; de Cloudflare-build kan bij Hostinger niet draaien;
   - alle pakketten worden meegebundeld (`noExternal`), zodat de server ook zonder `node_modules` start;
-  - de Engelse 404 is een on-demand route, want de Node-server kent maar één `404.html`;
+  - de Engelse 404 is een on-demand route, want de Node-server kent maar één `404.html`. Een onbekend Engels adres met een extensie (`/en/oud.html`) krijgt de Nederlandse 404;
   - de instellingen van het formulier zijn omgevingsvariabelen bij Hostinger;
   - Hostinger bouwt zelf bij elke push naar `main`. `deploy.yml` start alleen nog een build na publiceren in Sanity, met de Hostinger-CLI (vaste versie met controlesom);
   - Cloudflare blijft in gebruik voor Turnstile en eventueel Web Analytics.

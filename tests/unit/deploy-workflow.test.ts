@@ -3,7 +3,14 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { SITE_URL } from '../../src/lib/site';
 
-type Stap = { name?: string; run?: string; env?: Record<string, string> };
+type Stap = {
+  name?: string;
+  run?: string;
+  uses?: string;
+  with?: Record<string, string>;
+  'working-directory'?: string;
+  env?: Record<string, string>;
+};
 type Workflow = {
   on: Record<string, unknown>;
   concurrency: { group: string; 'cancel-in-progress': boolean };
@@ -25,13 +32,21 @@ describe('deploy-workflow (Hostinger)', () => {
     expect(wf.concurrency).toEqual({ group: 'deploy-productie', 'cancel-in-progress': false });
   });
 
-  it('geen rechten op de repository', () => {
-    expect(wf.permissions).toEqual({});
+  it('alleen leesrechten op de code', () => {
+    expect(wf.permissions).toEqual({ contents: 'read' });
+  });
+
+  it('haalt main op en publiceert vanuit die map (de CLI leest daar de repository)', () => {
+    expect(job.steps[0]).toMatchObject({
+      uses: 'actions/checkout@v7',
+      with: { ref: 'main', path: 'site' },
+    });
+    expect(job.steps[index('hostinger up')]!['working-directory']).toBe('site');
   });
 
   it('controleert de CLI, publiceert en bekijkt daarna de live site, in die volgorde', () => {
     const volgorde = [index('sha256sum --check'), index('hostinger up'), index('"$SITE_URL"')];
-    expect(volgorde).toEqual([0, 1, 2]);
+    expect(volgorde).toEqual([1, 2, 3]);
   });
 
   it('bouwt de Node-server op het juiste domein, met het juiste opstartbestand', () => {

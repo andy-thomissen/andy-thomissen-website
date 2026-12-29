@@ -12,7 +12,8 @@ concurrency:
   group: deploy-productie
   cancel-in-progress: false
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   deploy:
@@ -22,6 +23,11 @@ jobs:
     env:
       SITE_URL: https://atelierthomissen.be/
     steps:
+      # De CLI leest hieruit welke repository en branch Hostinger moet bouwen.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: site
       - name: Hostinger-CLI installeren (vaste versie, gecontroleerd)
         run: |
           bestand="hostinger-${VERSIE}-linux-amd64.tar.gz"
@@ -38,9 +44,10 @@ jobs:
             echo "::error::Het secret HOSTINGER_API_TOKEN ontbreekt. Zie docs/handleidingen/publiceren.md."
             exit 1
           fi
-          ./hostinger up --source git --domain atelierthomissen.be --type nodejs --app-type astro \
+          ../hostinger up --source git --domain atelierthomissen.be --type nodejs --app-type astro \
             --node-version 24 --package-manager pnpm --build-script build \
             --output-directory dist --entry-file dist/server/entry.mjs --yes --format json
+        working-directory: site
         env:
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
       - name: Live site bereikbaar

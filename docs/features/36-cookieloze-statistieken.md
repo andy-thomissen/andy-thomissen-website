@@ -21,7 +21,7 @@ Als Andy wil ik zien hoe mijn site gebruikt wordt zonder cookiebanner, zodat bez
 - `src/lib/statistieken.ts` (getest): het sitetoken komt bij de build uit `PUBLIC_CF_BEACON_TOKEN`. Alleen een token van 16 tot 64 letters, cijfers, `-` of `_` telt; zo kan er geen rommel in de HTML belanden. Is het token gezet maar ongeldig, dan waarschuwt de build.
 - `Basis.astro` laadt het beacon van Cloudflare alleen als er een token is.
 - De privacyverklaring (#35) noemt Cloudflare Web Analytics, met rechtsgrond, alleen als die aanstaat (`privacySecties`, getest).
-- `deploy.yml` geeft de GitHub-variabele `CF_BEACON_TOKEN` door aan de build.
+- Het token staat sinds de verhuizing naar Hostinger (#40) als omgevingsvariabele `PUBLIC_CF_BEACON_TOKEN` in hPanel (`docs/handleidingen/hosting.md`).
 - E2e: zonder token geen beacon, geen verzoek naar Cloudflare Insights, geen cookies.
 - Een stappenplan in `docs/handleidingen/hosting.md`.
 

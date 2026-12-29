@@ -28,7 +28,13 @@ export default defineConfig({
   // eigen domein. Nodig voor de controle op de herkomst van formulieren.
   security: { allowedDomains: [{ hostname: HOST }, { hostname: `www.${HOST}` }] },
   // Alle pakketten meebundelen: de server draait dan ook zonder node_modules.
-  vite: { ssr: { noExternal: true } },
+  vite: {
+    ssr: { noExternal: true },
+    // Expliciete browserdoelen voor de CSS. Zonder doel voegt de verkleiner
+    // `animation-timeline` samen in `animation`, wat browsers niet begrijpen: dan vallen
+    // alle scroll-animaties stil (bewaakt door de e2e-tests).
+    build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] },
+  },
   integrations: [seo({ site: SITE_URL })],
   // Fonts worden zelf gehost vanuit npm-pakketten (geen Google Fonts, geen tracking).
   // Astro genereert passende fallbacks (size-adjust) tegen layoutverschuiving.

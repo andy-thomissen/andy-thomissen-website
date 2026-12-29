@@ -25,7 +25,9 @@ Het adres staat in de code in `SITE_URL` (`src/lib/site.ts`) en in `.github/work
 ## 4. Controleren
 
 - `https://atelierthomissen.be/` opent, `http://` en `www.` verwijzen door.
-- Een testaanvraag: komt de mail aan, en krijgt de aanvrager een bevestiging? Een foutmelding 403 "Cross-site" betekent dat de proxy het protocol niet doorgeeft (`x-forwarded-proto`).
+- Een testaanvraag: komt de mail aan, en krijgt de aanvrager een bevestiging?
+- **Proxy (ontwikkelaar):** `curl -X POST -H 'Origin: https://atelierthomissen.be' -F naam=x https://atelierthomissen.be/aanvraag/` moet status 422 geven. Bij 403 geeft de proxy `x-forwarded-proto` niet door en kunnen oudere browsers het formulier niet versturen.
+- **Spamrem (ontwikkelaar):** controleer of Hostinger een zelf meegestuurde `x-forwarded-for` overschrijft. Zo niet, pas dan `src/lib/aanvraag/ip.ts` aan, anders is de limiet per adres te omzeilen.
 
 ## 5. Cloudflare opruimen
 
