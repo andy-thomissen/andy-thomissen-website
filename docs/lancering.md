@@ -4,9 +4,9 @@ Voor #42. Loop deze lijst af vóór `VOOR_LANCERING` op `false` gaat. Een deel b
 
 ## 1. Vooraf afgerond
 
-- [ ] **Domein** live op atelierthomissen.be, `SITE_URL` aangepast (#40, `docs/handleidingen/domein.md`). **Automatisch:** de lanceringstest faalt zolang `SITE_URL` het workers.dev-adres is.
+- [ ] **Domein** live op atelierthomissen.be, `SITE_URL` aangepast (#40, `docs/handleidingen/domein.md`). **Automatisch:** de lanceringstest faalt als `SITE_URL` geen definitief https-adres is.
 - [ ] **Formulier** ingesteld: Resend, Turnstile en de eigen afzender (`docs/handleidingen/aanvraag.md`).
-- [ ] **Statistieken** aan (`CF_BEACON_TOKEN`, `docs/handleidingen/hosting-cloudflare.md`).
+- [ ] **Statistieken** aan (`PUBLIC_CF_BEACON_TOKEN`, `docs/handleidingen/hosting.md`).
 
 ## 2. Content (Andy)
 
@@ -21,7 +21,7 @@ Voor #42. Loop deze lijst af vóór `VOOR_LANCERING` op `false` gaat. Een deel b
 
 - [ ] Privacyverklaring juridisch nagelezen, bewaartermijn ingevuld (#35), en de conceptmelding leeg gemaakt (`concept: ''` in `src/lib/i18n/juridisch.ts`). **Automatisch:** de lanceringstest (`src/lib/lancering.test.ts`) faalt zolang er een placeholder tussen haken of een conceptmelding in staat.
 - [ ] Colofon met KBO-nummer (komt uit de Bedrijfsgegevens).
-- [ ] Voorwaarden van de gratis lagen opnieuw gecontroleerd: Cloudflare Workers, Sanity, Resend (`docs/handleidingen/hosting-cloudflare.md`, `docs/handleidingen/sanity.md`).
+- [ ] Voorwaarden van de gratis lagen opnieuw gecontroleerd: Cloudflare (Turnstile, Web Analytics), Sanity, Resend (`docs/handleidingen/hosting.md`, `docs/handleidingen/sanity.md`).
 
 ## 4. Techniek
 
@@ -36,7 +36,7 @@ Voor #42. Loop deze lijst af vóór `VOOR_LANCERING` op `false` gaat. Een deel b
 - [ ] **Structured data:** de home, een dienst, een project en de FAQ door de Rich Results Test (https://search.google.com/test/rich-results), zonder fouten.
 - [ ] **Sitemap:** `https://atelierthomissen.be/sitemap-index.xml` bevat de pagina's in NL en EN, ook het aanvraagformulier (dat voegt de build na de lancering zelf toe).
 - [ ] **robots.txt en llms.txt** openen; ze noemen het eigen domein.
-- [ ] **Block AI bots** staat uit in Cloudflare.
+- [ ] Geen blokkering van AI-crawlers in hPanel (`docs/handleidingen/hosting.md`).
 
 ## 5. Na de lancering
 

@@ -1,6 +1,8 @@
 # Publiceren: van Sanity naar de live site
 
-Andy klikt in de Studio op **Publiceren**. Sanity stuurt dan een seintje (webhook) naar GitHub, en GitHub Actions bouwt de site opnieuw en zet hem op Cloudflare. Binnen enkele minuten staat de wijziging live. Een merge naar `main` gaat langs dezelfde weg, nadat CI groen is. Er wordt alleen gedeployd als CI op de actuele `main` geslaagd is. Is CI nog bezig, dan slaat de run over en volgt de deploy automatisch zodra CI klaar is (met de nieuwste content).
+Andy klikt in de Studio op **Publiceren**. Sanity stuurt dan een seintje (webhook) naar GitHub, en GitHub Actions laat Hostinger de site opnieuw bouwen. Binnen enkele minuten staat de wijziging live.
+
+Een merge naar `main` bouwt Hostinger zelf, via de koppeling met GitHub. Merge daarom alleen als CI groen is: Hostinger wacht niet op CI.
 
 De workflow staat in `.github/workflows/deploy.yml`. De runs zijn te zien op GitHub onder **Actions → Deploy**.
 
@@ -8,23 +10,15 @@ De workflow staat in `.github/workflows/deploy.yml`. De runs zijn te zien op Git
 
 Deze stappen vragen inloggen op de accounts van Andy.
 
-### 1. Cloudflare-API-token
+### 1. Hostinger-API-token
 
-1. Ga in het Cloudflare-dashboard naar **My Profile → API Tokens → Create Token**.
-2. Kies het sjabloon **Edit Cloudflare Workers**. Beperk het bij "Account Resources" tot het account van Andy. Let op: dit sjabloon geeft meer dan alleen Workers-scripts (onder meer ook KV en routes). Dat is bewust voor het gemak: welke rechten `cf deploy` minimaal nodig heeft, is niet uitgezocht. Wilt u het strakker, maak dan een eigen token met _Account → Workers Scripts: Edit_, en voeg alleen de rechten toe die een mislukte deploy in zijn foutmelding noemt.
-3. Kopieer het token. Het wordt maar één keer getoond.
-4. Het account-ID staat op de overzichtspagina van het account (rechts, "Account ID").
+Log in op hPanel met het account van Atelier Thomissen en maak op https://hpanel.hostinger.com/profile/api een token aan. Het wordt maar één keer getoond. Het token geeft toegang tot het hele Hostinger-account: deel het nergens anders dan in stap 2.
 
-### 2. GitHub-secrets
+### 2. GitHub-secret
 
-Vanuit de repo, met `gh` ingelogd als andy-thomissen. Elk commando vraagt om de waarde, zodat die niet in de shellgeschiedenis belandt:
+GitHub → repository → **Settings → Secrets and variables → Actions → New repository secret**: naam `HOSTINGER_API_TOKEN`, met het token als waarde.
 
-```sh
-gh secret set CLOUDFLARE_API_TOKEN
-gh secret set CLOUDFLARE_ACCOUNT_ID
-```
-
-Test daarna met **Actions → Deploy → Run workflow**.
+Het GitHub-account moet in hPanel gekoppeld zijn (**Account integrations**). Test daarna met **Actions → Deploy → Run workflow**.
 
 ### 3. GitHub-token voor Sanity
 
@@ -63,5 +57,5 @@ Test: publiceer een kleine wijziging. Onder **Actions → Deploy** start dan een
 ## Onderhoud
 
 - **Token verlopen** (de webhook geeft 401 in het Attempts log): maak een nieuw token (stap 3) en vervang de `Authorization`-header in de webhook.
-- **Cloudflare-token vervangen:** maak een nieuw token (stap 1) en zet het opnieuw met `gh secret set CLOUDFLARE_API_TOKEN`.
-- **Eigen domein (#40):** pas `SITE_URL` in `src/lib/site.ts` en in `deploy.yml` aan. Een test bewaakt dat ze gelijk blijven.
+- **Hostinger-token vervangen:** maak een nieuw token (stap 1), vervang het secret (stap 2) en trek het oude in.
+- **Hostinger-CLI bijwerken:** pas in `deploy.yml` de versie en de controlesom (`SHA256`) samen aan.

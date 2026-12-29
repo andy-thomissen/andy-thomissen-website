@@ -1,0 +1,11 @@
+---
+// Onbekende Engelse adressen: de server kent maar één 404.html (Nederlands), dus de Engelse
+// 404 draait on-demand. Bestaande pagina's gaan altijd voor.
+import NietGevonden from '../../components/paginas/NietGevonden.astro';
+
+export const prerender = false;
+
+Astro.response.status = 404;
+---
+
+<NietGevonden taal="en" />

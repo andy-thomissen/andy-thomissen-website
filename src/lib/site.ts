@@ -1,7 +1,7 @@
 export const SITE_NAME = 'Atelier Thomissen';
 
-/** Publieke basis-URL. Tijdelijk het workers.dev-adres; wordt atelierthomissen.be bij #40. */
-export const SITE_URL = 'https://andy-thomissen-website.andy-thomissen.workers.dev';
+/** Publieke basis-URL (#40). */
+export const SITE_URL = 'https://atelierthomissen.be';
 
 /**
  * Zolang de site niet gelanceerd is (#42), staan alle pagina's op noindex en toont de

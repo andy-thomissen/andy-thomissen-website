@@ -1,6 +1,6 @@
 # Atelier Thomissen: website
 
-Website van Andy Thomissen, schrijnwerker in Veldwezelt (Lanaken, Belgisch Limburg). De site is gebouwd met **Astro** (statische HTML, sterk voor SEO en GEO). Later komen **Sanity** (CMS) en hosting op **Cloudflare** erbij.
+Website van Andy Thomissen, schrijnwerker in Veldwezelt (Lanaken, Belgisch Limburg). De site is gebouwd met **Astro** (statische HTML, sterk voor SEO en GEO). De content komt uit **Sanity** (CMS) en de site draait als Node.js-app bij **Hostinger** (`docs/handleidingen/hosting.md`).
 
 Het volledige ontwerp staat in [`docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`](docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md). De backlog staat op het [GitHub-projectbord](https://github.com/users/andy-thomissen/projects/1).
 

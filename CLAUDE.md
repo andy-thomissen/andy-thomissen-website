@@ -8,12 +8,12 @@ Volledig ontwerp, de bindende bron bij twijfel: `docs/superpowers/specs/2026-12-
 
 ## Randvoorwaarden
 
-- **Stack:** Astro (statisch gegenereerd; server-side alleen waar nodig, zoals het aanvraagformulier via een Cloudflare Worker-endpoint) + Sanity (headless CMS, gratis laag), hosting op Cloudflare (Workers met static assets, gratis laag).
+- **Stack:** Astro (statisch gegenereerd; server-side alleen waar nodig, zoals het aanvraagformulier, via de Node-adapter) + Sanity (headless CMS, gratis laag), hosting als Node.js-app bij Hostinger, in het eigen account van Atelier Thomissen (sinds #40; zie `docs/handleidingen/hosting.md`).
 - **Talen:** Nederlands op `/`, Engels op `/en/`. Claude schrijft de Engelse vertaling mee, Andy leest na. Geen Frans.
 - **Aanspreekvorm (Vlaanderen):** websiteteksten in de **u/uw-vorm**, nooit je/jij. De gij-vorm alleen in gesproken content (YouTube, social). Tone of voice: `docs/brand/merk.md`.
 - **Sanity Studio** (`studio/`, aparte workspace) is zelf React. Dat is geaccepteerd, maar schrijf daar alleen schema's en configuratie in TypeScript, geen eigen React-componenten. Zie `docs/handleidingen/sanity.md`.
 - **Frameworks:** **geen React** in de website, nooit. Is er voor interactiviteit echt een UI-framework nodig, gebruik dan Vue (`@astrojs/vue`). Liever Astro met vanilla TypeScript.
-- **Bedrijfsgegevens:** merknaam **Atelier Thomissen** ("schrijnwerk & maatmeubelen"), domein atelierthomissen.be (nog te registreren), Kiezelweg 216, 3620 Veldwezelt (Lanaken), België.
+- **Bedrijfsgegevens:** merknaam **Atelier Thomissen** ("schrijnwerk & maatmeubelen"), domein atelierthomissen.be (registratie nog te bevestigen), Kiezelweg 216, 3620 Veldwezelt (Lanaken), België.
 - **Kosten:** vaste kosten blijven zo dicht mogelijk bij nul. Voeg geen betaalde diensten toe zonder akkoord.
 
 ## Commando's

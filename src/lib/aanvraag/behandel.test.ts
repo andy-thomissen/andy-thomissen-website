@@ -127,7 +127,7 @@ describe('behandelAanvraag met mailconfiguratie (#31)', () => {
   });
   it('te veel aanvragen van hetzelfde adres: 429', async () => {
     const begrenzer = new Snelheidsbegrenzer(1, 600_000);
-    const metIp = () => post({}, { 'cf-connecting-ip': '1.2.3.4' });
+    const metIp = () => post({}, { 'x-forwarded-for': '1.2.3.4' });
     expect((await behandelAanvraag(metIp(), 'nl', env, NU, { fetcher, begrenzer })).status).toBe(
       303,
     );
@@ -150,7 +150,7 @@ describe('behandelAanvraag met mailconfiguratie (#31)', () => {
   it('spam: geen mail en de begrenzer telt niet mee', async () => {
     verzonden.length = 0;
     const begrenzer = new Snelheidsbegrenzer(1, 600_000);
-    const ip = { 'cf-connecting-ip': '9.9.9.9' };
+    const ip = { 'x-forwarded-for': '9.9.9.9' };
     await behandelAanvraag(post({ hp: 'spam' }, ip), 'nl', env, NU, { fetcher, begrenzer });
     expect(verzonden).toHaveLength(0);
     expect(

@@ -89,7 +89,7 @@ export async function verstuurViaResend(
       signal: AbortSignal.timeout(20_000),
     });
     if (!antwoord.ok) {
-      // Alleen status en foutnaam loggen (zichtbaar in Cloudflare → Workers → Logs):
+      // Alleen status en foutnaam loggen (zichtbaar in de runtime-logs in hPanel):
       // geen sleutel, geen adressen, geen inhoud van de aanvraag.
       const fout = (await antwoord.json().catch(() => ({}))) as { name?: string };
       console.error(
