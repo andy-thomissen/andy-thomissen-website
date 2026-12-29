@@ -104,15 +104,25 @@ export function controleerLancering(inhoud: Pick<Inhoud, 'voorbeeld'>, voorLance
   }
 }
 
+/** Zonder video's (VIDEOS_AAN): ook wat er nog in Sanity staat, komt niet op de site. */
+export function zonderVideos(inhoud: Inhoud): Inhoud {
+  return {
+    ...inhoud,
+    videos: [],
+    instellingen: { ...inhoud.instellingen, youtubeKanaal: null },
+    projecten: inhoud.projecten.map((p) => ({ ...p, video: null })),
+  };
+}
+
 let cache: Promise<Inhoud> | undefined;
 
 /** De content van deze build (één keer opgehaald, gedeeld door alle pagina's). */
 export function inhoud(): Promise<Inhoud> {
   cache ??= Promise.all([import('../sanity/client'), import('../site')])
-    .then(async ([{ sanity }, { VOOR_LANCERING }]) => {
+    .then(async ([{ sanity }, { VOOR_LANCERING, VIDEOS_AAN }]) => {
       const geladen = await laadInhoud((query) => sanity.fetch(query));
       controleerLancering(geladen, VOOR_LANCERING);
-      return geladen;
+      return VIDEOS_AAN ? geladen : zonderVideos(geladen);
     })
     .catch((fout: unknown) => {
       // Een mislukte poging niet bewaren (bijvoorbeeld een netwerkfout in astro dev).

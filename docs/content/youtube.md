@@ -1,5 +1,7 @@
 # YouTube en de website laten samenwerken (checklist voor Andy)
 
+> Voorlopig niet van toepassing: video's en YouTube staan uit (#99).
+
 Het kanaal en de website versterken elkaar: kijkers worden klant via de site, en bezoekers van de site worden abonnee. Dat lukt het best als ze consequent naar elkaar verwijzen.
 
 ## Eenmalig

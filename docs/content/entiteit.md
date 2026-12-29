@@ -19,7 +19,6 @@ De website haalt deze gegevens uit de Studio (Bedrijfsgegevens). Verander ze daa
 ## Op deze plekken dezelfde gegevens gebruiken
 
 - [ ] **Google Bedrijfsprofiel** (business.google.com): naam, adres, telefoon, website, een passende categorie uit de keuzelijst van Google (bijvoorbeeld "Schrijnwerker" of "Meubelmaker"), en openingstijden of "op afspraak". Voeg echte foto's van het werk toe. (Aanmelden: #41)
-- [ ] **YouTube-kanaal:** de kanaalnaam, de link naar de website in "Over", en hetzelfde adres en dezelfde gemeente in de beschrijving.
 - [ ] **Instagram en Facebook** (als die er zijn): dezelfde naam, de link naar de website en dezelfde plaats.
 - [ ] **KBO (Kruispuntbank van Ondernemingen):** de naam en het adres van de vestiging zoals hierboven.
 - [ ] **Bing Places** (bingplaces.com): het Google-profiel kan geïmporteerd worden. Bing is een belangrijke bron voor sommige AI-zoekfuncties. (#41)
@@ -29,4 +28,4 @@ De website haalt deze gegevens uit de Studio (Bedrijfsgegevens). Verander ze daa
 
 1. Eerst de Studio (Bedrijfsgegevens) bijwerken en publiceren.
 2. Daarna alle plekken hierboven nalopen.
-3. Profielen die erbij komen (YouTube, Instagram, Google), ook in de Studio toevoegen bij "Andere profielen". Dan verwijst de site ernaar (`sameAs`) en weten zoekmachines dat ze bij hetzelfde bedrijf horen.
+3. Profielen die erbij komen (Instagram, Facebook, Google), ook in de Studio toevoegen bij "Andere profielen". Dan verwijst de site ernaar (`sameAs`) en weten zoekmachines dat ze bij hetzelfde bedrijf horen.

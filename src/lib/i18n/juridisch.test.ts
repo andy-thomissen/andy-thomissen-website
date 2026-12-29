@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { JURIDISCH, privacySecties } from './juridisch';
+import { VIDEOS_AAN } from '../site';
 
 const vorm = (secties: { alineas: string[]; lijst?: string[]; link?: unknown }[]) =>
   secties.map((s) => [s.alineas.length, s.lijst?.length ?? 0, Boolean(s.link)]);
@@ -38,6 +39,9 @@ describe('juridische teksten', () => {
       expect(t).toMatch(/Hostinger: hosting/);
       expect(t).not.toMatch(/Cloudflare: hosting/);
     }
+  });
+  it('noemt YouTube niet zolang video’s uit staan', () => {
+    if (!VIDEOS_AAN) expect(JSON.stringify(JURIDISCH)).not.toMatch(/youtube|google/i);
   });
   it('NL in de u-vorm, nooit je/jij', () => {
     expect(JSON.stringify(JURIDISCH.nl)).not.toMatch(/\b(je|jij|jouw)\b/i);

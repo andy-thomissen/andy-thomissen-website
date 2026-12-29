@@ -86,6 +86,7 @@ export const project = defineType({
       title: 'Bijbehorende video (optioneel)',
       type: 'reference',
       to: [{ type: 'video' }],
+      hidden: true, // Video's staan voorlopig uit (#99).
     }),
     defineField({ name: 'seo', type: 'seo' }),
   ],

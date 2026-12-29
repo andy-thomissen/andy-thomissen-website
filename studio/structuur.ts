@@ -3,10 +3,10 @@ import type { StructureResolver } from 'sanity/structure';
 
 export const SINGLETONS = ['siteInstellingen'];
 
+// Video's staan voorlopig uit (#99); het documenttype blijft bestaan.
 const LIJSTEN: [string, string][] = [
   ['project', 'Projecten'],
   ['dienst', 'Diensten'],
-  ['video', 'Video’s'],
   ['faqItem', 'Veelgestelde vragen'],
   ['review', 'Reviews'],
   ['regio', 'Regio’s'],

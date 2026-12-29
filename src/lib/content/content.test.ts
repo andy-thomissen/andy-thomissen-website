@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { ROUTES, pagina, detailPad } from './routes';
-import { laadInhoud } from './inhoud';
+import { laadInhoud, zonderVideos } from './inhoud';
 import { beeldVan } from './weergave';
 import { VOORBEELD } from './voorbeeld-inhoud';
 import { isVertaald } from '../sanity/taal';
@@ -41,6 +41,19 @@ describe('laadInhoud', () => {
     const inhoud = await laadInhoud(async () => []);
     expect(inhoud.reviews).toEqual([]);
     expect(inhoud.videos).toEqual([]);
+  });
+  it('zonderVideos: geen video of kanaal, ook niet als Sanity ze nog heeft', async () => {
+    const video = { _id: 'v', titel: null, youtube: 'dQw4w9WgXcQ' } as never;
+    const basis = await laadInhoud(async () => []);
+    const uit = zonderVideos({
+      ...basis,
+      videos: [video],
+      instellingen: { ...VOORBEELD.instellingen, youtubeKanaal: 'https://www.youtube.com/@x' },
+      projecten: [{ ...VOORBEELD.projecten[0]!, video }],
+    });
+    expect(uit.videos).toEqual([]);
+    expect(uit.instellingen.youtubeKanaal).toBeNull();
+    expect(uit.projecten.map((p) => p.video)).toEqual([null]);
   });
   it('bedrijfsgegevens: uit Sanity, anders het bekende adres', async () => {
     const leeg = await laadInhoud(async () => []);

@@ -4,7 +4,7 @@
 // schermen staat het gewoon in de kop (container query).
 import Beeldmerk from '../brand/Beeldmerk.astro';
 import Taalwisselaar from './Taalwisselaar.astro';
-import { SITE_NAME } from '../../lib/site';
+import { SITE_NAME, VIDEOS_AAN } from '../../lib/site';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
 import type { Alternatieven } from '../../lib/i18n/alternatieven';
@@ -22,7 +22,7 @@ const huidig = Astro.url.pathname;
 const ITEMS: [Route, string][] = [
   ['diensten', teksten.navDiensten],
   ['projecten', teksten.navProjecten],
-  ['videos', teksten.navVideos],
+  ...(VIDEOS_AAN ? [['videos', teksten.navVideos] as [Route, string]] : []),
   ['overAndy', teksten.navOverAndy],
   ['contact', teksten.navContact],
 ];

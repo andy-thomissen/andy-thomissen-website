@@ -12,7 +12,7 @@ Voor #42. Loop deze lijst af vóór `VOOR_LANCERING` op `false` gaat. Een deel b
 
 - [ ] Echte diensten, projecten, veelgestelde vragen en de pagina's "Over Andy" en "Werkwijze" in NL en EN (#17, #27, #34). **Automatisch:** de build faalt na de lancering zolang er voorbeeldinhoud op de site staat.
 - [ ] Echte foto's in plaats van de tijdelijke voorbeeldbeelden.
-- [ ] Bedrijfsgegevens compleet: telefoon, e-mail, ondernemingsnummer (KBO), werkgebied (nu staat er een voorbeeldzin), YouTube-kanaal en andere profielen.
+- [ ] Bedrijfsgegevens compleet: telefoon, e-mail, ondernemingsnummer (KBO), werkgebied (nu staat er een voorbeeldzin) en eventuele profielen.
 - [ ] Teksten nagelezen door Andy, ook de Engelse vertaling.
 - [ ] De budgetbanden en termijnen in het aanvraagformulier kloppen met hoe Andy werkt.
 - [ ] De stappen op de pagina Werkwijze kloppen.
@@ -41,5 +41,4 @@ Voor #42. Loop deze lijst af vóór `VOOR_LANCERING` op `false` gaat. Een deel b
 ## 5. Na de lancering
 
 - [ ] Aanmelden bij Google Search Console, Bing en het Google Bedrijfsprofiel (#41, `docs/content/zoekmachines.md`).
-- [ ] YouTube-kanaal: link naar de site, en de checklist voor beschrijvingen (`docs/content/youtube.md`).
 - [ ] Na een week: Search Console nakijken op fouten en indexering.

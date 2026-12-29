@@ -34,7 +34,6 @@ const PADEN = [
   '/projecten/',
   // /projecten/dienst/<dienst>/ is een gefilterd overzicht, geen projectdetail.
   ...eersteDetail('projecten', ['dienst']),
-  '/videos/',
   '/over-andy/',
   '/werkwijze/',
   '/veelgestelde-vragen/',
