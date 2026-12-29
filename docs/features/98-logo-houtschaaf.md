@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/98
 - Epic: merk
 - Ontwerp: `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md`, sectie 6; vervangt het logo uit #7
-- Status: in uitvoering
+- Status: afgerond
 
 ## User story
 

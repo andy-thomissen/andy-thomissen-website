@@ -3,7 +3,7 @@
 - Issue: https://github.com/andy-thomissen/andy-thomissen-website/issues/99
 - Epic: paginas
 - Ontwerp: wijkt bewust af van `docs/superpowers/specs/2026-12-12-andy-thomissen-website-design.md` (video's, #22, #26 en #39), op verzoek van de gebruiker (2026-12-29)
-- Status: in uitvoering
+- Status: afgerond
 
 ## User story
 

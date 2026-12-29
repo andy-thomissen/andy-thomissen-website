@@ -29,7 +29,11 @@ test.describe('overgangen en scroll-animaties', () => {
     test.skip(!ondersteund, 'geen scroll-driven animations: alles is meteen zichtbaar');
     const sectie = page.locator('.onthul').last();
     const dekking = () => sectie.evaluate((el) => Number(getComputedStyle(el).opacity));
-    expect(await dekking()).toBeLessThan(0.5);
+    // De scroll-tijdlijn is pas actief nadat de browser een beeld heeft getekend.
+    await page.evaluate(
+      () => new Promise((klaar) => requestAnimationFrame(() => requestAnimationFrame(klaar))),
+    );
+    await expect.poll(dekking).toBeLessThan(0.5);
     await sectie.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect.poll(dekking).toBe(1);
   });
