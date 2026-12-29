@@ -53,7 +53,7 @@ describe('deploy-workflow (Hostinger)', () => {
     const run = job.steps[index('hostinger up')]!.run;
     expect(run).toContain(`--domain ${new URL(SITE_URL).hostname} `);
     expect(run).toContain('--source git');
-    expect(run).toContain('--entry-file dist/server/entry.mjs');
+    expect(run).toContain('--entry-file server/entry.mjs');
   });
 
   it('alleen de publicatiestap krijgt het Hostinger-token', () => {
