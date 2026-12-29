@@ -38,6 +38,8 @@ Voorstel, op basis van het contentplan. Andy schrapt of vult aan:
 - [ ] Buitenschrijnwerk (ramen, deuren)
 - [ ] Restauratie
 
+**Na te lezen (#106):** er staan voorlopige teksten bij de eerste vijf diensten, geschreven door Claude. Andy bevestigt of de werkwijze klopt: eerst zelf opmeten, de treden van een trap vooraf uitrekenen, kabels en leidingen in het ontwerp meenemen, bestaande trappen bekleden, en vooraf de ondergrond van een wand bekijken. Ook de vier nieuwe veelgestelde vragen (schrijnwerker of meubelmaker, houtsoort, fineer, onderhoud) leest Andy na.
+
 Per dienst:
 
 - **In het kort:** twee à drie zinnen over wat hij doet, voor wie, en waar.

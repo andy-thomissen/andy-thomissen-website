@@ -44,7 +44,7 @@ const kruimels = [
 
 <Basis
   taal={taal}
-  titel={titel}
+  titel={filter ? titel : p.seoTitel}
   beschrijving={filter ? p.gefilterdBeschrijving(filter.titel) : p.beschrijving}
   alternatieven={filter ? filter.alternatieven : alternatievenVan('projecten')}
   kruimels={kruimels}
