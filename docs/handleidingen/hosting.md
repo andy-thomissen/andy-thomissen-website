@@ -16,7 +16,7 @@ Bij de website → **Deployments / Node.js → Build settings**:
 | Package manager  | pnpm                                                   |
 | Build command    | `pnpm run build`                                       |
 | Output directory | `dist`                                                 |
-| Entry file       | `dist/server/entry.mjs`                                |
+| Entry file       | `server/entry.mjs` (vanaf de uitvoermap `dist`)        |
 
 Zonder **entry file** start de server niet. `.nvmrc` staat op dezelfde Node-versie, zodat CI test wat live draait. Elke push naar `main` start vanzelf een nieuwe build.
 
