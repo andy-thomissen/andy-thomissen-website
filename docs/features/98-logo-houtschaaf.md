@@ -30,6 +30,8 @@ Als Andy wil ik de houtschaaf uit mijn visitekaartje en gevelbord als logo, zoda
 
 - **Foto van de schaaf, nagetekende cirkel.** De cirkel op het beeld was licht ovaal en het handvat raakte de ring. De schaaf staat daarom iets kleiner in een zuivere cirkel.
 - **Eenkleurige versie** als vector, met dezelfde contouren, voor stempel en gravure. De variant met vierkant kader vervalt: de ringen zijn het kader.
+- **De favicon is een vlak getekende versie** met dezelfde contouren. De foto was op 16 px een vlek.
+- **Herkomst van de foto:** op de klem staan onleesbare letters. Andy gaat na waar het beeld vandaan komt, vóór groot drukwerk of een merkregistratie.
 - **Lichte WebP-bestanden op de site,** want het beeldmerk is geen kleine vectorvorm meer. In de kop is het 44 px in plaats van 36 px, zodat de schaaf herkenbaar blijft.
 - **De aangeleverde beelden staan niet in Git:** er staan een telefoonnummer en ondernemingsnummer op.
 - **De conceptpagina** (`/brand/logo-concepten/`, noindex) blijft als archief van #7.

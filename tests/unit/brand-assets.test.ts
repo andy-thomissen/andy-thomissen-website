@@ -76,12 +76,12 @@ describe('logoset', () => {
 
   it('de kleurversies bevatten de houtschaaf, de eenkleurige zijn puur vector', () => {
     const heeftSchaaf = (pad: string) =>
-      lees(pad).toString('utf-8').includes('href="data:image/png;base64,');
-    for (const pad of SVGS) expect(heeftSchaaf(pad), pad).toBe(!pad.includes('mono'));
+      lees(pad).toString('utf-8').includes('xlink:href="data:image/png;base64,');
+    for (const pad of SVGS) expect(heeftSchaaf(pad), pad).toBe(!/mono|favicon/.test(pad));
   });
 
   it('wat elke bezoeker laadt blijft licht', () => {
-    expect(lees('favicon.svg').length).toBeLessThan(20_000);
+    expect(lees('favicon.svg').length).toBeLessThan(5_000);
     expect(lees('brand/logo/beeldmerk-132.webp').length).toBeLessThan(12_000);
     expect(lees('brand/logo/beeldmerk-640.webp').length).toBeLessThan(80_000);
   });

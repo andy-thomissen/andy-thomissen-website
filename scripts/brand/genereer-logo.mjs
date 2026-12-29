@@ -10,6 +10,7 @@ import {
   KLEUREN,
   EMBLEEM,
   merkGroep,
+  icoonGroep,
   r,
   FRAUNCES,
   INTER,
@@ -80,10 +81,10 @@ function youtubeBanner() {
 }
 
 /** Vierkant vlak in het groen van het embleem, met het beeldmerk gecentreerd. */
-function opGroen(maat, hoogte, klein = false) {
+function opGroen(maat, hoogte) {
   const inhoud =
     `<rect width="${maat}" height="${maat}" fill="${EMBLEEM.groen}"/>` +
-    merkGroep({ x: (maat - hoogte) / 2, y: (maat - hoogte) / 2, hoogte, klein });
+    merkGroep({ x: (maat - hoogte) / 2, y: (maat - hoogte) / 2, hoogte });
   return svg({ breedte: maat, hoogte: maat, inhoud });
 }
 
@@ -157,12 +158,12 @@ schrijf(
 const favicon = svg({
   breedte: 100,
   hoogte: 100,
-  inhoud: merkGroep({ x: 0, y: 0, hoogte: 100, klein: true }),
+  inhoud: icoonGroep({ x: 0, y: 0, hoogte: 100 }),
 });
 schrijf('favicon.svg', favicon);
 const icoPngs = [];
 for (const maat of [16, 32, 48]) {
-  const data = await sharp(Buffer.from(beeldmerk()), { density: 400 })
+  const data = await sharp(Buffer.from(favicon), { density: 400 })
     .resize(maat, maat)
     .png()
     .toBuffer();
