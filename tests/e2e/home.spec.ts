@@ -33,9 +33,9 @@ for (const [taal, pad, cta] of [
       if ((await reviews.count()) === 0) await expect(page.locator('#reviews')).toHaveCount(0);
     });
 
-    test('melding "in opbouw" bij voorbeeldinhoud', async ({ page }) => {
+    test('geen algemene melding "in opbouw" bij gepubliceerde inhoud', async ({ page }) => {
       await page.goto(pad);
-      await expect(page.locator('.in-opbouw')).toBeVisible();
+      await expect(page.locator('.in-opbouw')).toHaveCount(0);
     });
   });
 }
