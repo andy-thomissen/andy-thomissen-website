@@ -123,8 +123,12 @@ export function tekstPad(font, tekst, grootte, { spatiering = 0 } = {}) {
 export const NAAM = 'Atelier Thomissen';
 export const ONDERTITEL = 'SCHRIJNWERK & MAATMEUBELEN';
 
+/** Titels komen uit het CMS: een & of aanhalingsteken maakt de SVG anders ongeldig. */
+const xml = (tekst) =>
+  tekst.replace(/[&<>"]/g, (t) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[t]);
+
 export function svg({ breedte, hoogte, inhoud, titel = NAAM }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${r(breedte)} ${r(hoogte)}" width="${r(breedte)}" height="${r(hoogte)}" role="img" aria-label="${titel}"><title>${titel}</title>${inhoud}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${r(breedte)} ${r(hoogte)}" width="${r(breedte)}" height="${r(hoogte)}" role="img" aria-label="${xml(titel)}"><title>${xml(titel)}</title>${inhoud}</svg>\n`;
 }
 
 export function houtnerf(breedte, hoogte, kleur) {
