@@ -7,7 +7,7 @@ export const SITE_URL = 'https://atelierthomissen.be';
  * Zolang de site niet gelanceerd is (#42), staan alle pagina's op noindex en toont de
  * site een melding "in opbouw" als er voorbeeldinhoud op staat.
  */
-export const VOOR_LANCERING = true;
+export const VOOR_LANCERING = false;
 
 /**
  * Video's en het YouTube-kanaal staan voorlopig uit (#99). Weer aanzetten: op `true`, en
