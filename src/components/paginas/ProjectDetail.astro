@@ -88,7 +88,7 @@ const heeftGegevens = materialen.length > 0 || doc.afmetingen || doc.plaats || d
     { naam: titel, pad: alternatieven[taal]! },
   ]}
 >
-  <article class="pagina">
+  <article class="pagina" data-inhoud={isVoorbeeld(doc) ? 'voorbeeld' : 'echt'}>
     <Paginakop titel={titel} kicker={overzicht.titel}>
       {samenvatting && (
         <div class="in-het-kort">

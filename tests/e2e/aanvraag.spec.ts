@@ -12,7 +12,7 @@ async function vulIn(page: Page, extra: Record<string, string> = {}) {
   await page.getByLabel('Naam').fill('Voorbeeldnaam');
   await page.getByLabel('E-mailadres').fill(extra.email ?? 'dev@example.com');
   if (extra.toestemming !== 'nee') {
-    await page.getByLabel(/Ik ga ermee akkoord/).check();
+    await page.getByLabel(/Ik heb kennisgenomen/).check();
   }
 }
 
@@ -109,7 +109,7 @@ test.describe('aanvraagformulier: gedrag', () => {
     await page.locator('form').evaluate((f) => f.setAttribute('novalidate', ''));
     await page.getByRole('button', { name: 'Aanvraag versturen' }).click();
     await expect(page.locator('#fouten')).toBeFocused();
-    await expect(page.getByLabel(/Ik ga ermee akkoord/)).toBeChecked();
+    await expect(page.getByLabel(/Ik heb kennisgenomen/)).toBeChecked();
   });
 
   test('nooit gecachet en ook bereikbaar zonder slash', async ({ page, request }) => {

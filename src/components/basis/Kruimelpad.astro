@@ -57,6 +57,11 @@ const data = {
       list-style: none;
       padding: 0;
     }
+    li {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overflow-wrap: anywhere;
+    }
     li:not(:last-child)::after {
       content: '/' / '';
       margin-inline-start: var(--ruimte-2xs);

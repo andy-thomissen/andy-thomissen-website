@@ -9,9 +9,9 @@ const nl = {
     'Vraag een meubel of interieur op maat aan bij Atelier Thomissen. Beschrijf wat u zoekt en voeg eventueel foto’s of een schets toe.',
   kicker: 'Aanvraag',
   intro:
-    'Beschrijf wat u zoekt. Hoe meer Andy weet, hoe beter hij kan inschatten wat mogelijk is. Velden zonder “(optioneel)” zijn verplicht.',
+    'Beschrijf wat u zoekt. Hoe meer Andy weet, hoe beter hij kan inschatten wat mogelijk is. Een aanvraag is vrijblijvend en verplicht u niet tot aankoop. Velden zonder “(optioneel)” zijn verplicht.',
   nietActief:
-    'Dit formulier wordt nog ingericht en verstuurt op dit moment nog geen aanvragen. Probeer het binnenkort opnieuw.',
+    'Dit formulier verstuurt op dit moment nog geen aanvragen. Neem voor een vrijblijvende offerte rechtstreeks contact op via e-mail of telefoon.',
   nietVerzonden:
     'Uw aanvraag kon niet verzonden worden. Probeer het later opnieuw; uw tekst staat nog in het formulier, maar kies eventuele bijlagen opnieuw.',
   teGroot: 'De bijlagen zijn samen te groot (hooguit 15 MB). Kies kleinere of minder bestanden.',
@@ -60,7 +60,7 @@ const nl = {
   telefoon: 'Telefoon',
   toestemming: 'Privacy',
   toestemmingLabel:
-    'Ik ga ermee akkoord dat Atelier Thomissen mijn gegevens gebruikt om mijn aanvraag te beantwoorden.',
+    'Ik heb kennisgenomen van de privacyverklaring. Atelier Thomissen gebruikt mijn gegevens om mijn aanvraag te beantwoorden.',
   privacyLink: 'Lees de privacyverklaring',
   verstuur: 'Aanvraag versturen',
   fouten: {
@@ -74,7 +74,7 @@ const nl = {
   } satisfies Record<Fout, string>,
   foutVeld: {
     email: { ongeldig: 'Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.be.' },
-    toestemming: { verplicht: 'Vink dit aan om uw aanvraag te kunnen versturen.' },
+    toestemming: { verplicht: 'Bevestig dat u kennis hebt genomen van de privacyverklaring.' },
   } as Partial<Record<Veld, Partial<Record<Fout, string>>>>,
   bedankt: {
     titel: 'Bedankt voor uw aanvraag',
@@ -92,9 +92,9 @@ const en: AanvraagTeksten = {
     'Request bespoke furniture or interiors from Atelier Thomissen. Describe what you are looking for and add photos or a sketch if you like.',
   kicker: 'Request',
   intro:
-    'Describe what you are looking for. The more Andy knows, the better he can judge what is possible. Fields without “(optional)” are required.',
+    'Describe what you are looking for. The more Andy knows, the better he can judge what is possible. A request is non-binding and does not commit you to a purchase. Fields without “(optional)” are required.',
   nietActief:
-    'This form is still being set up and does not send requests yet. Please try again soon.',
+    'This form does not currently send requests. For a non-binding quote, please contact us directly by email or telephone.',
   nietVerzonden:
     'Your request could not be sent. Please try again later; your text is still in the form, but please choose any attachments again.',
   teGroot: 'The attachments are too large in total (at most 15 MB). Choose smaller or fewer files.',
@@ -142,7 +142,8 @@ const en: AanvraagTeksten = {
   email: 'Email address',
   telefoon: 'Phone',
   toestemming: 'Privacy',
-  toestemmingLabel: 'I agree that Atelier Thomissen uses my details to respond to my request.',
+  toestemmingLabel:
+    'I have read the privacy statement. Atelier Thomissen uses my details to respond to my request.',
   privacyLink: 'Read the privacy statement',
   verstuur: 'Send request',
   fouten: {
@@ -156,7 +157,7 @@ const en: AanvraagTeksten = {
   },
   foutVeld: {
     email: { ongeldig: 'Please enter a valid email address, for example name@example.com.' },
-    toestemming: { verplicht: 'Please tick this box to send your request.' },
+    toestemming: { verplicht: 'Please confirm that you have read the privacy statement.' },
   },
   bedankt: {
     titel: 'Thank you for your request',

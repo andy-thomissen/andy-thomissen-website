@@ -12,8 +12,8 @@ Als bezoeker wil ik weten wat er met mijn gegevens gebeurt en wie achter de site
 ## Acceptatiecriteria
 
 - [x] Privacyverklaring NL/EN (formulier, YouTube-facade; analytics volgt met #36, dat de tekst bijwerkt)
-- [ ] Colofon met KBO-nummer, adres en contact (adres en contact staan er; het KBO-nummer verschijnt zodra Andy het invult)
-- [x] Tekst als concept; Andy eindverantwoordelijk, advies om juridisch te laten nalezen
+- [x] Colofon met KBO-nummer, bevestigd btw-nummer, adres en contact (bedrijfsgegevens in Sanity)
+- [x] Privacytekst bijgewerkt na akkoord van Andy; juridische nalezing blijft aanbevolen.
 
 ## Scope
 
@@ -30,7 +30,14 @@ Als bezoeker wil ik weten wat er met mijn gegevens gebeurt en wie achter de site
 - Links naar privacy en colofon in de voet. Het formulier linkte al naar de privacyverklaring.
 - Teksten in `src/lib/i18n/juridisch.ts`.
 
-## Keuzes
+## Afwerking op 31 december 2026
+
+- Andy bevestigde maximaal 12 maanden na het laatste contact voor aanvragen zonder opdracht en het actieve btw-nummer BE 1042.172.156. De bewaartermijn geldt ook voor de mailbox; verwijdering moet organisatorisch gebeuren.
+- Duidelijk privacycontact, onderscheid tussen noodzakelijke beveiliging en niet-noodzakelijke tracering, voorwaardelijke dienstverleners, en verwijzing naar verkoopsvoorwaarden in het colofon.
+- Het formulier vermeldt dat de aanvraag vrijblijvend is, vraagt kennisname in plaats van toestemming als rechtsgrond en toont een contactlink zolang verzending niet actief is.
+- Echte e-mailverzending en ontvangstbevestiging blijven afhankelijk van Hostinger/Resend/Turnstile en moeten nog end-to-end worden getest; de lanceringspoort blijft actief.
+
+## Oorspronkelijke keuzes (historiek)
 
 - **Concepttekst:** op de privacypagina staat zichtbaar "Concept van 13 december 2026". Andy is eindverantwoordelijk; het advies is de tekst juridisch te laten nalezen vóór de lancering (#42).
 - **Alleen echte verwerkingen:** de verklaring noemt precies wat de site doet, niet meer. Komt er iets bij (bijvoorbeeld een nieuwsbrief), dan moet de verklaring mee.
