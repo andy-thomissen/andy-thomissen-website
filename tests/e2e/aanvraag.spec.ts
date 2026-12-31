@@ -40,6 +40,7 @@ test.describe('aanvraagformulier (zonder JavaScript)', () => {
   }) => {
     await page.goto('/aanvraag/');
     await expect(page.locator('.melding')).toContainText('nog geen aanvragen');
+    await expect(page.locator('.in-opbouw')).toHaveCount(0);
   });
 
   test('fouten: pagina komt terug met overzicht, meldingen per veld en ingevulde waarden', async ({

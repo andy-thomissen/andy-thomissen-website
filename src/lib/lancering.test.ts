@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { lanceringsBlokkades } from './lancering';
 import { SITE_URL, VOOR_LANCERING } from './site';
 import { JURIDISCH } from './i18n/juridisch';
+import { controleerLancering } from './content/inhoud';
 
 const klaar = {
   siteUrl: 'https://atelierthomissen.be',
@@ -39,6 +40,12 @@ describe('lanceringspoort (#42)', () => {
     expect(lanceringsBlokkades({ ...klaar, concept: 'Concept van ...' }).join()).toMatch(
       /concept/i,
     );
+  });
+
+  it('voorbeeldinhoud blijft een blokkade voor de definitieve lancering', () => {
+    expect(() => controleerLancering({ voorbeeld: ['faq'] }, true)).not.toThrow();
+    expect(() => controleerLancering({ voorbeeld: ['faq'] }, false)).toThrow(/faq/);
+    expect(() => controleerLancering({ voorbeeld: [] }, false)).not.toThrow();
   });
 
   // De echte poort: zodra VOOR_LANCERING op false staat, faalt deze test tot alles klaar is.
