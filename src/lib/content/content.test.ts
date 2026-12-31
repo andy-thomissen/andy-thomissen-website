@@ -6,15 +6,22 @@ import { VOORBEELD } from './voorbeeld-inhoud';
 import { VIDEOS_AAN } from '../site';
 import { isVertaald } from '../sanity/taal';
 
-// Sanity met een video en een kanaal, om te bewaken dat inhoud() ze eruit filtert (#99).
+// Gesimuleerde complete publicatie met een video en kanaal, zodat de VIDEOS_AAN-test
+// ook na lancering de echte lanceringspoort doorloopt (#99, #42).
 vi.mock('../sanity/client', () => ({
   sanity: {
-    fetch: async (query: string) =>
-      query.includes('_type == "video"]')
-        ? [{ _id: 'v', titel: null, youtube: 'dQw4w9WgXcQ' }]
-        : query.includes('siteInstellingen')
-          ? { bedrijfsnaam: 'X', youtubeKanaal: 'https://www.youtube.com/@x' }
-          : [],
+    fetch: async (query: string) => {
+      const { VOORBEELD } = await import('./voorbeeld-inhoud');
+      if (query.startsWith('*[_type == "video"'))
+        return [{ _id: 'v', titel: null, youtube: 'dQw4w9WgXcQ' }];
+      if (query.includes('siteInstellingen'))
+        return { bedrijfsnaam: 'X', youtubeKanaal: 'https://www.youtube.com/@x' };
+      if (query.startsWith('*[_type == "dienst"')) return VOORBEELD.diensten;
+      if (query.startsWith('*[_type == "project"')) return VOORBEELD.projecten;
+      if (query.startsWith('*[_type == "faqItem"')) return VOORBEELD.faq;
+      if (query.startsWith('*[_type == "pagina"')) return VOORBEELD.paginas;
+      return [];
+    },
   },
 }));
 
@@ -57,6 +64,7 @@ describe('laadInhoud', () => {
   });
   it('inhoud() volgt de schakelaar VIDEOS_AAN', async () => {
     const site = await siteInhoud();
+    expect(site.voorbeeld).toEqual([]);
     expect(site.videos).toHaveLength(VIDEOS_AAN ? 1 : 0);
     expect(Boolean(site.instellingen.youtubeKanaal)).toBe(VIDEOS_AAN);
   });
