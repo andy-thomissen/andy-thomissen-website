@@ -108,8 +108,19 @@ const aanvraag = pagina('aanvraag', taal);
       justify-content: space-between;
       gap: var(--ruimte-s);
       padding: var(--ruimte-xs) var(--kantlijn);
-      border-block-end: var(--rand-dun) solid var(--kleur-rand);
-      background: var(--kleur-achtergrond);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 50;
+      border-block-end: var(--rand-dun) solid
+        color-mix(in oklch, var(--kleur-rand) 60%, transparent);
+      background: color-mix(in oklch, var(--kleur-achtergrond) 96%, transparent);
+      backdrop-filter: blur(14px) saturate(1.4);
+    }
+    .merkteken {
+      transition: rotate var(--duur-traag) var(--easing-veer);
+    }
+    .merklink:hover .merkteken {
+      rotate: -14deg;
     }
     .merklink {
       display: inline-flex;
@@ -193,7 +204,40 @@ const aanvraag = pagina('aanvraag', taal);
       gap: var(--ruimte-l);
     }
     .menu::backdrop {
-      background: color-mix(in oklch, var(--kleur-tekst) 40%, transparent);
+      background: color-mix(in oklch, var(--kleur-diep) 55%, transparent);
+      backdrop-filter: blur(4px);
+    }
+    /* Het menu schuift binnen; de regels volgen kort na elkaar. */
+    @media (prefers-reduced-motion: no-preference) {
+      .menu:popover-open {
+        animation: menu-in var(--duur-normaal) var(--easing-uit);
+      }
+      .menu:popover-open li {
+        animation: regel-in var(--duur-traag) var(--easing-uit) backwards;
+      }
+      .menu:popover-open li:nth-child(2) {
+        animation-delay: 100ms;
+      }
+      .menu:popover-open li:nth-child(3) {
+        animation-delay: 150ms;
+      }
+      .menu:popover-open li:nth-child(4) {
+        animation-delay: 200ms;
+      }
+      .menu:popover-open li:nth-child(5) {
+        animation-delay: 250ms;
+      }
+    }
+    @keyframes menu-in {
+      from {
+        translate: 100% 0;
+      }
+    }
+    @keyframes regel-in {
+      from {
+        opacity: 0;
+        translate: var(--ruimte-m) 0;
+      }
     }
     .hoofdmenu ul {
       display: grid;

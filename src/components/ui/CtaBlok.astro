@@ -1,6 +1,7 @@
 ---
 // Oproep tot actie in een donkere sectie: kop, tekst (slot) en één knop.
 import Knop from './Knop.astro';
+import Houtnerf from '../beweging/Houtnerf.astro';
 
 interface Props {
   titel: string;
@@ -13,6 +14,7 @@ const kopId = `${id}-titel`;
 ---
 
 <section class="cta donker" aria-labelledby={kopId}>
+  <Houtnerf />
   <div class="binnen">
     <h2 id={kopId}>{titel}</h2>
     <div class="tekst">
@@ -28,10 +30,13 @@ const kopId = `${id}-titel`;
       container-type: inline-size;
       background: var(--kleur-achtergrond);
       color: var(--kleur-tekst);
-      border-radius: var(--radius-l);
-      padding: var(--ruimte-xl) var(--kantlijn);
+      position: relative;
+      overflow: clip;
+      border-radius: var(--radius-xl);
+      padding: var(--ruimte-2xl) var(--ruimte-m);
     }
     .binnen {
+      position: relative;
       display: grid;
       justify-items: start;
       gap: var(--ruimte-s);

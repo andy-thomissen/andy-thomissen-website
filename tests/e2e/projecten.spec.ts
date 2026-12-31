@@ -70,3 +70,20 @@ test('project linkt naar zijn dienst en naar andere projecten', async ({ page })
   expect(await page.locator('section:has(#gerelateerd) .kaart').count()).toBeGreaterThan(0);
   expect(await page.locator(`section:has(#gerelateerd) a[href="${eerste}"]`).count()).toBe(0);
 });
+
+test('de hele projectkaart is klikbaar, ook bovenaan de foto', async ({ page }) => {
+  await page.goto('/projecten/');
+  const kaart = page.locator('.kaartraster .kaart').first();
+  const href = await kaart.locator('.titel a').getAttribute('href');
+  await kaart.scrollIntoViewIfNeeded();
+  const raak = await kaart.evaluate((el) => {
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const vak = el.getBoundingClientRect();
+    const boven = Math.max(vak.top, 100) + 30;
+    return document
+      .elementFromPoint(vak.left + vak.width / 2, boven)
+      ?.closest('a')
+      ?.getAttribute('href');
+  });
+  expect(raak).toBe(href);
+});

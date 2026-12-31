@@ -1,0 +1,72 @@
+---
+// Decoratieve houtnerf: jaarringen die om een kwast heen buigen. Berekend bij de build,
+// dus geen afbeelding en geen script. Schuift heel licht mee bij het scrollen.
+// Gebruik: als eerste kind van een ouder met `position: relative`.
+const [B, H, KX, KY] = [1200, 600, 880, 250];
+const lijnen = Array.from({ length: 25 }, (_, i) => {
+  const y0 = -30 + i * 27;
+  const kant = y0 < KY ? -1 : 1;
+  const nabij = Math.exp(-Math.abs(y0 - KY) / 150);
+  const punten = Array.from({ length: 41 }, (_, j) => {
+    const x = (j * B) / 40;
+    const bocht = kant * 78 * nabij * Math.exp(-(((x - KX) / 190) ** 2));
+    const golf = 9 * Math.sin(x / 210 + i * 0.35) + 4 * Math.sin(x / 83 + i * 1.7);
+    return `${x} ${(y0 + bocht + golf).toFixed(1)}`;
+  });
+  return `M${punten.join('L')}`;
+}).join('');
+const kwast = [12, 26, 42, 58].map((r) => ({ rx: r * 1.7, ry: r }));
+---
+
+<div class="houtnerf" aria-hidden="true">
+  <svg viewBox={`0 0 ${B} ${H}`} preserveAspectRatio="xMidYMid slice">
+    <path d={lijnen}></path>
+    {kwast.map((k) => (
+      <ellipse cx={KX} cy={KY} rx={k.rx} ry={k.ry} />
+    ))}
+  </svg>
+</div>
+
+<style>
+  @layer componenten {
+    .houtnerf {
+      position: absolute;
+      inset: 0;
+      overflow: clip;
+      pointer-events: none;
+      color: color-mix(in oklch, var(--kleur-merk) 24%, transparent);
+      mask-image: linear-gradient(to right, transparent 25%, black 80%);
+    }
+    /* Op een telefoon loopt de tekst over de nerf heen: dan een stuk zachter. */
+    @media (width < 40rem) {
+      .houtnerf {
+        opacity: 0.6;
+      }
+    }
+    svg {
+      position: absolute;
+      inset: -10% 0;
+      inline-size: 100%;
+      block-size: 120%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+    }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        svg {
+          animation: nerf linear both;
+          animation-timeline: view();
+        }
+      }
+    }
+    @keyframes nerf {
+      from {
+        translate: 0 7%;
+      }
+      to {
+        translate: 0 -7%;
+      }
+    }
+  }
+</style>

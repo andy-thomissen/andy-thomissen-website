@@ -56,7 +56,7 @@ const nl: Juridisch = {
           'Cloudflare: wanneer de spambescherming Turnstile is ingeschakeld, ontvangt Cloudflare op de formulierpagina technische gegevens zoals uw IP-adres.',
           'Resend: zodra de formuliermail is geconfigureerd, verzendt deze dienst uw aanvraag en, indien mogelijk, de ontvangstbevestiging. Resend houdt verzendlogs bij.',
           'Onze e-maildienst en, bij opdrachten, onze boekhouder of andere noodzakelijke dienstverleners: uitsluitend voor communicatie, uitvoering, administratie of wettelijke verplichtingen.',
-          'OpenStreetMap: pas als u zelf op “kaart laden” klikt, laadt de kaart van de OpenStreetMap Foundation en ontvangt die uw IP-adres.',
+          'OpenStreetMap: de kaart op de contactpagina staat op onze eigen website en stuurt niets door. Pas als u zelf doorklikt naar openstreetmap.org, ontvangt de OpenStreetMap Foundation uw IP-adres.',
         ],
       },
       {
@@ -68,7 +68,7 @@ const nl: Juridisch = {
       {
         kop: 'Cookies',
         alineas: [
-          'De website plaatst zelf geen cookies en gebruikt geen advertentietrackers. Indien de spambescherming is ingeschakeld, kan deze strikt noodzakelijke beveiligingstechnologie gebruiken om misbruik te voorkomen. Externe kaarten worden pas geladen wanneer u daarvoor kiest. Niet-noodzakelijke cookies of vergelijkbare tracering mogen alleen na voorafgaande toestemming worden ingeschakeld.',
+          'De website plaatst zelf geen cookies en gebruikt geen advertentietrackers. Indien de spambescherming is ingeschakeld, kan deze strikt noodzakelijke beveiligingstechnologie gebruiken om misbruik te voorkomen. Niet-noodzakelijke cookies of vergelijkbare tracering mogen alleen na voorafgaande toestemming worden ingeschakeld.',
         ],
       },
       {
@@ -144,7 +144,7 @@ const en: Juridisch = {
           'Cloudflare: when Turnstile spam protection is enabled, Cloudflare receives technical data such as your IP address on the form page.',
           'Resend: once form email is configured, this service sends your request and, where possible, the receipt confirmation. Resend keeps sending logs.',
           'Our email service and, for commissioned work, our accountant or other necessary service providers: solely for communication, performance, administration or legal obligations.',
-          'OpenStreetMap: only when you click “load map” yourself does the map load from the OpenStreetMap Foundation, which then receives your IP address.',
+          'OpenStreetMap: the map on the contact page is hosted on our own website and passes nothing on. Only when you click through to openstreetmap.org yourself does the OpenStreetMap Foundation receive your IP address.',
         ],
       },
       {
@@ -156,7 +156,7 @@ const en: Juridisch = {
       {
         kop: 'Cookies',
         alineas: [
-          'The website sets no cookies of its own and uses no advertising trackers. If spam protection is enabled, it may use strictly necessary security technology to prevent abuse. External maps load only when you choose to load them. Non-essential cookies or similar tracking may only be enabled with prior consent.',
+          'The website sets no cookies of its own and uses no advertising trackers. If spam protection is enabled, it may use strictly necessary security technology to prevent abuse. Non-essential cookies or similar tracking may only be enabled with prior consent.',
         ],
       },
       {
