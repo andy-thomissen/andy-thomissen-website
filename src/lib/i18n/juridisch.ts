@@ -1,7 +1,6 @@
-// Privacyverklaring en colofon (#35). CONCEPT: Andy is eindverantwoordelijk; juridisch
-// laten nalezen is aangeraden. Alleen verwerkingen die de site echt doet: komt er iets
-// bij (zoals statistieken in #36), dan moet deze tekst mee.
-// `{adres}` in een alinea wordt vervangen door het adres uit de bedrijfsgegevens.
+// Privacyverklaring en colofon (#35). Andy is eindverantwoordelijk; juridisch
+// laten nalezen is aangeraden. Wijzigingen in gegevensverwerking vereisen een tekstupdate.
+// `{adres}` en `{email}` worden vervangen door de bedrijfsgegevens.
 import type { Taal } from './talen';
 
 export interface Sectie {
@@ -26,26 +25,26 @@ const nl: Juridisch = {
   privacy: {
     titel: 'Privacyverklaring',
     beschrijving: 'Hoe Atelier Thomissen omgaat met uw persoonsgegevens.',
-    concept: 'Concept van 29 december 2026. Deze tekst wordt nog nagelezen en kan wijzigen.',
+    concept: '',
     secties: [
       {
         kop: 'Wie is verantwoordelijk?',
         alineas: [
-          'Atelier Thomissen (Andy Thomissen), {adres}, is verantwoordelijk voor de verwerking van uw persoonsgegevens via deze website. In deze verklaring betekent "wij" Atelier Thomissen. Onze contactgegevens staan op de contactpagina en in het colofon.',
+          'Atelier Thomissen (Andy Thomissen), {adres}, is verantwoordelijk voor de verwerking van uw persoonsgegevens via deze website. In deze verklaring betekent "wij" Atelier Thomissen. Voor privacyvragen en de uitoefening van uw rechten kunt u ons bereiken via {email}. De overige contactgegevens staan in het colofon. Deze verklaring is bijgewerkt op 31 december 2026.',
         ],
       },
       {
         kop: 'Welke gegevens, waarom en op welke grond?',
         alineas: [
-          'Als u het aanvraagformulier gebruikt, verwerken wij wat u invult: uw naam, e-mailadres, eventueel uw telefoonnummer, uw plaats en land, de soort opdracht, de omschrijving, eventuele afmetingen, uw budget en gewenste termijn, en de foto’s of schetsen die u meestuurt. Wij gebruiken die gegevens alleen om uw aanvraag te beantwoorden en, als u dat wenst, een offerte te maken. De grond daarvoor is dat u ons zelf vraagt om stappen te zetten vóór een eventuele overeenkomst (artikel 6, lid 1, b AVG).',
-          'Om het formulier tegen spam te beschermen, verwerken wij bij het versturen ook technische gegevens, zoals uw IP-adres. Dat gebeurt op grond van ons gerechtvaardigd belang om misbruik te voorkomen (artikel 6, lid 1, f AVG). Het IP-adres wordt alleen kort in het geheugen gehouden en niet opgeslagen.',
-          'Het invullen van het formulier is vrijwillig. Zonder naam, e-mailadres en omschrijving kunnen wij uw aanvraag niet beantwoorden. Wij nemen geen beslissingen op basis van geautomatiseerde verwerking of profilering.',
+          'Als u het aanvraagformulier gebruikt, verwerken wij wat u invult: uw naam, e-mailadres, eventueel uw telefoonnummer, uw plaats en land, de soort opdracht, de omschrijving, eventuele afmetingen, uw budget en gewenste termijn, en de foto’s of schetsen die u meestuurt. Wij gebruiken deze gegevens, en de gegevens die u ons rechtstreeks per e-mail of telefoon verstrekt, om uw aanvraag te beantwoorden, een offerte op te stellen en een eventuele opdracht uit te voeren (artikel 6, lid 1, b AVG). Voor andere contactvragen en voor het behandelen van klachten is ons gerechtvaardigd belang het beantwoorden en afhandelen van uw bericht (artikel 6, lid 1, f AVG).',
+          'Om het formulier tegen spam te beschermen, verwerken wij bij het versturen ook technische gegevens, zoals uw IP-adres. Dat gebeurt op grond van ons gerechtvaardigd belang om misbruik te voorkomen (artikel 6, lid 1, f AVG). De website houdt voor de aanvraagbeperking IP-adressen en verzendtijden tijdelijk in het servergeheugen bij; de gegevens verdwijnen bij opruiming of een serverherstart. De website bewaart de aanvragen niet in een databank. Bij uw bezoek verwerken de hosting- en beeldleveranciers ook technische gegevens voor de levering, veiligheid en beschikbaarheid van de website (artikel 6, lid 1, f AVG).',
+          'Het invullen van het formulier is vrijwillig. Zonder naam, e-mailadres, plaats, soort opdracht en omschrijving kunt u het online formulier niet versturen; u kunt ons ook rechtstreeks bereiken. Wij nemen geen beslissingen op basis van geautomatiseerde verwerking of profilering.',
         ],
       },
       {
         kop: 'Hoe lang bewaren wij ze?',
         alineas: [
-          'De website zelf slaat uw aanvraag niet op: die wordt rechtstreeks per e-mail naar ons gestuurd. Wij bewaren die e-mail zolang dat nodig is om uw aanvraag en een eventuele opdracht af te handelen, en daarna alleen zolang de wet dat vraagt (bijvoorbeeld de boekhoudplicht). Aanvragen die niet tot een opdracht leiden, verwijderen wij uiterlijk na [termijn nog te bepalen].',
+          'Wanneer het formulier actief is, wordt uw aanvraag rechtstreeks per e-mail naar ons gestuurd. Aanvragen die niet tot een opdracht leiden, verwijderen wij uiterlijk 12 maanden na het laatste contact, tenzij langer bewaren nodig is voor een wettelijke verplichting of een concreet geschil. Bij een opdracht bewaren wij gegevens zolang dat nodig is voor de uitvoering, wettelijke garantie, administratie en eventuele rechtsvorderingen. Wettelijk verplichte administratie bewaren wij gedurende de toepasselijke wettelijke termijnen (artikel 6, lid 1, c AVG). Technische loggegevens worden bewaard volgens de instellingen en noodzakelijke termijnen van de betrokken dienstverleners.',
         ],
       },
       {
@@ -53,27 +52,29 @@ const nl: Juridisch = {
         alineas: ['Voor deze website werken wij met de volgende dienstverleners:'],
         lijst: [
           'Hostinger: hosting van de website. Daarbij verwerkt Hostinger technische gegevens zoals uw IP-adres.',
-          'Cloudflare: op de pagina van het aanvraagformulier laadt de spambescherming Turnstile van Cloudflare; daarbij ontvangt Cloudflare technische gegevens zoals uw IP-adres.',
-          'Resend: het versturen van uw aanvraag per e-mail naar ons, en eventueel van een ontvangstbevestiging naar u. Resend bewaart verzonden e-mails een beperkte tijd in zijn eigen logboek.',
+          'Sanity: beheer en levering van websitebeelden via een CDN; daarbij kan Sanity technische gegevens zoals uw IP-adres ontvangen.',
+          'Cloudflare: wanneer de spambescherming Turnstile is ingeschakeld, ontvangt Cloudflare op de formulierpagina technische gegevens zoals uw IP-adres.',
+          'Resend: zodra de formuliermail is geconfigureerd, verzendt deze dienst uw aanvraag en, indien mogelijk, de ontvangstbevestiging. Resend houdt verzendlogs bij.',
+          'Onze e-maildienst en, bij opdrachten, onze boekhouder of andere noodzakelijke dienstverleners: uitsluitend voor communicatie, uitvoering, administratie of wettelijke verplichtingen.',
           'OpenStreetMap: pas als u zelf op “kaart laden” klikt, laadt de kaart van de OpenStreetMap Foundation en ontvangt die uw IP-adres.',
         ],
       },
       {
         kop: 'Gegevens buiten de Europese Unie',
         alineas: [
-          'Cloudflare en Resend zijn Amerikaanse bedrijven. Waar uw gegevens buiten de Europese Economische Ruimte worden verwerkt, gebeurt dat met de waarborgen die de AVG daarvoor voorziet, zoals het EU-VS Data Privacy Framework of de standaardcontractbepalingen van de Europese Commissie.',
+          'Dienstverleners zoals Cloudflare, Sanity en Resend kunnen gegevens buiten de Europese Economische Ruimte verwerken. Bij dergelijke doorgiften gelden de waarborgen van de AVG, bijvoorbeeld een toepasselijk adequaatheidsbesluit of standaardcontractbepalingen van de Europese Commissie. U kunt bij ons informatie en een kopie van de toepasselijke waarborgen opvragen via {email}.',
         ],
       },
       {
         kop: 'Cookies',
         alineas: [
-          'Deze website plaatst zelf geen cookies en gebruikt geen tracking of advertentienetwerken. Daarom is er geen cookiemelding.',
+          'De website plaatst zelf geen cookies en gebruikt geen advertentietrackers. Indien de spambescherming is ingeschakeld, kan deze strikt noodzakelijke beveiligingstechnologie gebruiken om misbruik te voorkomen. Externe kaarten worden pas geladen wanneer u daarvoor kiest. Niet-noodzakelijke cookies of vergelijkbare tracering mogen alleen na voorafgaande toestemming worden ingeschakeld.',
         ],
       },
       {
         kop: 'Uw rechten',
         alineas: [
-          'U hebt het recht om uw gegevens in te zien, te laten verbeteren of te laten verwijderen, de verwerking te laten beperken, bezwaar te maken tegen de verwerking en uw gegevens over te laten dragen. Neem daarvoor contact op via de gegevens op de contactpagina. Wij antwoorden binnen een maand.',
+          'U hebt het recht om uw gegevens in te zien, te laten verbeteren of te laten verwijderen, de verwerking te laten beperken, bezwaar te maken tegen de verwerking en uw gegevens over te laten dragen. Deze rechten gelden onder de voorwaarden van de AVG. Neem contact op via {email}. Wij antwoorden binnen een maand; bij een complexe aanvraag kan de wettelijke verlenging gelden, waarover wij u tijdig informeren.',
           'Bent u het niet eens met hoe wij met uw gegevens omgaan, dan kunt u een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel.',
         ],
         link: {
@@ -112,26 +113,26 @@ const en: Juridisch = {
   privacy: {
     titel: 'Privacy statement',
     beschrijving: 'How Atelier Thomissen handles your personal data.',
-    concept: 'Draft of 29 December 2026. This text is still being reviewed and may change.',
+    concept: '',
     secties: [
       {
         kop: 'Who is responsible?',
         alineas: [
-          'Atelier Thomissen (Andy Thomissen), {adres}, is responsible for processing your personal data through this website. In this statement, "we" means Atelier Thomissen. Our contact details are on the contact page and in the legal notice.',
+          'Atelier Thomissen (Andy Thomissen), {adres}, is responsible for processing your personal data through this website. In this statement, "we" means Atelier Thomissen. For privacy enquiries and to exercise your rights, contact us at {email}. Other contact details are in the legal notice. This statement was updated on 31 December 2026.',
         ],
       },
       {
         kop: 'Which data, why and on what basis?',
         alineas: [
-          'If you use the request form, we process what you enter: your name, email address, optionally your phone number, your town and country, the type of project, the description, any dimensions, your budget and preferred timeframe, and any photos or sketches you send. We use this data only to respond to your request and, if you wish, to prepare a quote. The legal basis is that you ask us to take steps before a possible agreement (Article 6(1)(b) GDPR).',
-          'To protect the form against spam, we also process technical data when you send it, such as your IP address. We do this on the basis of our legitimate interest in preventing abuse (Article 6(1)(f) GDPR). The IP address is only held briefly in memory and is not stored.',
-          'Filling in the form is voluntary. Without a name, email address and description we cannot answer your request. We do not take decisions based on automated processing or profiling.',
+          'If you use the request form, we process what you enter: your name, email address, optionally your phone number, your town and country, the type of project, the description, any dimensions, your budget and preferred timeframe, and any photos or sketches you send. We use this data, and information you provide directly by email or telephone, to answer your request, prepare a quote and carry out any resulting commission (Article 6(1)(b) GDPR). For other enquiries and complaints, our legitimate interest is responding to and handling your message (Article 6(1)(f) GDPR).',
+          'To protect the form against spam, we also process technical data when you send it, such as your IP address. We do this on the basis of our legitimate interest in preventing abuse (Article 6(1)(f) GDPR). For rate limiting, the website keeps IP addresses and request times temporarily in server memory; the data is removed during cleanup or a server restart. The website does not store requests in a database. Hosting and image providers also process technical data when you visit, to deliver, secure and maintain the website (Article 6(1)(f) GDPR).',
+          'Filling in the form is voluntary. Without a name, email address, location, project type and description you cannot submit the online form; you can also contact us directly. We do not take decisions based on automated processing or profiling.',
         ],
       },
       {
         kop: 'How long do we keep it?',
         alineas: [
-          'The website itself does not store your request: it is sent directly to us by email. We keep that email as long as needed to handle your request and any resulting commission, and after that only as long as required by law (for example accounting obligations). Requests that do not lead to a commission are deleted after no more than [period to be decided].',
+          'When the form is active, your request is sent directly to us by email. Requests that do not lead to a commission are deleted no later than 12 months after the last contact, unless longer retention is needed for a legal obligation or a specific dispute. For commissioned work, data is kept as long as necessary for performance, statutory warranties, administration and potential legal claims. Records required by law are kept for the applicable statutory periods (Article 6(1)(c) GDPR). Technical logs are retained according to the settings and necessary retention periods of the relevant service providers.',
         ],
       },
       {
@@ -139,27 +140,29 @@ const en: Juridisch = {
         alineas: ['For this website we work with the following service providers:'],
         lijst: [
           'Hostinger: hosting of the website. Hostinger processes technical data such as your IP address for this.',
-          'Cloudflare: on the request form page, Cloudflare’s Turnstile spam protection loads; Cloudflare then receives technical data such as your IP address.',
-          'Resend: sending your request to us by email, and possibly a confirmation of receipt to you. Resend keeps sent emails in its own log for a limited time.',
+          'Sanity: management and delivery of website images via a CDN; Sanity may receive technical data such as your IP address.',
+          'Cloudflare: when Turnstile spam protection is enabled, Cloudflare receives technical data such as your IP address on the form page.',
+          'Resend: once form email is configured, this service sends your request and, where possible, the receipt confirmation. Resend keeps sending logs.',
+          'Our email service and, for commissioned work, our accountant or other necessary service providers: solely for communication, performance, administration or legal obligations.',
           'OpenStreetMap: only when you click “load map” yourself does the map load from the OpenStreetMap Foundation, which then receives your IP address.',
         ],
       },
       {
         kop: 'Data outside the European Union',
         alineas: [
-          'Cloudflare and Resend are American companies. Where your data is processed outside the European Economic Area, this is done with the safeguards provided by the GDPR, such as the EU-US Data Privacy Framework or the European Commission’s standard contractual clauses.',
+          'Providers such as Cloudflare, Sanity and Resend may process data outside the European Economic Area. Such transfers are subject to GDPR safeguards, for example an applicable adequacy decision or European Commission standard contractual clauses. You may request details and a copy of the applicable safeguards at {email}.',
         ],
       },
       {
         kop: 'Cookies',
         alineas: [
-          'This website sets no cookies of its own and uses no tracking or advertising networks. That is why there is no cookie notice.',
+          'The website sets no cookies of its own and uses no advertising trackers. If spam protection is enabled, it may use strictly necessary security technology to prevent abuse. External maps load only when you choose to load them. Non-essential cookies or similar tracking may only be enabled with prior consent.',
         ],
       },
       {
         kop: 'Your rights',
         alineas: [
-          'You have the right to access your data, have it corrected or deleted, have its processing restricted, object to its processing and have it transferred. Please get in touch using the details on the contact page. We respond within one month.',
+          'You have the right to access your data, have it corrected or deleted, have its processing restricted, object to its processing and have it transferred. These rights apply under the conditions of the GDPR. Contact us at {email}. We respond within one month; a statutory extension may apply to complex requests and we will inform you in time.',
           'If you disagree with how we handle your data, you can lodge a complaint with the Belgian Data Protection Authority, Rue de la Presse 35, 1000 Brussels.',
         ],
         link: {

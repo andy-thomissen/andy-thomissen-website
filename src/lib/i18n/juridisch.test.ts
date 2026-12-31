@@ -33,6 +33,15 @@ describe('juridische teksten', () => {
       expect(t).toContain(woord);
     }
   });
+  it('privacytekst is definitief met de afgesproken bewaartermijn en privacycontact', () => {
+    for (const taal of ['nl', 'en'] as const) {
+      expect(JURIDISCH[taal].privacy.concept).toBe('');
+      const tekst = JSON.stringify(JURIDISCH[taal].privacy.secties);
+      expect(tekst).toMatch(/12 maanden|12 months/);
+      expect(tekst).toContain('{email}');
+      expect(tekst).not.toMatch(/termijn nog te bepalen|period to be decided/);
+    }
+  });
   it('noemt Hostinger als host, en Cloudflare alleen nog voor Turnstile', () => {
     for (const taal of ['nl', 'en'] as const) {
       const t = JSON.stringify(JURIDISCH[taal].privacy);

@@ -4,10 +4,12 @@ for (const [pad, titel, gba] of [
   ['/privacy/', 'Privacyverklaring', 'https://www.gegevensbeschermingsautoriteit.be'],
   ['/en/privacy/', 'Privacy statement', 'https://www.dataprotectionauthority.be'],
 ] as const) {
-  test(`${pad}: concept, verantwoordelijke met adres, klikbare GBA-link`, async ({ page }) => {
+  test(`${pad}: verantwoordelijke met adres, klikbare GBA-link`, async ({ page }) => {
     await page.goto(pad);
     await expect(page.locator('h1')).toHaveText(titel);
-    await expect(page.locator('.concept[role="note"]')).toBeVisible();
+    await expect(page.locator('.concept[role="note"]')).toHaveCount(0);
+    await expect(page.locator('main')).toContainText('12 ');
+    await expect(page.locator('main')).not.toContainText('{email}');
     await expect(page.locator('main .proza p').first()).toContainText('3620');
     await expect(page.locator('main')).not.toContainText('{adres}');
     await expect(page.locator(`main a[href="${gba}"]`)).toHaveCount(1);

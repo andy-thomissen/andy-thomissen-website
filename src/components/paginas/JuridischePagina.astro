@@ -1,5 +1,5 @@
 ---
-// Privacyverklaring en colofon (NL en EN). Concepttekst, zie lib/i18n/juridisch.ts.
+// Privacyverklaring en colofon (NL en EN), zie lib/i18n/juridisch.ts.
 import Basis from '../../layouts/Basis.astro';
 import Paginakop from './Paginakop.astro';
 import { inhoud } from '../../lib/content/inhoud';
@@ -26,7 +26,10 @@ const telLink = instellingen.telefoon ? telefoonLink(instellingen.telefoon) : un
 const adres = instellingen.adres
   ? adresRegel(instellingen.adres, taal)
   : (instellingen.bedrijfsnaam ?? 'Atelier Thomissen');
-const vul = (a: string) => a.replaceAll('{adres}', adres);
+const vul = (a: string) =>
+  a
+    .replaceAll('{adres}', adres)
+    .replaceAll('{email}', instellingen.email ?? 'info@atelierthomissen.be');
 ---
 
 <Basis
@@ -65,6 +68,12 @@ const vul = (a: string) => a.replaceAll('{adres}', adres);
                   <>
                     <dt>{c.kbo}</dt>
                     <dd>{instellingen.kbo}</dd>
+                    {instellingen.kbo.replace(/\D/g, '') === '1042172156' && (
+                      <>
+                        <dt>{taal === 'nl' ? 'Btw-nummer' : 'VAT number'}</dt>
+                        <dd>BE {instellingen.kbo}</dd>
+                      </>
+                    )}
                   </>
                 )}
                 {instellingen.telefoon && (
@@ -90,6 +99,13 @@ const vul = (a: string) => a.replaceAll('{adres}', adres);
               </dl>
               <p>
                 <a href={pagina('contact', taal)}>{teksten.navContact}</a>
+              </p>
+              <p>
+                <a href={pagina('werkwijze', taal)}>
+                  {taal === 'nl'
+                    ? 'Algemene verkoops- en aannemingsvoorwaarden'
+                    : 'Terms of sale and contracting'}
+                </a>
               </p>
             </>
           )}

@@ -76,7 +76,11 @@ const gestart = Date.now();
   <div class="pagina">
     <Paginakop titel={a.titel} kicker={a.kicker} intro={a.intro} />
 
-    {!actief && <p class="melding">{a.nietActief}</p>}
+    {!actief && (
+      <p class="melding">
+        {a.nietActief} <a href={pagina('contact', taal)}>{teksten.navContact}</a>
+      </p>
+    )}
 
     {teGroot && <p class="melding fout">{a.teGroot}</p>}
 
