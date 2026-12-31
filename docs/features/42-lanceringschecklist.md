@@ -35,6 +35,12 @@ Deze criteria worden afgevinkt op de dag van de lancering. Deze story legt de ch
 - **Het formulier in de sitemap:** on-demand pagina's hebben geen HTML-bestand en vielen erbuiten. Na de lancering voegt de build `/aanvraag/` en `/en/request/` toe, met hreflang (`onDemandUrls`, getest).
 - De conceptmelding op de privacypagina verdwijnt als de tekst leeg is.
 
+## Afwerking van de gepubliceerde inhoud
+
+- Over Andy en FAQ zijn op 31 december in beide talen gepubliceerd in Sanity. De dynamische leeftijd en de bestaande SEO-titel zijn behouden, zonder de geboortedatum te publiceren.
+- De e2e-test verwacht voortaan geen algemene voorbeeldmelding op de startpagina. De build weigert voorbeeldinhoud nog steeds bij een definitieve lancering.
+- On-demand pagina's tonen geen algemene voorbeeldmelding meer; het aanvraagformulier houdt zijn afzonderlijke waarschuwing zolang mailverzending ontbreekt. `VOOR_LANCERING` en `noindex` blijven van kracht tot het formulier en de overige lanceringsvoorwaarden zijn geverifieerd.
+
 ## Keuzes
 
 - **Geen `x-default` in de sitemap** voor het formulier, net als bij alle andere pagina's in de sitemap; op de pagina zelf staat hij wel.
