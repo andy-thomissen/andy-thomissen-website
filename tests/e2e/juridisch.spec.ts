@@ -41,6 +41,18 @@ for (const [pad, privacy, colofon] of [
   });
 }
 
+for (const [pad, voorwaarden, label] of [
+  ['/', '/werkwijze/', 'Werkwijze & verkoopsvoorwaarden'],
+  ['/en/', '/en/how-we-work/', 'How we work & terms of sale'],
+] as const) {
+  test(`voet op ${pad} linkt herkenbaar naar de verkoopsvoorwaarden`, async ({ page }) => {
+    await page.goto(pad);
+    const link = page.locator('.voetmenu').getByRole('link', { name: label, exact: true });
+    await expect(link).toHaveAttribute('href', voorwaarden);
+    expect((await page.goto(voorwaarden))?.status()).toBe(200);
+  });
+}
+
 test('de link bij het formulier opent de privacyverklaring', async ({ page }) => {
   await page.goto('/aanvraag/');
   const href = await page
