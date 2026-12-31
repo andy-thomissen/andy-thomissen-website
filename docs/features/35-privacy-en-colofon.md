@@ -37,6 +37,11 @@ Als bezoeker wil ik weten wat er met mijn gegevens gebeurt en wie achter de site
 - Het formulier vermeldt dat de aanvraag vrijblijvend is, vraagt kennisname in plaats van toestemming als rechtsgrond en toont een contactlink zolang verzending niet actief is.
 - Echte e-mailverzending en ontvangstbevestiging blijven afhankelijk van Hostinger/Resend/Turnstile en moeten nog end-to-end worden getest; de lanceringspoort blijft actief.
 
+## Extra zichtbaarheid in de voettekst
+
+- De bestaande link naar de werkwijze krijgt een expliciete vermelding van de verkoopsvoorwaarden, in beide talen. Zo is de bestaande voorwaardenpagina vanaf elke pagina rechtstreeks herkenbaar zonder dubbele navigatie.
+- De e2e-test controleert de tekst, route en bereikbaarheid in beide talen. De lanceringspoort blijft ongewijzigd.
+
 ## Oorspronkelijke keuzes (historiek)
 
 - **Concepttekst:** op de privacypagina staat zichtbaar "Concept van 13 december 2026". Andy is eindverantwoordelijk; het advies is de tekst juridisch te laten nalezen vóór de lancering (#42).
