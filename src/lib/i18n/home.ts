@@ -5,11 +5,11 @@ import type { Taal } from './talen';
 const nl = {
   titel: 'Schrijnwerker en meubelmaker in Lanaken',
   beschrijving:
-    'Schrijnwerker en meubelmaker Andy Thomissen uit Veldwezelt (Lanaken) maakt tafels, kasten, trappen en interieurs op maat. Verzending is mogelijk.',
+    'Andy Thomissen, ambachtelijke meubelmaker in Lanaken (Limburg): meubels op maat, massief eiken, traditioneel schrijnwerk en restauratie.',
   kicker: 'Schrijnwerker & meubelmaker in Lanaken',
   kop: 'Meubels en interieurs op maat, uit Veldwezelt',
   intro:
-    'Atelier Thomissen is het bedrijf van schrijnwerker en meubelmaker Andy Thomissen uit Lanaken, vlak bij Maastricht. Van eettafel tot inbouwkast: ontworpen en gemaakt voor uw ruimte.',
+    'Andy Thomissen maakt in Veldwezelt (Lanaken), vlak bij Maastricht, handgemaakte houten meubels en kasten op maat, met traditionele houtverbindingen en oog voor massief hout.',
   bekijkProjecten: 'Bekijk projecten',
   dienstenKicker: 'Wat Andy maakt',
   dienstenTitel: 'Diensten',
@@ -43,11 +43,11 @@ export type HomeTeksten = typeof nl;
 const en: HomeTeksten = {
   titel: 'Joiner and furniture maker in Belgium',
   beschrijving:
-    'Joiner and furniture maker Andy Thomissen from Lanaken, Belgium, makes custom tables, cabinets, staircases and interiors. Shipping is available.',
+    'Custom furniture in Belgium by Andy Thomissen: solid oak, traditional joinery, fitted cabinets and furniture restoration in Lanaken, Limburg.',
   kicker: 'Joiner & furniture maker in Lanaken',
   kop: 'Bespoke furniture and interiors from Veldwezelt, Belgium',
   intro:
-    'Atelier Thomissen is the business of joiner and furniture maker Andy Thomissen from Lanaken, Belgium, close to Maastricht. From dining table to built-in wardrobe: designed and made for your space.',
+    'Andy Thomissen makes handcrafted wooden furniture and fitted cabinets in Veldwezelt, Lanaken (Belgium), near Maastricht, with traditional wood joints and a focus on solid wood.',
   bekijkProjecten: 'View projects',
   dienstenKicker: 'What Andy makes',
   dienstenTitel: 'Services',
