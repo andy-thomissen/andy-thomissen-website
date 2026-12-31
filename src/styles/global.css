@@ -150,8 +150,10 @@
   /* Lopende tekst uit het CMS (rijke tekst). */
   .proza {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--ruimte-s);
     max-inline-size: var(--inhoud-smal);
+    overflow-wrap: anywhere;
   }
   .proza :is(h2, h3) {
     margin-block-start: var(--ruimte-m);

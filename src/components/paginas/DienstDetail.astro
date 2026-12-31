@@ -74,7 +74,7 @@ const seoBeschrijving = inTaal(doc.seo?.beschrijving, taal) ?? kort ?? overzicht
     { naam: titel, pad: alternatieven[taal]! },
   ]}
 >
-  <article class="pagina">
+  <article class="pagina" data-inhoud={isVoorbeeld(doc) ? 'voorbeeld' : 'echt'}>
     <Paginakop titel={titel} kicker={overzicht.titel} icoon={doc.icoon ?? undefined}>
       {kort && (
         <aside class="in-het-kort" aria-label={p.inHetKort}>

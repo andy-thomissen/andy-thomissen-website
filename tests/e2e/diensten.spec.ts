@@ -66,14 +66,18 @@ test('detailpagina heeft hreflang naar de vertaling en terug', async ({ page }) 
 test('dienstdetail toont projecten en veelgestelde vragen als die er zijn', async ({ page }) => {
   await page.goto('/diensten/');
   const hrefs = await links(page, '.kaartraster .kaart h2 a');
-  let metFaq = 0;
+  expect(hrefs.length).toBeGreaterThan(0);
   for (const href of hrefs) {
-    await page.goto(href);
+    expect((await page.goto(href))?.status()).toBe(200);
     if (await page.locator('#faq').count()) {
-      metFaq++;
       expect(await page.locator('section:has(#faq) details').count()).toBeGreaterThan(0);
+    }
+    if (await page.locator('#projecten').count()) {
       expect(await page.locator('section:has(#projecten) .kaart').count()).toBeGreaterThan(0);
     }
+    // Beide secties zijn optioneel en hangen elk af van de actuele CMS-koppelingen.
   }
-  expect(metFaq).toBeGreaterThan(0);
+  // Er is ook altijd een aparte FAQ-pagina, met eigen of voorlopige vragen.
+  await page.goto('/veelgestelde-vragen/');
+  expect(await page.locator('main details').count()).toBeGreaterThan(0);
 });

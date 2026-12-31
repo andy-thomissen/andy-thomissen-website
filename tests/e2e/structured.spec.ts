@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { PAGINAS } from './paginas';
+import { links } from './hulp';
 
 type Schema = Record<string, unknown>;
 
@@ -40,15 +41,31 @@ test.describe('structured data', () => {
     }
   });
 
-  test('voorbeeldinhoud krijgt geen Service, CreativeWork of FAQPage', async ({ page }) => {
-    // Paden van voorbeeldinhoud; bestaan ze niet meer (echte content), dan is er niets te testen.
-    for (const pad of ['/diensten/meubels-op-maat/', '/projecten/voorbeeld-eettafel/']) {
-      const antwoord = await page.goto(pad);
-      if (antwoord?.status() !== 200) continue;
-      const typen = (await schemas(page)).map((s) => s['@type']);
-      expect(typen, pad).toContain('BreadcrumbList');
-      expect(typen).not.toContain('Service');
-      expect(typen).not.toContain('CreativeWork');
+  test('voorbeelden krijgen geen schema; gepubliceerde diensten en projecten wel', async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    // Dezelfde slug kan eerst een voorbeeld en later een echt Sanity-document zijn.
+    for (const [overzicht, type] of [
+      ['/diensten/', 'Service'],
+      ['/projecten/', 'CreativeWork'],
+    ] as const) {
+      await page.goto(overzicht);
+      const hrefs = await links(page, '.kaartraster .kaart h2 a');
+      expect(hrefs.length).toBeGreaterThan(0);
+      for (const href of hrefs) {
+        expect((await page.goto(href))?.status()).toBe(200);
+        const inhoud = await page.locator('article[data-inhoud]').getAttribute('data-inhoud');
+        expect(['voorbeeld', 'echt']).toContain(inhoud);
+        const typen = (await schemas(page)).map((s) => s['@type']);
+        expect(typen, href).toContain('BreadcrumbList');
+        if (inhoud === 'voorbeeld') {
+          expect(typen).not.toContain('Service');
+          expect(typen).not.toContain('CreativeWork');
+        } else {
+          expect(typen, href).toContain(type);
+        }
+      }
     }
   });
 
