@@ -45,6 +45,10 @@ describe('llmsTxt', () => {
     expect(t).toContain('Kiezelweg 216, 3620 Veldwezelt (Lanaken), België');
     expect(t).toContain(`- [Contact](${SITE}/contact/)`);
     expect(t).toContain(`- [English version](${SITE}/en/)`);
+    expect(t).toContain('massief eiken maatwerk');
+    expect(t).toContain('restauratie van antieke meubels');
+    expect(t).toContain('vlak bij Maastricht');
+    expect(t).toContain(`- [Over Andy Thomissen](${SITE}/over-andy/)`);
   });
   it('voorbeeldinhoud komt er niet in (AI-assistenten nemen het als feit over)', () => {
     const t = llmsTxt(inhoud(), SITE);
