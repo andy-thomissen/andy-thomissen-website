@@ -1,0 +1,52 @@
+name: Afhankelijkheden-audit
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Controleer productie- en ontwikkelafhankelijkheden
+        shell: bash
+        run: |
+          set -euo pipefail
+          for scope in prod dev; do
+            echo "## Audit: $scope (hele workspace)" >> "$GITHUB_STEP_SUMMARY"
+            bestand="$RUNNER_TEMP/audit-$scope.json"
+            status=0
+            pnpm audit --"$scope" --json > "$bestand" || status=$?
+            node --input-type=module - "$bestand" "$status" <<'JS'
+          import fs from 'node:fs';
+          const bestand = process.argv[2];
+          const status = Number(process.argv[3]);
+          const report = JSON.parse(fs.readFileSync(bestand, 'utf8'));
+          if (report.error || (status !== 0 && status !== 1)) {
+            throw new Error('Audit kon niet worden uitgevoerd.');
+          }
+          const advisories = Object.values(report.advisories ?? {});
+          const counts = report.metadata?.vulnerabilities;
+          if (!counts && !('advisories' in report)) {
+            throw new Error('Onbekend auditrapport: controle vereist.');
+          }
+          const samenvatting = counts ?? advisories.reduce((count, item) => {
+            const severity = item.severity ?? 'onbekend';
+            count[severity] = (count[severity] ?? 0) + 1;
+            return count;
+          }, {});
+          const text = JSON.stringify(samenvatting);
+          console.log(text);
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text + '\n');
+          if (status === 1) console.log('::warning::Beveiligingsmeldingen gevonden; beoordeel de updates afzonderlijk.');
+          JS
+          done
