@@ -31,10 +31,18 @@ const nl = {
     bereikbaarheid: 'Bereikbaarheid',
     volgt: 'Telefoon en e-mail volgen binnenkort. Gebruik voorlopig het aanvraagformulier.',
     kaartTitel: 'Kaart',
-    kaartLaden: 'Kaart laden',
-    kaartPrivacy: 'De kaart komt van OpenStreetMap en laadt pas als u op de knop klikt.',
+    kaart: {
+      beschrijving: 'Kaart met de ligging van Atelier Thomissen in Veldwezelt',
+      uitleg:
+        'Zoom met de knoppen of met plus en min, verschuif met de pijltjestoetsen en ga met 0 terug naar het atelier.',
+      inzoomen: 'Inzoomen',
+      uitzoomen: 'Uitzoomen',
+      terug: 'Terug naar het atelier',
+      hintMuis: 'Houd Ctrl ingedrukt om te zoomen',
+      hintVinger: 'Gebruik twee vingers op de kaart',
+      bron: '© OpenStreetMap-bijdragers',
+    },
     kaartLink: 'Bekijk het adres op OpenStreetMap',
-    kaartIframe: 'Kaart met de ligging van Atelier Thomissen',
     profielen: 'Ook te vinden op',
   },
 };
@@ -71,10 +79,18 @@ const en: ContactTeksten = {
     bereikbaarheid: 'Availability',
     volgt: 'Phone and email will follow soon. For now, please use the request form.',
     kaartTitel: 'Map',
-    kaartLaden: 'Load map',
-    kaartPrivacy: 'The map comes from OpenStreetMap and only loads when you click the button.',
+    kaart: {
+      beschrijving: 'Map showing the location of Atelier Thomissen in Veldwezelt',
+      uitleg:
+        'Zoom with the buttons or with plus and minus, move with the arrow keys and press 0 to return to the workshop.',
+      inzoomen: 'Zoom in',
+      uitzoomen: 'Zoom out',
+      terug: 'Back to the workshop',
+      hintMuis: 'Hold Ctrl to zoom',
+      hintVinger: 'Use two fingers on the map',
+      bron: '© OpenStreetMap contributors',
+    },
     kaartLink: 'View the address on OpenStreetMap',
-    kaartIframe: 'Map showing the location of Atelier Thomissen',
     profielen: 'Also find us on',
   },
 };

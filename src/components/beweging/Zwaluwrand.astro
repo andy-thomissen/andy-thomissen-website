@@ -1,0 +1,65 @@
+---
+// Overgang tussen een donker vlak en een lichte sectie: een houten plank waar de
+// zwaluwstaarten bij het scrollen in schuiven. De handtekening van het atelier (merk.md).
+// Zonder scroll-animaties of bij minder beweging zit de verbinding gewoon dicht.
+interface Props {
+  /** Bovenaan een donker vlak: de staarten komen van onderen. */
+  omgekeerd?: boolean;
+}
+const { omgekeerd = false } = Astro.props;
+---
+
+<div class:list={['zwaluwrand', { omgekeerd }]} aria-hidden="true">
+  <span class="gaten"></span>
+  <span class="staarten"></span>
+</div>
+
+<style>
+  @layer componenten {
+    .zwaluwrand {
+      --tegel: 4.5rem;
+      position: relative;
+      block-size: 2.25rem;
+      overflow: clip;
+      background: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--kleur-plank), var(--kleur-diep) 8%),
+        var(--kleur-plank)
+      );
+    }
+    .omgekeerd {
+      rotate: 180deg;
+    }
+    .gaten,
+    .staarten {
+      position: absolute;
+      inset: 0;
+      background: var(--kleur-diep);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 36'%3E%3Cpath d='M22 0H50L58 27H14z'/%3E%3C/svg%3E")
+        center top / var(--tegel) 100% repeat-x;
+    }
+    .gaten {
+      background: color-mix(in oklab, var(--kleur-plank), var(--kleur-tekst) 35%);
+    }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .staarten {
+          animation: inschuiven linear both;
+          animation-timeline: view();
+          animation-range: entry 100% cover 45%;
+        }
+        .omgekeerd .staarten {
+          animation-range: entry 0% entry 260%;
+        }
+      }
+    }
+    @keyframes inschuiven {
+      from {
+        translate: 0 -72%;
+      }
+      to {
+        translate: 0 0;
+      }
+    }
+  }
+</style>

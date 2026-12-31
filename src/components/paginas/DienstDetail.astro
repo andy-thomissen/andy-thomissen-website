@@ -14,6 +14,7 @@ import {
   beeldVan,
   faqItems,
   isVoorbeeld,
+  overgangNaam,
   projectKaarten,
   projectenVoorDienst,
 } from '../../lib/content/weergave';
@@ -109,6 +110,7 @@ const seoBeschrijving = inTaal(doc.seo?.beschrijving, taal) ?? kort ?? overzicht
             <li>
               <ProjectKaart
                 href={k.href}
+                overgang={overgangNaam(k.id)}
                 titel={k.titel}
                 samenvatting={k.samenvatting}
                 meta={k.meta}

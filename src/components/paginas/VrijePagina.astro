@@ -131,6 +131,8 @@ const alternatieven: Alternatieven = Object.fromEntries(talen.map((t) => [t, ROU
   @layer componenten {
     :global(.hoofdbeeld) {
       inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      max-block-size: 75dvh;
       border-radius: var(--radius-l);
     }
     .melding,

@@ -46,13 +46,20 @@ const klassen = ['knop', `knop--${variant}`, klasse];
       transition:
         background-color var(--duur-snel) var(--easing-uit),
         color var(--duur-snel) var(--easing-uit),
-        border-color var(--duur-snel) var(--easing-uit);
+        border-color var(--duur-snel) var(--easing-uit),
+        translate var(--duur-normaal) var(--easing-uit),
+        box-shadow var(--duur-normaal) var(--easing-uit);
+    }
+    .knop:active {
+      scale: 0.98;
     }
     .knop--primair {
       background: var(--kleur-knop);
       color: var(--kleur-knop-tekst);
     }
     .knop--primair:hover {
+      translate: 0 -2px;
+      box-shadow: var(--schaduw-m);
       background: color-mix(in oklch, var(--kleur-knop), var(--kleur-merk) 30%);
     }
     .knop--secundair {

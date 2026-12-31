@@ -23,8 +23,10 @@ interface Props {
   taal: Taal;
   /** Breedte van een miniatuur, bijvoorbeeld "(min-width: 48rem) 33vw, 50vw". */
   sizes: string;
+  /** Naam voor de pagina-overgang van de eerste foto. */
+  overgang?: string;
 }
-const { items, taal, sizes } = Astro.props;
+const { items, taal, sizes, overgang } = Astro.props;
 const teksten = t(taal);
 const lijst = items.flatMap((item) => {
   const bronnen = item.bronnen ?? beeldBronnen(item.beeld);
@@ -40,6 +42,7 @@ const lijst = items.flatMap((item) => {
           <figure>
             <a
               class="miniatuur"
+              style={i === 0 && overgang ? `view-transition-name:${overgang}` : undefined}
               href={grootsteBron(item.bronnen)}
               data-src={item.bronnen.src}
               data-srcset={item.bronnen.srcset}
@@ -47,7 +50,11 @@ const lijst = items.flatMap((item) => {
               data-bijschrift={item.bijschrift ?? ''}
               data-teller={teksten.fotoVan(i + 1, lijst.length)}
             >
-              <Beeld bronnen={item.bronnen} alt={item.alt} sizes={sizes} />
+              <Beeld
+                bronnen={item.bronnen}
+                alt={item.alt}
+                sizes={i === 0 && lijst.length > 1 ? '(min-width: 48rem) 60vw, 100vw' : sizes}
+              />
             </a>
             {item.bijschrift && <figcaption>{item.bijschrift}</figcaption>}
           </figure>
@@ -157,6 +164,14 @@ const lijst = items.flatMap((item) => {
         gap: var(--ruimte-s);
       }
     }
+    /* De eerste foto groot; het raster vult de gaten ernaast op. */
+    .raster {
+      grid-auto-flow: dense;
+    }
+    .raster li:first-child:not(:only-child) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
     .raster figure {
       display: grid;
       gap: var(--ruimte-3xs);
@@ -167,7 +182,7 @@ const lijst = items.flatMap((item) => {
     }
     .miniatuur {
       display: block;
-      border-radius: var(--radius-m);
+      border-radius: var(--radius-l);
       overflow: hidden;
       cursor: zoom-in;
     }

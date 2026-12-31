@@ -18,9 +18,9 @@ for (const [pad, titel] of PAGINAS) {
 }
 
 test('dienst en Over Andy: zoektitel in de titel, korte titel als kop', async ({ page }) => {
-  // Zodra Andy deze teksten in Sanity publiceert, komt de titel daarvandaan.
+  // De titel van een dienst komt uit Sanity en mag daar veranderen, zolang de zoekterm erin staat.
   await page.goto('/diensten/kasten-en-inbouwmeubelen/');
-  await expect(page).toHaveTitle('Kast op maat en inbouwkasten | Atelier Thomissen');
+  await expect(page).toHaveTitle(/^Kast(en)? op maat .*inbouwkasten.* \| Atelier Thomissen$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kasten en inbouwmeubelen');
   await page.goto('/over-andy/');
   await expect(page).toHaveTitle('Andy Thomissen, schrijnwerker in Lanaken | Atelier Thomissen');

@@ -8,6 +8,9 @@ const nl = {
     'Schrijnwerker en meubelmaker Andy Thomissen uit Veldwezelt (Lanaken) maakt tafels, kasten, trappen en interieurs op maat. Verzending is mogelijk.',
   kicker: 'Schrijnwerker & meubelmaker in Lanaken',
   kop: 'Meubels en interieurs op maat, uit Veldwezelt',
+  /** Deel van de kop dat in goud staat; moet letterlijk in `kop` voorkomen. */
+  kopAccent: 'op maat',
+  uitgelicht: 'Uit de werkplaats',
   intro:
     'Atelier Thomissen is het bedrijf van schrijnwerker en meubelmaker Andy Thomissen uit Lanaken, vlak bij Maastricht. Van eettafel tot inbouwkast: ontworpen en gemaakt voor uw ruimte.',
   bekijkProjecten: 'Bekijk projecten',
@@ -46,6 +49,8 @@ const en: HomeTeksten = {
     'Joiner and furniture maker Andy Thomissen from Lanaken, Belgium, makes custom tables, cabinets, staircases and interiors. Shipping is available.',
   kicker: 'Joiner & furniture maker in Lanaken',
   kop: 'Bespoke furniture and interiors from Veldwezelt, Belgium',
+  kopAccent: 'Bespoke',
+  uitgelicht: 'From the workshop',
   intro:
     'Atelier Thomissen is the business of joiner and furniture maker Andy Thomissen from Lanaken, Belgium, close to Maastricht. From dining table to built-in wardrobe: designed and made for your space.',
   bekijkProjecten: 'View projects',

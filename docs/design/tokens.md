@@ -22,6 +22,8 @@ Gebruik in componenten **alleen semantische tokens** (`--kleur-*`), nooit het ba
 | `--kleur-fout` / `--kleur-succes`                               | Formulierfeedback                                                                              |
 | `--kleur-donker-*`                                              | Donkere secties. Zet de klasse `.donker` op een sectie, dan wisselen de semantische tokens mee |
 
+**Woudgroen en goud:** donkere secties gebruiken het groen en goud uit het logo. Buiten een donkere sectie zijn dat `--kleur-diep` (vlak) en `--kleur-op-diep` (accent daarop). `--kleur-plank` is de houten rand met zwaluwstaarten, `--kleur-water` het water op de kaart.
+
 **Donkere secties:** zet de klasse `.donker` op een sectie (gedefinieerd in `tokens.css`). Dan wisselen **alle** semantische tokens mee: vlakken, tekst, links, knoppen, accent, focus, randen en feedbackkleuren.
 
 Alle tekst- en UI-combinaties worden voor licht én donker getest op WCAG 2.2 AA (`tests/unit/tokens.test.ts`, met `src/lib/kleur.ts`). Een nieuwe combinatie voeg je toe aan die test.
