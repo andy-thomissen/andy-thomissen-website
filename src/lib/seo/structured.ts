@@ -54,7 +54,7 @@ export function bedrijf(instellingen: Instellingen, gemeenten: string[]): Schema
     // Eén vaste URL voor dit @id (de taalversies staan op WebSite).
     url: url('/'),
     description:
-      'Schrijnwerker en meubelmaker in Veldwezelt (Lanaken): meubels, inbouwkasten, trappen en interieurs op maat.',
+      'Ambachtelijke schrijnwerker en meubelmaker in Veldwezelt (Lanaken, Limburg): meubels en interieurs op maat, massief eiken, traditionele houtverbindingen en restauratie.',
     logo: url('/icon-512.png'),
     image: url('/og/index.png'),
     founder: ANDY_REF,
@@ -106,6 +106,11 @@ export function persoon(): Schema {
       'Inbouwkasten',
       'Interieurbouw',
       'Houten trappen',
+      'Massief hout en eiken maatwerk',
+      'Traditionele houtverbindingen',
+      'Binnen- en buitenschrijnwerk',
+      'Houten ramen en deuren',
+      'Restauratie van houten meubels',
     ],
     worksFor: BEDRIJF_REF,
   };
