@@ -14,19 +14,19 @@
   },
   "dependencies": {
     "@sanity/icons": "^5.4.1",
-    "@sanity/locale-nl-nl": "^1.1.43",
-    "@sanity/vision": "^7.0.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "sanity": "^7.0.0",
-    "styled-components": "^6.1.18"
+    "@sanity/locale-nl-nl": "^1.1.44",
+    "@sanity/vision": "^7.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "@sanity/eslint-config-studio": "^7",
-    "@sanity/schema": "^7.0.0",
-    "@types/react": "^19.2.14",
-    "eslint": "^10.8.1",
-    "typescript": "~6.0",
+    "@sanity/eslint-config-studio": "^7.0.0",
+    "@sanity/schema": "^7.1.0",
+    "@types/react": "^19.3.4",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   }
 }
