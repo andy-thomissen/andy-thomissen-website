@@ -181,14 +181,12 @@ const faq = [
     <section class="sectie faq" aria-labelledby="vragen">
       <p class="label">Veelgestelde vragen</p>
       <h2 id="vragen">Vragen over een keuken op maat</h2>
-      {
-        faq.map((item) => (
-          <details>
-            <summary>{item.vraag}</summary>
-            <p>{item.antwoord}</p>
-          </details>
-        ))
-      }
+      {faq.map((item) => (
+        <details>
+          <summary>{item.vraag}</summary>
+          <p>{item.antwoord}</p>
+        </details>
+      ))}
     </section>
 
     <CtaBlok
