@@ -1,10 +1,11 @@
 ---
-import Basis from '../layouts/Basis.astro';
-import Paginakop from '../components/paginas/Paginakop.astro';
-import CtaBlok from '../components/ui/CtaBlok.astro';
-import Knop from '../components/ui/Knop.astro';
-import { SITE_URL, SITE_NAME } from '../lib/site';
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from './Paginakop.astro';
+import CtaBlok from '../ui/CtaBlok.astro';
+import { SITE_URL, SITE_NAME } from '../../lib/site';
 
+interface Props { taal: 'nl' }
+const { taal } = Astro.props;
 const pad = '/keukens-op-maat/';
 const titel = 'Keukens op maat: ontwerp, vervaardiging en plaatsing';
 const beschrijving = 'Atelier Thomissen in Lanaken vervaardigt en plaatst keukens op maat. Bespreek uw wensen voor een houten keuken, maatkasten en een persoonlijke afwerking.';
@@ -46,7 +47,7 @@ const faq = [
 ];
 ---
 <Basis
-  taal="nl"
+  taal={taal}
   titel={titel}
   beschrijving={beschrijving}
   alternatieven={{ nl: pad }}
@@ -105,9 +106,8 @@ const faq = [
       {faq.map((item) => <details><summary>{item.vraag}</summary><p>{item.antwoord}</p></details>)}
     </section>
 
-    <CtaBlok id="keuken-aanvraag" titel="Plannen voor een nieuwe keuken?">
+    <CtaBlok id="keuken-aanvraag" titel="Plannen voor een nieuwe keuken?" knop={{ href: "/contact/", label: "Neem contact op" }}>
       <p>Vertel wat u in gedachten hebt. Bespreek uw keuken op maat met Atelier Thomissen en vraag een vrijblijvende eerste bespreking aan.</p>
-      <Knop href="/contact/">Neem contact op</Knop>
     </CtaBlok>
     <p class="terug"><a href="/diensten/">Bekijk alle diensten van Atelier Thomissen</a></p>
   </article>
