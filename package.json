@@ -24,7 +24,7 @@
     "@astrojs/node": "^11.2.3",
     "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
-    "astro": "^7.5.5",
+    "astro": "^7.5.8",
     "groq": "^7.1.0"
   },
   "private": true,
