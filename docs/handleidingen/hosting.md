@@ -20,6 +20,12 @@ Bij de website → **Deployments / Node.js → Build settings**:
 
 Zonder **entry file** start de server niet. `.nvmrc` staat op dezelfde Node-versie, zodat CI test wat live draait. Elke push naar `main` start vanzelf een nieuwe build.
 
+## Nieuwe foto's of projecten uit Sanity publiceren
+
+Publiceer de nieuwe projectdocumenten en afbeeldingen eerst in de productiedataset van Sanity. Omdat het projectenoverzicht en de projectpagina's vooraf worden gebouwd, zijn deze wijzigingen pas op de website zichtbaar na een geslaagde nieuwe Hostinger-build. Controleer daarna het projectenoverzicht, de nieuwe detailpagina's en hun foto's. De bestaande omgevingsvariabelen en hostinginstellingen blijven ongewijzigd.
+
+Op 1 januari 2027 zijn drie nieuwe fotoprojecten in Sanity gepubliceerd: `houtsnijwerk`, `houten-kist` en `houten-sorteerbakken` (acht foto's met Nederlandstalige en Engelstalige alt-teksten). De opleverdatum is niet ingevuld omdat die niet bevestigd is.
+
 ## Omgevingsvariabelen
 
 In hPanel bij dezelfde website → **Environment variables**. Zet nooit geheimen in Git. Na een wijziging is een nieuwe build of herstart nodig.
