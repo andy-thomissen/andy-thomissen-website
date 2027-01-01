@@ -73,7 +73,7 @@ const kruimels = [
 
     {kaarten.length > 0 ? (
       <ul class="kaartraster" role="list">
-        {kaarten.map((k) => (
+        {kaarten.map((k, index) => (
           <li>
             <ProjectKaart
               href={k.href}
@@ -84,6 +84,7 @@ const kruimels = [
               bronnen={k.bronnen}
               alt={k.alt}
               niveau={2}
+              prioriteit={index === 0}
             />
           </li>
         ))}

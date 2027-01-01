@@ -95,6 +95,13 @@ describe('ProjectKaart', () => {
     expect(r.querySelectorAll('.meta li').map((li) => li.text)).toEqual(['Eik', 'Lanaken']);
     expect(r.querySelector('img')!.getAttribute('alt')).toBe('Eiken tafel in de werkplaats');
   });
+  it('laadt alleen een uitgelichte projectfoto meteen met hoge prioriteit', async () => {
+    const standaard = await render(ProjectKaart, props);
+    expect(standaard.querySelector('img')!.getAttribute('loading')).toBe('lazy');
+    const eerste = await render(ProjectKaart, { ...props, prioriteit: true });
+    expect(eerste.querySelector('img')!.getAttribute('loading')).toBe('eager');
+    expect(eerste.querySelector('img')!.getAttribute('fetchpriority')).toBe('high');
+  });
   it('kopniveau instelbaar', async () => {
     expect(
       (await render(ProjectKaart, { ...props, niveau: 2 })).querySelector('h2 a'),
