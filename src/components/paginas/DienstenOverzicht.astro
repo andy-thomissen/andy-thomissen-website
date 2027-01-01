@@ -4,6 +4,7 @@ import Basis from '../../layouts/Basis.astro';
 import Paginakop from './Paginakop.astro';
 import DienstKaart from '../ui/DienstKaart.astro';
 import CtaBlok from '../ui/CtaBlok.astro';
+import Knop from '../ui/Knop.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
 import { dienstKaarten } from '../../lib/content/weergave';
@@ -32,7 +33,15 @@ const diensten = dienstKaarten((await inhoud()).diensten, taal);
   ]}
 >
   <div class="pagina">
-    <Paginakop titel={p.titel} kicker={p.kicker} intro={p.intro} />
+    <Paginakop titel={p.titel} kicker={p.kicker} intro={p.intro}>
+      {taal === 'nl' && (
+        <p>
+          <Knop href="/keukens-op-maat/" variant="secundair">
+            Keukens op maat – vervaardiging en plaatsing
+          </Knop>
+        </p>
+      )}
+    </Paginakop>
     <ul class="kaartraster" role="list">
       {diensten.map((d) => (
         <li>
