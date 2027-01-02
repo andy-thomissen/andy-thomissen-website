@@ -6,10 +6,10 @@ const nl = {
     titel: 'Diensten',
     seoTitel: 'Schrijnwerk en maatwerk in Lanaken',
     beschrijving:
-      'Wat schrijnwerker Andy Thomissen uit Lanaken voor u maakt: meubels op maat, inbouwkasten, interieurbouw, houten trappen en timmerwerk binnen.',
+      'Traditioneel schrijnwerk in Limburg: meubels en inbouwkasten op maat, interieurbouw, houten trappen, binnen- en buitenschrijnwerk en restauratie.',
     kicker: 'Wat Andy maakt',
     intro:
-      'Van een losse tafel tot een complete inbouwkast: alles wordt ontworpen en gemaakt voor uw ruimte. Kies een dienst voor meer uitleg, voorbeelden en veelgestelde vragen.',
+      'Van een massief eiken meubel op maat tot een complete inbouwkast: Andy maakt houten meubels, interieurs en trappen voor uw ruimte. Hebt u een vraag over binnen- of buitenschrijnwerk, houten ramen en deuren op maat of de restauratie van antieke meubels? Bespreek de mogelijkheden met Andy in zijn atelier in Veldwezelt (Lanaken), vlak bij Maastricht.',
   },
   dienst: {
     inHetKort: 'In het kort',
@@ -60,10 +60,10 @@ const en: PaginaTeksten = {
     titel: 'Services',
     seoTitel: 'Joinery services in Lanaken, Belgium',
     beschrijving:
-      'What joiner Andy Thomissen from Lanaken, Belgium, makes for you: bespoke furniture, fitted wardrobes, interiors, wooden staircases and carpentry.',
+      'Traditional joinery in Limburg, Belgium: bespoke furniture, fitted cabinets, interiors, wooden staircases, interior and exterior joinery and restoration.',
     kicker: 'What Andy makes',
     intro:
-      'From a single table to a complete built-in wardrobe: everything is designed and made for your space. Choose a service for more explanation, examples and frequently asked questions.',
+      'From custom solid oak furniture to a complete fitted cabinet, Andy makes wooden furniture, interiors and stairs for your space. Looking for interior or exterior joinery, custom wooden windows and doors, or antique furniture restoration? Discuss the possibilities with Andy in his workshop in Veldwezelt, near Maastricht.',
   },
   dienst: {
     inHetKort: 'In short',

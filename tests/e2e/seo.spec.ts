@@ -52,6 +52,24 @@ test.describe('technische SEO', () => {
     expect([meta.width, meta.height]).toEqual([1200, 630]);
   });
 
+  test('maatwerk en restauratie in zichtbare tekst en metadata (NL en EN)', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      /massief eiken.*restauratie/,
+    );
+    await page.goto('/diensten/');
+    await expect(page.locator('main')).toContainText('restauratie van antieke meubels');
+    await expect(page.locator('main')).toContainText('Maastricht');
+    await page.goto('/en/');
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      /solid oak.*furniture restoration/,
+    );
+    await page.goto('/en/services/');
+    await expect(page.locator('main')).toContainText('antique furniture restoration');
+  });
+
   test('NL-home heeft og:locale:alternate voor Engels', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('meta[property="og:locale:alternate"]')).toHaveAttribute(

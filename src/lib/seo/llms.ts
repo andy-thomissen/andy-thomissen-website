@@ -77,7 +77,7 @@ function samenvatting(data: Inhoud): string[] {
     `# ${SITE_NAME}`,
     '',
     // Feiten uit het ontwerp en de intake (#17); Andy leest deze zin na.
-    `> ${SITE_NAME} is het bedrijf van schrijnwerker Andy Thomissen in Veldwezelt (Lanaken, Belgisch Limburg): meubels en interieurs op maat. Meubels voor klanten verder weg worden verzonden; de transportkosten zijn voor de klant.`,
+    `> ${SITE_NAME} is het bedrijf van schrijnwerker Andy Thomissen in Veldwezelt (Lanaken, Belgisch Limburg): handgemaakte houten meubels en interieurs op maat, waaronder massief eiken maatwerk en traditionele houtverbindingen. Het atelier ligt vlak bij Maastricht. Atelier Thomissen vervaardigt en plaatst ook keukens op maat. Vragen over binnen- en buitenschrijnwerk, houten ramen en deuren op maat of restauratie van antieke meubels worden eerst met Andy besproken. Meubels voor klanten verder weg worden verzonden; de transportkosten zijn voor de klant.`,
     '',
     ...(a ? [`- Adres: ${a}`] : []),
     ...(data.instellingen.telefoon ? [`- Telefoon: ${data.instellingen.telefoon}`] : []),
@@ -99,6 +99,8 @@ export function llmsTxt(data: Inhoud, site: string): string {
     '',
     regel('Diensten', pagina('diensten', 'nl')),
     regel('Projecten', pagina('projecten', 'nl')),
+    regel('Over Andy Thomissen', pagina('overAndy', 'nl')),
+    regel('Keukens op maat – vervaardiging en plaatsing', '/keukens-op-maat/'),
     regel('Werkwijze', pagina('werkwijze', 'nl')),
     regel('Veelgestelde vragen', pagina('faq', 'nl')),
     regel('Contact', pagina('contact', 'nl')),
