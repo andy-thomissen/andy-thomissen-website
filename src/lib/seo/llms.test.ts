@@ -49,7 +49,9 @@ describe('llmsTxt', () => {
     expect(t).toContain('restauratie van antieke meubels');
     expect(t).toContain('vlak bij Maastricht');
     expect(t).toContain(`- [Over Andy Thomissen](${SITE}/over-andy/)`);
-    expect(t).toContain(`- [Keukens op maat – vervaardiging en plaatsing](${SITE}/keukens-op-maat/)`);
+    expect(t).toContain(
+      `- [Keukens op maat – vervaardiging en plaatsing](${SITE}/keukens-op-maat/)`,
+    );
   });
   it('voorbeeldinhoud komt er niet in (AI-assistenten nemen het als feit over)', () => {
     const t = llmsTxt(inhoud(), SITE);
