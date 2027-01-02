@@ -29,6 +29,13 @@
     --palet-groen: oklch(0.48 0.1 150);
     --palet-rood-licht: oklch(0.78 0.11 28);
     --palet-groen-licht: oklch(0.8 0.1 150);
+    /* Woudgroen en goud uit het logo (houtschaaf in een gouden ring). */
+    --palet-woud: oklch(0.21 0.032 160);
+    --palet-woud-vlak: oklch(0.27 0.034 160);
+    --palet-woud-licht: oklch(0.31 0.034 160);
+    --palet-woud-rand: oklch(0.42 0.035 160);
+    --palet-goud: oklch(0.81 0.115 80);
+    --palet-water: oklch(0.83 0.04 225);
 
     /* ---------- 2. Semantische tokens: licht (standaard) ---------- */
     --kleur-achtergrond: var(--palet-creme);
@@ -38,7 +45,7 @@
     --kleur-tekst-zacht: var(--palet-grafiet);
     --kleur-merk: var(--palet-hout);
     --kleur-link: var(--palet-hout-donker);
-    --kleur-knop: var(--palet-antraciet);
+    --kleur-knop: var(--palet-woud);
     --kleur-knop-tekst: var(--palet-creme);
     --kleur-accent: var(--palet-bos);
     --kleur-focus: var(--palet-bos);
@@ -48,6 +55,10 @@
     --kleur-succes: var(--palet-groen);
     --kleur-selectie: var(--palet-hout-licht);
     --kleur-selectie-tekst: var(--palet-nacht);
+    --kleur-water: var(--palet-water);
+    --kleur-plank: var(--palet-hout-licht); /* houten rand met zwaluwstaarten */
+    --kleur-diep: var(--palet-woud); /* donkere vlakken, ook buiten .donker */
+    --kleur-op-diep: var(--palet-goud); /* accent op --kleur-diep */
 
     /* ---------- 3. Typografie ---------- */
     /* --font-inter-bron en --font-fraunces-bron worden door de Astro Fonts-API gezet. */
@@ -64,6 +75,7 @@
     --tekst-3xl: clamp(2.074rem, 1.74rem + 1.484vw, 2.927rem);
     --tekst-4xl: clamp(2.488rem, 2.008rem + 2.137vw, 3.717rem);
     --tekst-5xl: clamp(2.986rem, 2.307rem + 3.016vw, 4.72rem);
+    --tekst-reus: clamp(1.9rem, 0.2rem + 9vw, 8rem); /* naam in de voet */
 
     --regelhoogte-tekst: 1.6;
     --regelhoogte-kop: 1.12;
@@ -87,6 +99,7 @@
     --radius-s: 0.25rem;
     --radius-m: 0.5rem;
     --radius-l: 1rem;
+    --radius-xl: clamp(1.25rem, 1.1rem + 0.65vw, 1.75rem);
     --radius-rond: 999px;
     --rand-dun: 1px;
     --rand-dik: 2px;
@@ -111,23 +124,23 @@
   }
 
   /*
-   * Donker thema voor secties (footer, hero op antraciet): zet de klasse
+   * Donker thema voor secties (voet, hero, oproep; woudgroen uit het logo): zet de klasse
    * `.donker` op de sectie. Alle semantische tokens wisselen mee; contrast wordt
    * net als voor licht getest in tests/unit/tokens.test.ts.
    */
   .donker {
-    --kleur-achtergrond: var(--palet-antraciet);
-    --kleur-vlak: var(--palet-kool);
-    --kleur-vlak-subtiel: var(--palet-kool-licht);
+    --kleur-achtergrond: var(--palet-woud);
+    --kleur-vlak: var(--palet-woud-vlak);
+    --kleur-vlak-subtiel: var(--palet-woud-licht);
     --kleur-tekst: var(--palet-creme);
     --kleur-tekst-zacht: var(--palet-steen);
-    --kleur-merk: var(--palet-hout-licht);
-    --kleur-link: var(--palet-hout-licht);
-    --kleur-knop: var(--palet-creme);
-    --kleur-knop-tekst: var(--palet-antraciet);
+    --kleur-merk: var(--palet-goud);
+    --kleur-link: var(--palet-goud);
+    --kleur-knop: var(--palet-goud);
+    --kleur-knop-tekst: var(--palet-woud);
     --kleur-accent: var(--palet-bos-licht);
     --kleur-focus: var(--palet-bos-licht);
-    --kleur-rand: var(--palet-kool-rand);
+    --kleur-rand: var(--palet-woud-rand);
     --kleur-rand-sterk: var(--palet-steen);
     --kleur-fout: var(--palet-rood-licht);
     --kleur-succes: var(--palet-groen-licht);

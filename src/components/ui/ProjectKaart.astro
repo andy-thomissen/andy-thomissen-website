@@ -15,6 +15,9 @@ interface Props {
   alt?: string;
   niveau?: 2 | 3 | 4;
   sizes?: string;
+  prioriteit?: boolean;
+  /** Naam voor de pagina-overgang (zie overgangNaam). */
+  overgang?: string;
 }
 const {
   href,
@@ -25,13 +28,24 @@ const {
   bronnen,
   alt = '',
   niveau,
+  overgang,
+  prioriteit = false,
   sizes = '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw',
 } = Astro.props;
 const heeftBeeld = Boolean(beeld?.asset || bronnen);
 ---
 
-<Kaart href={href} titel={titel} niveau={niveau}>
-  {heeftBeeld && <Beeld slot="beeld" beeld={beeld} bronnen={bronnen} alt={alt} sizes={sizes} />}
+<Kaart href={href} titel={titel} niveau={niveau} poster overgang={overgang}>
+  {heeftBeeld && (
+    <Beeld
+      slot="beeld"
+      beeld={beeld}
+      bronnen={bronnen}
+      alt={alt}
+      sizes={sizes}
+      prioriteit={prioriteit}
+    />
+  )}
   {meta.length > 0 && (
     <ul class="meta" role="list" slot="boven">
       {meta.map((m) => (
@@ -58,6 +72,12 @@ const heeftBeeld = Boolean(beeld?.asset || bronnen);
       margin-inline-end: var(--ruimte-xs);
     }
     .samenvatting {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+      hyphens: manual;
       color: var(--kleur-tekst-zacht);
     }
   }

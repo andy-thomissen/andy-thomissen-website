@@ -7,8 +7,12 @@ interface Props {
   titel: string;
   niveau?: 2 | 3 | 4;
   class?: string;
+  /** Beeld over de hele kaart, met de tekst eroverheen. */
+  poster?: boolean;
+  /** Naam voor de pagina-overgang: het beeld vliegt naar dezelfde naam op de volgende pagina. */
+  overgang?: string;
 }
-const { href, titel, niveau = 3, class: klasse } = Astro.props;
+const { href, titel, niveau = 3, class: klasse, poster = false, overgang } = Astro.props;
 const Kop = `h${niveau}` as const;
 // Een slot met een expressie die niets oplevert telt voor Astro toch als aanwezig:
 // daarom kijken we naar de gerenderde inhoud.
@@ -16,10 +20,10 @@ const beeldHtml = Astro.slots.has('beeld') ? await Astro.slots.render('beeld') :
 const metBeeld = beeldHtml.trim() !== '';
 ---
 
-<article class:list={['kaart', klasse]}>
+<article class:list={['kaart', klasse, { 'poster donker': poster && metBeeld }]} data-kaartlicht>
   <div class:list={['binnen', { 'met-beeld': metBeeld }]}>
     {metBeeld && (
-      <div class="media">
+      <div class="media" style={overgang && `view-transition-name:${overgang}`}>
         <slot name="beeld" />
       </div>
     )}
@@ -29,9 +33,31 @@ const metBeeld = beeldHtml.trim() !== '';
         <a href={href}>{titel}</a>
       </Kop>
       <slot />
+      <span class="pijl" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </span>
     </div>
   </div>
 </article>
+
+<script>
+  // Zacht licht dat de muis volgt op een kaart. Alleen met een fijne aanwijzer.
+  if (matchMedia('(pointer: fine)').matches) {
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const kaart = (e.target as Element).closest?.<HTMLElement>('[data-kaartlicht]');
+        if (!kaart) return;
+        const r = kaart.getBoundingClientRect();
+        kaart.style.setProperty('--licht-x', `${Math.round(e.clientX - r.left)}px`);
+        kaart.style.setProperty('--licht-y', `${Math.round(e.clientY - r.top)}px`);
+      },
+      { passive: true },
+    );
+  }
+</script>
 
 <style>
   @layer componenten {
@@ -40,16 +66,33 @@ const metBeeld = beeldHtml.trim() !== '';
       position: relative;
       background: var(--kleur-vlak);
       border: var(--rand-dun) solid var(--kleur-rand);
-      border-radius: var(--radius-l);
-      overflow: hidden;
+      border-radius: var(--radius-xl);
+      /* clip en niet hidden: anders hangt de beeldbeweging aan de kaart in plaats van de pagina. */
+      overflow: clip;
       box-shadow: var(--schaduw-s);
       transition:
         box-shadow var(--duur-normaal) var(--easing-uit),
         translate var(--duur-normaal) var(--easing-uit);
     }
     .kaart:has(a:hover) {
-      box-shadow: var(--schaduw-m);
+      box-shadow: var(--schaduw-l);
       translate: 0 calc(-1 * var(--ruimte-3xs));
+    }
+    .kaart::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle 16rem at var(--licht-x, 50%) var(--licht-y, 0),
+        color-mix(in oklch, var(--kleur-merk) 22%, transparent),
+        transparent
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duur-normaal) var(--easing-uit);
+    }
+    .kaart:has(a:hover)::after {
+      opacity: 1;
     }
     .kaart:has(a:focus-visible) {
       outline: 3px solid var(--kleur-focus);
@@ -63,6 +106,53 @@ const metBeeld = beeldHtml.trim() !== '';
       inline-size: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
+      transition: scale var(--duur-traag) var(--easing-uit);
+    }
+    .media {
+      overflow: clip;
+    }
+    .kaart:has(a:hover) .media :global(img) {
+      scale: 1.05;
+    }
+    .pijl {
+      display: grid;
+      place-items: center;
+      align-self: end;
+      inline-size: var(--ruimte-l);
+      aspect-ratio: 1;
+      margin-block-start: var(--ruimte-2xs);
+      border: var(--rand-dun) solid var(--kleur-merk);
+      border-radius: var(--radius-rond);
+      color: var(--kleur-merk);
+      transition:
+        background-color var(--duur-normaal) var(--easing-uit),
+        color var(--duur-normaal) var(--easing-uit),
+        translate var(--duur-normaal) var(--easing-uit);
+    }
+    /* Zonder beeld staat de pijl rechtsboven: dat houdt de kaart op een telefoon kort. */
+    .binnen:not(.met-beeld) .pijl {
+      position: absolute;
+      inset: var(--ruimte-m) var(--ruimte-m) auto auto;
+      margin: 0;
+    }
+    .pijl svg {
+      inline-size: 55%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .kaart:has(a:hover) .pijl {
+      background: var(--kleur-diep);
+      border-color: var(--kleur-diep);
+      color: var(--kleur-op-diep);
+      translate: var(--ruimte-3xs) 0;
+    }
+    .poster:has(a:hover) .pijl {
+      background: var(--kleur-merk);
+      border-color: var(--kleur-merk);
+      color: var(--kleur-knop-tekst);
     }
     .inhoud {
       display: grid;
@@ -90,16 +180,61 @@ const metBeeld = beeldHtml.trim() !== '';
       text-decoration-thickness: 2px;
     }
     @container (min-width: 36rem) {
-      .binnen.met-beeld {
+      .kaart:not(.poster) .binnen.met-beeld {
         grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       }
-      .media :global(img) {
+      .kaart:not(.poster) .media :global(img) {
         block-size: 100%;
         aspect-ratio: auto;
       }
-      .inhoud {
+      .kaart:not(.poster) .met-beeld .inhoud {
         align-content: center;
         padding: var(--ruimte-l);
+      }
+    }
+
+    /* Poster: foto over de hele kaart, tekst onderaan op een donker verloop. */
+    .poster {
+      aspect-ratio: 4 / 5;
+      inline-size: 100%;
+      border: 0;
+    }
+    .poster .media {
+      position: absolute;
+      inset: 0;
+    }
+    .poster .media :global(img) {
+      block-size: 100%;
+      aspect-ratio: auto;
+    }
+    .poster .inhoud {
+      /* Geen position: anders dekt het klikvlak van de link alleen de tekst en niet de foto. */
+      z-index: 1;
+      align-self: end;
+      padding-block-start: var(--ruimte-3xl);
+      background: linear-gradient(
+        to top,
+        var(--kleur-achtergrond) 35%,
+        color-mix(in oklch, var(--kleur-achtergrond) 82%, transparent) 68%,
+        transparent
+      );
+    }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .poster .media :global(img) {
+          /* Iets groter dan de kaart, zodat de foto rustig meeschuift bij het scrollen. */
+          block-size: 112%;
+          animation: poster-schuif linear both;
+          animation-timeline: view();
+        }
+      }
+    }
+    @keyframes poster-schuif {
+      from {
+        translate: 0 -10%;
+      }
+      to {
+        translate: 0 0;
       }
     }
   }

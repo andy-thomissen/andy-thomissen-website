@@ -3,6 +3,9 @@
 import Basis from '../../layouts/Basis.astro';
 import Beeldmerk from '../brand/Beeldmerk.astro';
 import ZwevendeIconen, { type Plek } from '../beweging/ZwevendeIconen.astro';
+import Houtnerf from '../beweging/Houtnerf.astro';
+import Zwaluwrand from '../beweging/Zwaluwrand.astro';
+import Beeld from '../beeld/Beeld.astro';
 import Knop from '../ui/Knop.astro';
 import Pijllink from '../ui/Pijllink.astro';
 import Sectiekop from '../ui/Sectiekop.astro';
@@ -13,7 +16,7 @@ import CtaBlok from '../ui/CtaBlok.astro';
 import VideoFacade from '../video/VideoFacade.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
-import { dienstKaarten, projectKaarten } from '../../lib/content/weergave';
+import { dienstKaarten, overgangNaam, projectKaarten } from '../../lib/content/weergave';
 import Kanaallink from '../video/Kanaallink.astro';
 import { inTaal } from '../../lib/sanity/taal';
 import { bedrijf, persoon, website } from '../../lib/seo/structured';
@@ -27,26 +30,26 @@ interface Props {
 const { taal } = Astro.props;
 // Iconen rechts en langs de randen, weg van de tekst en de knoppen links.
 const HERO_PLEKKEN: Plek[] = [
-  // Op smalle schermen blijven alleen de 1e, 2e en 4e zichtbaar: die staan in de hoeken.
-  { icoon: 'beitel', x: '88%', y: '80%', grootte: '3rem', diepte: 0.9, duur: 11, draai: 12 },
-  { icoon: 'zwaluwstaart', x: '88%', y: '4%', grootte: '4rem', diepte: 0.5, duur: 17, draai: 6 },
-  { icoon: 'schaaf', x: '60%', y: '8%', grootte: '3.5rem', diepte: 0.8, duur: 13, draai: -8 },
-  { icoon: 'schaafkrul', x: '4%', y: '94%', grootte: '2.5rem', diepte: 0.4, duur: 15, draai: -10 },
-  { icoon: 'potlood', x: '94%', y: '42%', grootte: '2.5rem', diepte: 0.5, duur: 12, draai: -12 },
-  { icoon: 'winkelhaak', x: '68%', y: '86%', grootte: '3.25rem', diepte: 0.7, duur: 19, draai: 8 },
-  { icoon: 'pen-en-gat', x: '56%', y: '60%', grootte: '2.75rem', diepte: 0.6, duur: 14, draai: -6 },
-  { icoon: 'zaag', x: '40%', y: '3%', grootte: '2.5rem', diepte: 0.3, duur: 16, draai: 5 },
+  // Vier, zodat de foto de aandacht krijgt. Op smalle schermen vervalt de derde.
+  { icoon: 'zwaluwstaart', x: '88%', y: '3%', grootte: '3.5rem', diepte: 0.5, duur: 17, draai: 6 },
+  { icoon: 'schaafkrul', x: '3%', y: '90%', grootte: '2.5rem', diepte: 0.4, duur: 15, draai: -10 },
+  { icoon: 'schaaf', x: '50%', y: '7%', grootte: '3.5rem', diepte: 0.8, duur: 13, draai: -8 },
+  { icoon: 'potlood', x: '94%', y: '52%', grootte: '2.5rem', diepte: 0.5, duur: 12, draai: -12 },
 ];
 const h = HOME[taal];
 const teksten = t(taal);
 const data = await inhoud();
 
 const diensten = dienstKaarten(data.diensten, taal);
-const uitgelicht = data.projecten.filter((p) => p.uitgelicht);
-const projecten = projectKaarten(uitgelicht.length > 0 ? uitgelicht : data.projecten, taal).slice(
-  0,
-  3,
+// Uitgelichte projecten eerst; het voorste met een foto staat in de hero, de volgende drie
+// in de etalage. Zo staat er nooit twee keer hetzelfde op de startpagina.
+const opVolgorde = projectKaarten(
+  data.projecten.toSorted((a, b) => Number(b.uitgelicht ?? 0) - Number(a.uitgelicht ?? 0)),
+  taal,
 );
+const blikvanger = opVolgorde.find((p) => p.bronnen);
+const projecten = opVolgorde.filter((p) => p !== blikvanger).slice(0, 3);
+const [kopVoor, kopNa] = h.kop.split(h.kopAccent);
 const video = data.videos.find((v) => inTaal(v.titel, taal));
 const reviews = data.reviews
   .map((r) => ({ ...r, tekstInTaal: inTaal(r.tekst, taal) }))
@@ -75,11 +78,17 @@ const bronNaam: Record<string, string> = {
     persoon(),
   ]}
 >
-  <section class="hero" aria-labelledby="hero-titel">
+  <section class="hero donker" aria-labelledby="hero-titel" data-gloed>
+    <Houtnerf />
+    <span class="gloed" aria-hidden="true"></span>
     <ZwevendeIconen plekken={HERO_PLEKKEN} />
     <div class="hero-inhoud">
       <p class="kicker">{h.kicker}</p>
-      <h1 id="hero-titel">{h.kop}</h1>
+      <h1 id="hero-titel">
+        {kopVoor}
+        <span class="accent">{h.kopAccent}</span>
+        {kopNa}
+      </h1>
       <p class="intro">{h.intro}</p>
       <div class="knoppen">
         <Knop href={pagina('aanvraag', taal)}>{teksten.ctaAanvraag}</Knop>
@@ -88,15 +97,32 @@ const bronNaam: Record<string, string> = {
         </Knop>
       </div>
     </div>
-    <div class="hero-merk" aria-hidden="true">
-      <Beeldmerk formaat="groot" />
+    <div class="hero-beeld">
+      {blikvanger && (
+        <a class="foto" href={blikvanger.href}>
+          <Beeld
+            bronnen={blikvanger.bronnen}
+            alt={blikvanger.alt}
+            sizes="(min-width: 60rem) 32vw, 100vw"
+            prioriteit
+          />
+          <span class="bijschrift">
+            <span class="label">{h.uitgelicht}</span>
+            {blikvanger.titel}
+          </span>
+        </a>
+      )}
+      <div class="hero-merk" aria-hidden="true">
+        <Beeldmerk formaat="groot" />
+      </div>
     </div>
   </section>
+  <Zwaluwrand />
 
   {diensten.length > 0 && (
     <section class="sectie onthul" aria-labelledby="diensten">
       <Sectiekop id="diensten" kicker={h.dienstenKicker} titel={h.dienstenTitel} />
-      <ul class="raster" role="list">
+      <ul class="raster bento" role="list">
         {diensten.map((d) => (
           <li>
             <DienstKaart href={d.href} titel={d.titel} kort={d.kort} icoon={d.icoon} />
@@ -110,11 +136,12 @@ const bronNaam: Record<string, string> = {
   {projecten.length > 0 && (
     <section class="sectie onthul" aria-labelledby="projecten">
       <Sectiekop id="projecten" kicker={h.projectenKicker} titel={h.projectenTitel} />
-      <ul class="raster" role="list">
+      <ul class="raster etalage" role="list">
         {projecten.map((p) => (
           <li>
             <ProjectKaart
               href={p.href}
+              overgang={overgangNaam(p.id)}
               titel={p.titel}
               samenvatting={p.samenvatting}
               meta={p.meta}
@@ -190,6 +217,24 @@ const bronNaam: Record<string, string> = {
   </div>
 </Basis>
 
+<script>
+  // Het lamplicht in de hero volgt de muis (vloeiend via de CSS-transitie).
+  const hero = document.querySelector<HTMLElement>('[data-gloed]');
+  const rustig = matchMedia('(prefers-reduced-motion: reduce)');
+  if (hero && matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener(
+      'pointermove',
+      (e) => {
+        if (rustig.matches) return;
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--gloed-x', ((e.clientX - r.left) / r.width - 0.7).toFixed(2));
+        hero.style.setProperty('--gloed-y', ((e.clientY - r.top) / r.height - 0.4).toFixed(2));
+      },
+      { passive: true },
+    );
+  }
+</script>
+
 <style>
   @layer componenten {
     .links {
@@ -202,10 +247,26 @@ const bronNaam: Record<string, string> = {
       display: grid;
       align-items: center;
       gap: var(--ruimte-xl);
-      min-block-size: min(80dvh, 44rem);
       padding: var(--ruimte-2xl) var(--kantlijn);
-      background: linear-gradient(180deg, var(--kleur-achtergrond), var(--kleur-vlak-subtiel));
       overflow: clip;
+    }
+    /* Warm lamplicht dat op een computer de muis rustig volgt. */
+    .gloed {
+      position: absolute;
+      inset-block-start: 40%;
+      inset-inline-start: 70%;
+      inline-size: 60rem;
+      aspect-ratio: 1;
+      margin: -30rem;
+      border-radius: var(--radius-rond);
+      background: radial-gradient(
+        closest-side,
+        color-mix(in oklch, var(--kleur-merk) 26%, transparent),
+        transparent
+      );
+      translate: calc(var(--gloed-x, 0) * 12rem) calc(var(--gloed-y, 0) * 8rem);
+      transition: translate 1.2s var(--easing-uit);
+      pointer-events: none;
     }
     .hero-inhoud {
       position: relative;
@@ -221,9 +282,15 @@ const bronNaam: Record<string, string> = {
       text-transform: uppercase;
       color: var(--kleur-tekst-zacht);
     }
+    .accent {
+      color: var(--kleur-merk);
+      background: linear-gradient(currentColor, currentColor) 0 92% / 100% 0.045em no-repeat;
+      white-space: nowrap;
+    }
     .hero .intro {
       font-size: var(--tekst-l);
       color: var(--kleur-tekst-zacht);
+      hyphens: manual;
     }
     .knoppen {
       display: flex;
@@ -231,20 +298,103 @@ const bronNaam: Record<string, string> = {
       gap: var(--ruimte-s);
       margin-block-start: var(--ruimte-xs);
     }
+    .hero-beeld {
+      position: relative;
+      z-index: 1;
+    }
+    .foto {
+      position: relative;
+      display: block;
+      overflow: clip;
+      border-radius: var(--radius-xl);
+      color: var(--kleur-tekst);
+      text-decoration: none;
+      box-shadow: var(--schaduw-l);
+    }
+    .foto :global(img) {
+      inline-size: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: scale var(--duur-traag) var(--easing-uit);
+    }
+    .foto:hover :global(img) {
+      scale: 1.03;
+    }
+    .bijschrift {
+      position: absolute;
+      inset: auto 0 0;
+      display: grid;
+      justify-items: end;
+      padding: var(--ruimte-xl) var(--ruimte-m) var(--ruimte-s);
+      background: linear-gradient(
+        to top,
+        var(--kleur-achtergrond) 20%,
+        color-mix(in oklch, var(--kleur-achtergrond) 80%, transparent) 65%,
+        transparent
+      );
+      font-family: var(--font-display);
+      font-size: var(--tekst-l);
+      text-align: end;
+    }
+    .bijschrift .label {
+      font-family: var(--font-tekst);
+      font-size: var(--tekst-s);
+      color: var(--kleur-merk);
+    }
     .hero-merk {
       display: none;
     }
     @media (min-width: 60rem) {
       .hero {
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        min-block-size: min(86dvh, 50rem);
         padding-inline: calc(max(0px, (100% - var(--inhoud-breed)) / 2) + var(--kantlijn));
       }
+      .foto :global(img) {
+        aspect-ratio: 4 / 5;
+      }
       .hero-merk {
-        position: relative;
-        z-index: 1;
+        position: absolute;
+        inset-block-end: calc(-1 * var(--ruimte-m));
+        inset-inline-start: calc(-1 * var(--ruimte-xl));
         display: block;
-        justify-self: center;
-        inline-size: min(100%, 20rem);
+        inline-size: 9.5rem;
+        border-radius: var(--radius-rond);
+        box-shadow: var(--schaduw-l);
+      }
+    }
+    /* Rustige binnenkomst. De tekst staat er meteen (goed voor de laadtijd); alleen het
+       gouden streepje, de foto en het merk bewegen. */
+    @media (prefers-reduced-motion: no-preference) {
+      .accent {
+        animation: streep 0.9s var(--easing-in-uit) 0.35s backwards;
+      }
+      .foto {
+        animation: foto-in 1.1s var(--easing-uit) backwards;
+      }
+      .hero-merk {
+        animation: merk-in 1s var(--easing-veer) 0.5s backwards;
+      }
+    }
+    @keyframes streep {
+      from {
+        background-size: 0 0.045em;
+      }
+    }
+    @keyframes foto-in {
+      from {
+        clip-path: inset(0 0 22% 0 round var(--radius-xl));
+        translate: 0 var(--ruimte-l);
+      }
+      to {
+        clip-path: inset(0 round var(--radius-xl));
+      }
+    }
+    @keyframes merk-in {
+      from {
+        scale: 0.4;
+        rotate: -50deg;
+        opacity: 0;
       }
     }
 
@@ -268,33 +418,117 @@ const bronNaam: Record<string, string> = {
     .raster > li {
       display: grid;
     }
+    @media (min-width: 60rem) {
+      /* Vijf diensten: twee brede kaarten boven, drie eronder. */
+      .bento:has(> li:nth-child(5):last-child) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .bento:has(> li:nth-child(5):last-child) > li {
+        grid-column: span 2;
+      }
+      .bento:has(> li:nth-child(5):last-child) > li:nth-child(-n + 2) {
+        grid-column: span 3;
+      }
+      /* Drie projecten: het eerste krijgt de helft van de breedte. */
+      .etalage:has(> li:nth-child(3):last-child) {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+      .etalage > li > :global(.poster) {
+        aspect-ratio: auto;
+        block-size: 34rem;
+      }
+    }
     .smal {
       max-inline-size: var(--inhoud-smal);
       margin-block-end: var(--ruimte-m);
     }
+    /* Tijdlijn: de gouden lijn loopt bij het scrollen mee van stap 1 naar 4. */
     .stappen {
+      --stip: var(--doel-min);
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
       gap: var(--ruimte-l);
       margin-block-end: var(--ruimte-m);
       padding: 0;
       list-style: none;
     }
+    .stappen::before,
+    .stappen::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(var(--stip) / 2 - 1px);
+      inline-size: var(--rand-dik);
+      background: var(--kleur-rand);
+    }
+    .stappen::after {
+      background: var(--kleur-merk);
+      transform-origin: 0 0;
+    }
     .stappen li {
+      position: relative;
+      z-index: 1;
       display: grid;
       gap: var(--ruimte-2xs);
       align-content: start;
+      padding-inline-start: calc(var(--stip) + var(--ruimte-s));
     }
     .nummer {
+      position: absolute;
+      inset: 0 auto auto 0;
       display: grid;
       place-items: center;
-      inline-size: var(--doel-min);
+      inline-size: var(--stip);
       aspect-ratio: 1;
       border-radius: var(--radius-rond);
-      background: var(--kleur-vlak-subtiel);
-      color: var(--kleur-merk);
+      background: var(--kleur-diep);
+      color: var(--kleur-op-diep);
+      box-shadow: 0 0 0 0.4rem var(--kleur-achtergrond);
       font-family: var(--font-display);
       font-size: var(--tekst-l);
+    }
+    .stappen h3 {
+      display: grid;
+      align-items: center;
+      min-block-size: var(--stip);
+    }
+    @media (min-width: 60rem) {
+      .stappen {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .stappen::before,
+      .stappen::after {
+        inset: calc(var(--stip) / 2 - 1px) 0 auto;
+        inline-size: auto;
+        block-size: var(--rand-dik);
+      }
+      .stappen li {
+        padding: calc(var(--stip) + var(--ruimte-2xs)) 0 0;
+      }
+    }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .stappen::after {
+          animation: lijn-omlaag linear both;
+          animation-timeline: view();
+          animation-range: entry 60% cover 60%;
+        }
+        @media (min-width: 60rem) {
+          .stappen::after {
+            animation-name: lijn-opzij;
+          }
+        }
+      }
+    }
+    @keyframes lijn-omlaag {
+      from {
+        transform: scaleY(0);
+      }
+    }
+    @keyframes lijn-opzij {
+      from {
+        transform: scaleX(0);
+      }
     }
     .stappen p {
       color: var(--kleur-tekst-zacht);

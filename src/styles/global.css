@@ -47,6 +47,8 @@
     font-size: 100%;
     /* Native vloeiend scrollen (geen scroll-hijacking, zie #19). */
     scroll-behavior: smooth;
+    /* De kop blijft in beeld: ankers en focus komen er niet onder terecht. */
+    scroll-padding-block-start: 6rem;
     /* Scrollbar in de huisstijl: houtkleur op een zandkleurige baan. */
     scrollbar-color: var(--kleur-merk) var(--kleur-vlak-subtiel);
   }
@@ -126,6 +128,19 @@
   }
 }
 
+@layer componenten {
+  /* Kleine bovenregel: overal hetzelfde gouden streepje ervoor. */
+  .kicker::before {
+    content: '';
+    display: inline-block;
+    inline-size: var(--ruimte-m);
+    block-size: var(--rand-dik);
+    margin-inline-end: var(--ruimte-xs);
+    background: var(--kleur-merk);
+    vertical-align: middle;
+  }
+}
+
 @layer hulpmiddelen {
   /* Kolom voor inhoudspagina's: dezelfde breedte en kantlijn als de secties op de home. */
   .pagina {
@@ -184,6 +199,10 @@
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
+  }
+  /* Projectfoto's vliegen naar hun nieuwe plek, maar altijd onder de kop door. */
+  ::view-transition-group(kop) {
+    z-index: 10;
   }
 }
 

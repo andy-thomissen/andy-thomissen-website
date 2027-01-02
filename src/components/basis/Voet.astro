@@ -5,6 +5,8 @@ import { t } from '../../lib/i18n/teksten';
 import { inhoud } from '../../lib/content/inhoud';
 import { VOORBEELD } from '../../lib/content/voorbeeld-inhoud';
 import { adresRegel } from '../../lib/content/contact';
+import Zwaluwrand from '../beweging/Zwaluwrand.astro';
+import Houtnerf from '../beweging/Houtnerf.astro';
 import type { Taal } from '../../lib/i18n/talen';
 
 interface Props {
@@ -28,6 +30,8 @@ const LINKS: [Route, string][] = [
 ---
 
 <footer class="voet donker">
+  <Zwaluwrand omgekeerd />
+  <Houtnerf />
   <div class="binnen">
     <p class="naam">{SITE_NAME}</p>
     <p class="ondertitel">{teksten.ondertitel}</p>
@@ -53,9 +57,13 @@ const LINKS: [Route, string][] = [
   @layer componenten {
     .voet {
       view-transition-name: voet;
-      padding-block: var(--ruimte-xl);
+      position: relative;
+      overflow: clip;
+      padding-block-end: var(--ruimte-xl);
     }
     .binnen {
+      position: relative;
+      padding-block-start: var(--ruimte-xl);
       /* Zelfde kolom als de inhoud (.pagina). */
       max-inline-size: var(--inhoud-breed);
       margin-inline: auto;
@@ -78,7 +86,11 @@ const LINKS: [Route, string][] = [
     }
     .naam {
       font-family: var(--font-display);
-      font-size: var(--tekst-xl);
+      font-size: var(--tekst-reus);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      max-inline-size: none;
     }
     .ondertitel {
       font-size: var(--tekst-s);

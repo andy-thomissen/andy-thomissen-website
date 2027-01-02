@@ -14,6 +14,7 @@ import {
   gerelateerdeProjecten,
   isVoorbeeld,
   projectGalerij,
+  overgangNaam,
   projectKaarten,
 } from '../../lib/content/weergave';
 import { rijkeTekstHtml } from '../../lib/content/rijke-tekst';
@@ -100,7 +101,12 @@ const heeftGegevens = materialen.length > 0 || doc.afmetingen || doc.plaats || d
 
     {galerij.length > 0 && (
       <section aria-label={p.fotos}>
-        <Galerij items={galerij} taal={taal} sizes="(min-width: 48rem) 30vw, 50vw" />
+        <Galerij
+          items={galerij}
+          taal={taal}
+          overgang={overgangNaam(doc._id)}
+          sizes="(min-width: 48rem) 30vw, 50vw"
+        />
       </section>
     )}
 
@@ -182,6 +188,7 @@ const heeftGegevens = materialen.length > 0 || doc.afmetingen || doc.plaats || d
             <li>
               <ProjectKaart
                 href={k.href}
+                overgang={overgangNaam(k.id)}
                 titel={k.titel}
                 samenvatting={k.samenvatting}
                 meta={k.meta}

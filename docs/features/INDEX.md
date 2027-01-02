@@ -51,3 +51,4 @@ Overzicht van alle opgepakte user stories. Per story staat de uitwerking in het 
 | #103  | Groot logo op de homepage meteen laden     | afgerond              | [103-logo-direct-laden.md](103-logo-direct-laden.md)                             |
 | #106  | Vindbaarheid: titels, teksten en vragen    | afgerond              | [106-vindbaarheid.md](106-vindbaarheid.md)                                       |
 | #115  | Vindbaarheid: ambachtelijk maatwerk        | afgerond              | [115-ambachtelijk-maatwerk.md](115-ambachtelijk-maatwerk.md)                     |
+| #117  | Eigen kaart en modernere vormgeving        | afgerond              | [117-kaart-en-modernisering.md](117-kaart-en-modernisering.md)                   |

@@ -48,6 +48,9 @@ export interface ProjectKaartData {
   alt: string;
 }
 
+/** Naam voor de pagina-overgang van een projectfoto: uniek per pagina, geldig als CSS-naam. */
+export const overgangNaam = (id: string) => `project-${id.replace(/[^\w-]/g, '-')}`;
+
 /** Kaarten voor projecten die in deze taal bestaan. */
 export function projectKaarten(projecten: Project[], taal: Taal): ProjectKaartData[] {
   return projecten.flatMap((p) => {

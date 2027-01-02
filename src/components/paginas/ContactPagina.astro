@@ -1,18 +1,14 @@
 ---
-// Contactpagina (NL en EN): gegevens uit Sanity, kaart klik-om-te-laden.
+// Contactpagina (NL en EN): gegevens uit Sanity, kaart van eigen server (geen verzoek naar derden).
 import Basis from '../../layouts/Basis.astro';
 import Paginakop from './Paginakop.astro';
 import Knop from '../ui/Knop.astro';
-import KaartFacade from '../ui/KaartFacade.astro';
+import EigenKaart from '../ui/EigenKaart.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
-import {
-  kaartEmbed,
-  kaartLink,
-  landIn,
-  plaatsRegel,
-  telefoonLink,
-} from '../../lib/content/contact';
+import { kaartLink, landIn, plaatsRegel, telefoonLink } from '../../lib/content/contact';
+import { KAART_PLEK } from '../../lib/kaart';
+import { SITE_NAME } from '../../lib/site';
 import { inTaal } from '../../lib/sanity/taal';
 import { bedrijf } from '../../lib/seo/structured';
 import { CONTACT } from '../../lib/i18n/contact';
@@ -27,8 +23,15 @@ const c = CONTACT[taal].contact;
 const teksten = t(taal);
 const { instellingen, regios } = await inhoud();
 const adres = instellingen.adres;
-const embed = kaartEmbed(instellingen.geo);
-const link = adres ? kaartLink(adres, instellingen.geo) : undefined;
+// De kaart is voor dit adres gemaakt: verhuist het atelier, dan verdwijnt hij tot er een nieuwe is.
+const opKaart = adres?.straat === KAART_PLEK.straat;
+const link = adres
+  ? kaartLink(
+      adres,
+      instellingen.geo ??
+        (opKaart ? { _type: 'geopoint', lat: KAART_PLEK.lat, lng: KAART_PLEK.lng } : null),
+    )
+  : undefined;
 const telLink = instellingen.telefoon ? telefoonLink(instellingen.telefoon) : undefined;
 const werkgebied = inTaal(instellingen.werkgebied, taal);
 const bereikbaarheid = inTaal(instellingen.openingstijden, taal);
@@ -138,14 +141,7 @@ const naamVan = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
       <section aria-labelledby="kaart">
         <h2 id="kaart">{c.kaartTitel}</h2>
-        {embed && (
-          <KaartFacade
-            embed={embed}
-            titel={c.kaartIframe}
-            laden={c.kaartLaden}
-            privacy={c.kaartPrivacy}
-          />
-        )}
+        {opKaart && <EigenKaart naam={instellingen.bedrijfsnaam ?? SITE_NAME} teksten={c.kaart} />}
         {link && (
           <p>
             <a href={link} rel="noopener">
@@ -165,7 +161,7 @@ const naamVan = (url: string) => new URL(url).hostname.replace(/^www\./, '');
       gap: var(--ruimte-xs);
       max-inline-size: var(--inhoud-smal);
       padding: var(--ruimte-l);
-      border-radius: var(--radius-l);
+      border-radius: var(--radius-xl);
       background: var(--kleur-vlak-subtiel);
     }
     .kolommen {

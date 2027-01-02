@@ -7,7 +7,7 @@ import ProjectKaart from '../ui/ProjectKaart.astro';
 import CtaBlok from '../ui/CtaBlok.astro';
 import { inhoud } from '../../lib/content/inhoud';
 import { alternatievenVan, pagina } from '../../lib/content/routes';
-import { filterPaden, projectKaarten } from '../../lib/content/weergave';
+import { filterPaden, overgangNaam, projectKaarten } from '../../lib/content/weergave';
 import { PAGINAS } from '../../lib/i18n/paginas';
 import { t } from '../../lib/i18n/teksten';
 import type { Taal } from '../../lib/i18n/talen';
@@ -73,16 +73,18 @@ const kruimels = [
 
     {kaarten.length > 0 ? (
       <ul class="kaartraster" role="list">
-        {kaarten.map((k) => (
+        {kaarten.map((k, index) => (
           <li>
             <ProjectKaart
               href={k.href}
+              overgang={overgangNaam(k.id)}
               titel={k.titel}
               samenvatting={k.samenvatting}
               meta={k.meta}
               bronnen={k.bronnen}
               alt={k.alt}
               niveau={2}
+              prioriteit={index === 0}
             />
           </li>
         ))}

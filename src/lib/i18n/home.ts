@@ -8,8 +8,11 @@ const nl = {
     'Andy Thomissen, ambachtelijke meubelmaker in Lanaken (Limburg): meubels op maat, massief eiken, traditioneel schrijnwerk en restauratie.',
   kicker: 'Schrijnwerker & meubelmaker in Lanaken',
   kop: 'Meubels en interieurs op maat, uit Veldwezelt',
+  /** Deel van de kop dat in goud staat; moet letterlijk in `kop` voorkomen. */
+  kopAccent: 'op maat',
+  uitgelicht: 'Uit de werkplaats',
   intro:
-    'Andy Thomissen maakt in Veldwezelt (Lanaken), vlak bij Maastricht, handgemaakte houten meubels en kasten op maat, met traditionele houtverbindingen en oog voor massief hout.',
+    'Bij Atelier Thomissen in Veldwezelt (Lanaken), vlak bij Maastricht, maakt Andy handgemaakte meubels en kasten op maat, met traditionele houtverbindingen en oog voor massief hout.',
   bekijkProjecten: 'Bekijk projecten',
   dienstenKicker: 'Wat Andy maakt',
   dienstenTitel: 'Diensten',
@@ -46,8 +49,10 @@ const en: HomeTeksten = {
     'Custom furniture in Belgium by Andy Thomissen: solid oak, traditional joinery, fitted cabinets and furniture restoration in Lanaken, Limburg.',
   kicker: 'Joiner & furniture maker in Lanaken',
   kop: 'Bespoke furniture and interiors from Veldwezelt, Belgium',
+  kopAccent: 'Bespoke',
+  uitgelicht: 'From the workshop',
   intro:
-    'Andy Thomissen makes handcrafted wooden furniture and fitted cabinets in Veldwezelt, Lanaken (Belgium), near Maastricht, with traditional wood joints and a focus on solid wood.',
+    'At Atelier Thomissen in Veldwezelt, Lanaken (Belgium), near Maastricht, Andy makes handcrafted furniture and fitted cabinets with traditional wood joints and a focus on solid wood.',
   bekijkProjecten: 'View projects',
   dienstenKicker: 'What Andy makes',
   dienstenTitel: 'Services',

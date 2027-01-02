@@ -33,6 +33,15 @@ const { href, titel, kort, icoon, niveau } = Astro.props;
       border-radius: var(--radius-m);
       background: var(--kleur-vlak-subtiel);
       color: var(--kleur-merk);
+      transition:
+        background-color var(--duur-normaal) var(--easing-uit),
+        color var(--duur-normaal) var(--easing-uit),
+        rotate var(--duur-traag) var(--easing-veer);
+    }
+    :global(.kaart:has(a:hover)) .icoonvlak {
+      background: var(--kleur-diep);
+      color: var(--kleur-op-diep);
+      rotate: -6deg;
     }
   }
 </style>

@@ -1,0 +1,560 @@
+---
+// Zoombare kaart van eigen server: geen verzoek naar OpenStreetMap of een andere derde,
+// dus geen toestemming nodig. De gegevens komen uit scripts/kaart/genereer-kaart.mjs.
+// Zonder JavaScript (en tijdens het laden) staat er een vaste afbeelding.
+import type { ContactTeksten } from '../../lib/i18n/contact';
+
+interface Props {
+  naam: string;
+  teksten: ContactTeksten['contact']['kaart'];
+}
+const { naam, teksten: k } = Astro.props;
+---
+
+<div class="eigenkaart" data-eigenkaart>
+  <img
+    class="begin"
+    src="/kaart/veldwezelt.svg"
+    width="1200"
+    height="900"
+    alt={k.beschrijving}
+    loading="lazy"
+    decoding="async"
+  />
+  <canvas
+    data-vlak
+    hidden
+    tabindex="0"
+    role="application"
+    aria-label={k.beschrijving}
+    aria-describedby="kaart-uitleg"
+  ></canvas>
+  <div class="speld" data-speld aria-hidden="true">
+    <span class="naam">{naam}</span>
+    <svg viewBox="0 0 24 32" width="30" height="40">
+      <path d="M12 0a12 12 0 0 0-12 12c0 8.5 12 20 12 20s12-11.500 12-20a12 12 0 0 0-12-12z"></path>
+      <circle cx="12" cy="12" r="4.500"></circle>
+    </svg>
+  </div>
+  <div class="bediening" data-bediening hidden>
+    <button type="button" data-in aria-label={k.inzoomen}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"></path>
+      </svg>
+    </button>
+    <button type="button" data-uit aria-label={k.uitzoomen}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14"></path>
+      </svg>
+    </button>
+    <button type="button" data-terug aria-label={k.terug}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="6"></circle>
+        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+      </svg>
+    </button>
+  </div>
+  <p
+    class="hint"
+    data-hint
+    data-muis={k.hintMuis}
+    data-vinger={k.hintVinger}
+    aria-hidden="true"
+  ></p>
+  <p class="bron">
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener">
+      {k.bron}
+    </a>
+  </p>
+  <p id="kaart-uitleg" class="visueel-verborgen">
+    {k.uitleg}
+  </p>
+</div>
+
+<script>
+  import {
+    MAX_SCHAAL,
+    START_SCHAAL,
+    begrens,
+    naarScherm,
+    punten,
+    zoomRond,
+    type Kaartdata,
+    type Laag,
+    type Zicht,
+  } from '../../lib/kaart';
+
+  const VLAKKEN: Laag[] = ['groen', 'bos', 'water', 'gebouw'];
+  const rustig = matchMedia('(prefers-reduced-motion: reduce)');
+
+  async function start(kaart: HTMLElement) {
+    const antwoord = await fetch('/kaart/veldwezelt.json');
+    if (!antwoord.ok) return; // De vaste afbeelding blijft dan gewoon staan.
+    const data = (await antwoord.json()) as Kaartdata;
+    const vlak = kaart.querySelector<HTMLCanvasElement>('[data-vlak]')!;
+    const speld = kaart.querySelector<HTMLElement>('[data-speld]')!;
+    const hint = kaart.querySelector<HTMLElement>('[data-hint]')!;
+    const knop = (naam: string) => kaart.querySelector<HTMLButtonElement>(`[data-${naam}]`)!;
+    const ctx = vlak.getContext('2d');
+    if (!ctx) return;
+
+    const stijl = getComputedStyle(kaart);
+    const kleur = (naam: string) => stijl.getPropertyValue(`--kaart-${naam}`).trim();
+    const letter = stijl.fontFamily;
+    const paden: Partial<Record<Laag, Path2D>> = {};
+    for (const [laag, vormen] of Object.entries(data.lagen) as [Laag, { c: number[] }[]][]) {
+      const pad = new Path2D();
+      for (const { c } of vormen) {
+        punten(c).forEach(([x, y], i) => (i ? pad.lineTo(x, y) : pad.moveTo(x, y)));
+        if (VLAKKEN.includes(laag)) pad.closePath();
+      }
+      paden[laag] = pad;
+    }
+    // Per straatnaam het langste rechte stuk: daar past de naam.
+    const namen = new Map<string, { x: number; y: number; hoek: number; lengte: number }>();
+    for (const vorm of [...(data.lagen.straat ?? []), ...(data.lagen.hoofdweg ?? [])]) {
+      if (!vorm.n) continue;
+      const p = punten(vorm.c);
+      for (let i = 1; i < p.length; i++) {
+        const [[ax, ay], [bx, by]] = [p[i - 1]!, p[i]!];
+        const lengte = Math.hypot(bx - ax, by - ay);
+        if (lengte <= (namen.get(vorm.n)?.lengte ?? 0)) continue;
+        let hoek = Math.atan2(by - ay, bx - ax);
+        if (Math.abs(hoek) > Math.PI / 2) hoek += Math.PI;
+        namen.set(vorm.n, { x: (ax + bx) / 2, y: (ay + by) / 2, hoek, lengte });
+      }
+    }
+
+    let maat = { b: kaart.clientWidth, h: kaart.clientHeight };
+    let zicht: Zicht = { x: 0, y: 0, schaal: START_SCHAAL };
+    let frame = 0;
+    let vlucht = 0;
+
+    const teken = () => {
+      frame = 0;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const { schaal } = zicht;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = kleur('grond');
+      ctx.fillRect(0, 0, maat.b, maat.h);
+      ctx.setTransform(
+        dpr * schaal,
+        0,
+        0,
+        dpr * schaal,
+        dpr * (maat.b / 2 - zicht.x * schaal),
+        dpr * (maat.h / 2 - zicht.y * schaal),
+      );
+      ctx.lineCap = ctx.lineJoin = 'round';
+      const vul = (laag: Laag) => {
+        if (!paden[laag]) return;
+        ctx.fillStyle = kleur(laag);
+        ctx.fill(paden[laag]);
+      };
+      const lijn = (laag: Laag, meters: number, minimum: number, rand = false) => {
+        if (!paden[laag]) return;
+        ctx.strokeStyle = kleur(rand ? 'rand' : laag);
+        ctx.lineWidth = Math.max(meters, minimum / schaal) + (rand ? 2 / schaal : 0);
+        ctx.stroke(paden[laag]);
+      };
+      vul('groen');
+      vul('bos');
+      vul('water');
+      lijn('rivier', 14, 1.5);
+      if (schaal > 0.25) vul('gebouw');
+      if (schaal > 0.12) {
+        if (schaal > 0.3) lijn('straat', 6, 1, true);
+        lijn('straat', 6, 1);
+      }
+      if (schaal > 0.12) lijn('hoofdweg', 9, 1.2, true);
+      lijn('hoofdweg', 9, 1.2);
+      lijn('snelweg', 14, 2);
+      ctx.setLineDash([8 / schaal, 6 / schaal]);
+      lijn('grens', 0, 1.5);
+      ctx.setLineDash([]);
+
+      // Namen in schermpixels, met een lichte rand en zonder overlap.
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.strokeStyle = kleur('grond');
+      ctx.fillStyle = kleur('tekst');
+      ctx.lineWidth = 4;
+      const s = naarScherm(0, 0, zicht, maat);
+      const bezet: [number, number, number, number][] = [
+        [s.x - 80, s.y - 78, s.x + 80, s.y + 6],
+        [maat.b - 72, 0, maat.b, 160], // de knoppen
+        [maat.b - 210, maat.h - 34, maat.b, maat.h], // de bronvermelding
+      ];
+      const vrij = (x: number, y: number, b: number, h: number) => {
+        const r: [number, number, number, number] = [x - b / 2, y - h / 2, x + b / 2, y + h / 2];
+        if (r[0] < 4 || r[1] < 4 || r[2] > maat.b - 4 || r[3] > maat.h - 4) return false;
+        if (bezet.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]))
+          return false;
+        bezet.push(r);
+        return true;
+      };
+      if (schaal < 0.6) {
+        for (const p of data.plaatsen) {
+          if (p.t === 'village' && schaal < 0.035) continue;
+          const px = p.t === 'city' ? 17 : p.t === 'town' ? 15 : 13;
+          ctx.font = `600 ${px}px ${letter}`;
+          const q = naarScherm(p.x, p.y, zicht, maat);
+          if (!vrij(q.x, q.y, ctx.measureText(p.n).width + 10, px + 8)) continue;
+          ctx.strokeText(p.n, q.x, q.y);
+          ctx.fillText(p.n, q.x, q.y);
+        }
+      }
+      if (schaal >= 0.4) {
+        ctx.font = `500 12px ${letter}`;
+        for (const [naam, p] of namen) {
+          const b = ctx.measureText(naam).width;
+          if (p.lengte * schaal < b * 0.8) continue;
+          const q = naarScherm(p.x, p.y, zicht, maat);
+          const [c, d] = [Math.abs(Math.cos(p.hoek)), Math.abs(Math.sin(p.hoek))];
+          if (!vrij(q.x, q.y, b * c + 14 * d, b * d + 14 * c)) continue;
+          ctx.save();
+          ctx.translate(q.x, q.y);
+          ctx.rotate(p.hoek);
+          ctx.strokeText(naam, 0, 0);
+          ctx.fillText(naam, 0, 0);
+          ctx.restore();
+        }
+      }
+      speld.style.translate = `${s.x - maat.b / 2}px ${s.y - maat.h / 2}px`;
+      // aria-disabled in plaats van disabled: de focus blijft op de knop staan.
+      const op = (el: HTMLElement, aan: boolean) => el.setAttribute('aria-disabled', String(aan));
+      op(knop('in'), schaal >= MAX_SCHAAL * 0.999);
+      op(
+        knop('uit'),
+        begrens({ ...zicht, schaal: schaal * 0.99 }, maat, data.vakken).schaal >= schaal,
+      );
+    };
+    const zet = (nieuw: Zicht) => {
+      zicht = begrens(nieuw, maat, data.vakken);
+      frame ||= requestAnimationFrame(teken);
+    };
+    /** Vloeiend naar een ander zicht; bij minder beweging meteen. */
+    const vlieg = (doel: Zicht, duur = 350) => {
+      cancelAnimationFrame(vlucht);
+      const [van, naar] = [zicht, begrens(doel, maat, data.vakken)];
+      if (rustig.matches) return zet(naar);
+      const t0 = performance.now();
+      const stap = (nu: number) => {
+        const t = Math.min(1, Math.max(0, (nu - t0) / duur));
+        const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+        const schaal = van.schaal * (naar.schaal / van.schaal) ** e;
+        // Het midden beweegt mee met de zoom, zodat het doel niet uit beeld schiet.
+        const f =
+          Math.abs(naar.schaal / van.schaal - 1) < 0.001
+            ? e
+            : (1 / van.schaal - 1 / schaal) / (1 / van.schaal - 1 / naar.schaal);
+        zet({ x: van.x + (naar.x - van.x) * f, y: van.y + (naar.y - van.y) * f, schaal });
+        if (t < 1) vlucht = requestAnimationFrame(stap);
+      };
+      vlucht = requestAnimationFrame(stap);
+    };
+    const midden = () => ({ x: maat.b / 2, y: maat.h / 2 });
+    const zoom = (factor: number, plek = midden()) => vlieg(zoomRond(zicht, factor, plek, maat));
+    const terug = () => vlieg({ x: 0, y: 0, schaal: START_SCHAAL }, 700);
+    const schuif = (x: number, y: number) =>
+      vlieg({ ...zicht, x: zicht.x + x / zicht.schaal, y: zicht.y + y / zicht.schaal }, 200);
+
+    knop('in').addEventListener('click', () => zoom(1.8));
+    knop('uit').addEventListener('click', () => zoom(1 / 1.8));
+    knop('terug').addEventListener('click', terug);
+    vlak.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const acties: Record<string, () => void> = {
+        '+': () => zoom(1.8),
+        '=': () => zoom(1.8),
+        '-': () => zoom(1 / 1.8),
+        '0': terug,
+        ArrowLeft: () => schuif(-80, 0),
+        ArrowRight: () => schuif(80, 0),
+        ArrowUp: () => schuif(0, -80),
+        ArrowDown: () => schuif(0, 80),
+      };
+      if (!acties[e.key]) return;
+      e.preventDefault();
+      acties[e.key]!();
+    });
+
+    let hintKlok = 0;
+    const toonHint = (tekst = '') => {
+      hint.textContent = tekst;
+      hint.classList.add('zichtbaar');
+      clearTimeout(hintKlok);
+      hintKlok = window.setTimeout(() => hint.classList.remove('zichtbaar'), 1400);
+    };
+    const plekVan = (e: { clientX: number; clientY: number }) => {
+      const r = vlak.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    // Gewoon scrollen blijft de pagina scrollen; zoomen gaat met Ctrl (of knijpen op een touchpad).
+    vlak.addEventListener(
+      'wheel',
+      (e) => {
+        if (!e.ctrlKey && !e.metaKey) return toonHint(hint.dataset.muis);
+        e.preventDefault();
+        cancelAnimationFrame(vlucht);
+        const stap = e.deltaMode ? e.deltaY * 20 : e.deltaY;
+        zet(
+          zoomRond(zicht, Math.exp(-Math.max(-60, Math.min(60, stap)) * 0.006), plekVan(e), maat),
+        );
+      },
+      { passive: false },
+    );
+
+    // Muis: slepen. Aanraken: één vinger scrolt de pagina, twee vingers schuiven en zoomen.
+    let muis: { x: number; y: number } | undefined;
+    vlak.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      cancelAnimationFrame(vlucht);
+      muis = { x: e.clientX, y: e.clientY };
+      vlak.setPointerCapture(e.pointerId);
+      vlak.classList.add('sleept');
+    });
+    vlak.addEventListener('pointermove', (e) => {
+      if (!muis) return;
+      zet({
+        ...zicht,
+        x: zicht.x - (e.clientX - muis.x) / zicht.schaal,
+        y: zicht.y - (e.clientY - muis.y) / zicht.schaal,
+      });
+      muis = { x: e.clientX, y: e.clientY };
+    });
+    for (const soort of ['pointerup', 'pointercancel'] as const) {
+      vlak.addEventListener(soort, () => {
+        muis = undefined;
+        vlak.classList.remove('sleept');
+      });
+    }
+    vlak.addEventListener('dblclick', (e) => zoom(1.8, plekVan(e)));
+
+    let vingers: { x: number; y: number; afstand: number } | undefined;
+    const meet = (t: TouchList) => {
+      const [a, b] = [plekVan(t[0]!), plekVan(t[1]!)];
+      return {
+        x: (a.x + b.x) / 2,
+        y: (a.y + b.y) / 2,
+        afstand: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+      };
+    };
+    vlak.addEventListener(
+      'touchstart',
+      (e) => {
+        cancelAnimationFrame(vlucht);
+        vingers = e.touches.length === 2 ? meet(e.touches) : undefined;
+      },
+      { passive: true },
+    );
+    vlak.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length !== 2 || !vingers) {
+          if (e.touches.length === 1) toonHint(hint.dataset.vinger);
+          return;
+        }
+        if (e.cancelable) e.preventDefault();
+        const nu = meet(e.touches);
+        const verschoven = {
+          ...zicht,
+          x: zicht.x - (nu.x - vingers.x) / zicht.schaal,
+          y: zicht.y - (nu.y - vingers.y) / zicht.schaal,
+        };
+        zet(zoomRond(verschoven, nu.afstand / vingers.afstand, nu, maat));
+        vingers = nu;
+      },
+      { passive: false },
+    );
+    vlak.addEventListener('touchend', () => (vingers = undefined));
+
+    vlak.hidden = false;
+    kaart.querySelector<HTMLElement>('[data-bediening]')!.hidden = false;
+    new ResizeObserver(() => {
+      maat = { b: kaart.clientWidth, h: kaart.clientHeight };
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      vlak.width = Math.round(maat.b * dpr);
+      vlak.height = Math.round(maat.h * dpr);
+      zicht = begrens(zicht, maat, data.vakken);
+      cancelAnimationFrame(frame);
+      teken();
+      // Pas nu maakt de vaste afbeelding plaats: er is nooit een leeg vlak te zien.
+      kaart.dataset.klaar = '';
+    }).observe(kaart);
+    // Binnenkomst: van de streek rond Maastricht naar de straat.
+    if (!rustig.matches) {
+      zicht = begrens({ x: 0, y: 0, schaal: 0.07 }, maat, data.vakken);
+      vlieg({ x: 0, y: 0, schaal: START_SCHAAL }, 1800);
+    }
+  }
+
+  for (const kaart of document.querySelectorAll<HTMLElement>('[data-eigenkaart]')) {
+    new IntersectionObserver(
+      (items, kijker) => {
+        if (!items.some((i) => i.isIntersecting)) return;
+        kijker.disconnect();
+        void start(kaart).catch(() => undefined);
+      },
+      { threshold: 0.2 },
+    ).observe(kaart);
+  }
+</script>
+
+<style>
+  @layer componenten {
+    .eigenkaart {
+      /* Kaartkleuren, afgeleid van het palet. */
+      --kaart-grond: color-mix(in oklch, var(--kleur-achtergrond), var(--kleur-vlak-subtiel) 45%);
+      --kaart-groen: color-mix(in oklch, var(--kleur-accent) 13%, var(--kleur-achtergrond));
+      --kaart-bos: color-mix(in oklch, var(--kleur-accent) 24%, var(--kleur-achtergrond));
+      --kaart-water: var(--kleur-water);
+      --kaart-rivier: var(--kaart-water);
+      --kaart-gebouw: color-mix(in oklch, var(--kleur-merk) 26%, var(--kleur-achtergrond));
+      --kaart-straat: var(--kleur-vlak);
+      --kaart-hoofdweg: color-mix(in oklch, var(--kleur-selectie) 70%, var(--kleur-vlak));
+      --kaart-snelweg: var(--kleur-merk);
+      --kaart-rand: var(--kleur-rand);
+      --kaart-grens: var(--kleur-tekst-zacht);
+      --kaart-tekst: var(--kleur-tekst);
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: clip;
+      border: var(--rand-dun) solid var(--kleur-rand);
+      border-radius: var(--radius-xl);
+      background: var(--kaart-grond);
+      box-shadow: var(--schaduw-m);
+      isolation: isolate;
+    }
+    .begin,
+    canvas {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+    [data-klaar] .begin {
+      visibility: hidden;
+    }
+    canvas {
+      cursor: grab;
+      touch-action: pan-x pan-y;
+    }
+    canvas.sleept {
+      cursor: grabbing;
+    }
+    canvas:focus-visible {
+      outline-offset: -4px;
+      border-radius: var(--radius-xl);
+    }
+    .speld {
+      position: absolute;
+      inset-inline-start: 50%;
+      inset-block-end: 50%;
+      display: grid;
+      justify-items: center;
+      gap: var(--ruimte-3xs);
+      inline-size: max-content;
+      margin-inline-start: -5rem;
+      min-inline-size: 10rem;
+      pointer-events: none;
+    }
+    .speld .naam {
+      padding: var(--ruimte-3xs) var(--ruimte-xs);
+      border-radius: var(--radius-rond);
+      background: var(--kleur-knop);
+      color: var(--kleur-knop-tekst);
+      font-size: var(--tekst-xs);
+      font-weight: var(--gewicht-vet);
+      box-shadow: var(--schaduw-m);
+    }
+    .speld path {
+      fill: var(--kleur-accent);
+      stroke: var(--kleur-vlak);
+      stroke-width: 1.5;
+    }
+    .speld circle {
+      fill: var(--kleur-selectie);
+    }
+    .speld svg {
+      overflow: visible;
+      filter: drop-shadow(var(--schaduw-s));
+    }
+    .bediening {
+      position: absolute;
+      inset-block-start: var(--ruimte-xs);
+      inset-inline-end: var(--ruimte-xs);
+      display: grid;
+      overflow: clip;
+      border-radius: var(--radius-m);
+      background: var(--kleur-vlak);
+      box-shadow: var(--schaduw-m);
+    }
+    .bediening[hidden] {
+      display: none;
+    }
+    .bediening button {
+      display: grid;
+      place-items: center;
+      inline-size: var(--doel-min);
+      block-size: var(--doel-min);
+      border: 0;
+      background: none;
+      color: var(--kleur-tekst);
+      cursor: pointer;
+    }
+    .bediening button + button {
+      border-block-start: var(--rand-dun) solid var(--kleur-rand);
+    }
+    .bediening button:hover {
+      background: var(--kleur-vlak-subtiel);
+    }
+    .bediening button[aria-disabled='true'] {
+      color: var(--kleur-rand);
+      cursor: default;
+    }
+    .bediening button:focus-visible {
+      outline-offset: -4px;
+    }
+    .bediening svg {
+      inline-size: 1.25rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .hint {
+      position: absolute;
+      inset: auto var(--ruimte-s) var(--ruimte-l);
+      justify-self: center;
+      inline-size: fit-content;
+      margin-inline: auto;
+      padding: var(--ruimte-3xs) var(--ruimte-s);
+      border-radius: var(--radius-rond);
+      background: var(--kleur-knop);
+      color: var(--kleur-knop-tekst);
+      font-size: var(--tekst-s);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duur-normaal) var(--easing-uit);
+    }
+    .hint.zichtbaar {
+      opacity: 1;
+    }
+    .bron {
+      position: absolute;
+      inset: auto 0 0 auto;
+      border-start-start-radius: var(--radius-m);
+      background: var(--kleur-vlak);
+      font-size: var(--tekst-xs);
+    }
+    .bron a {
+      display: block;
+      padding: var(--ruimte-3xs) var(--ruimte-xs);
+      color: var(--kleur-tekst-zacht);
+    }
+  }
+</style>
